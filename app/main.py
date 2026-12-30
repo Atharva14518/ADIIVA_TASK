@@ -10,10 +10,12 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import MutableHeaders
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from . import store
 from .expansion import expand
+from .editor import select
 from .retrieval import retrieve
 from .pipeline import SOURCES, VERSION, generate, resolve
 
@@ -75,7 +77,7 @@ def topics():
 def build(body:Topic):
     topic=resolve(body.topic)
     enriched = bool(os.getenv("GROQ_API_KEY"))
-    key = f"{VERSION}-reader3-{MODEL}-{enriched}"
+    key = f"{VERSION}-reader4-{MODEL}-{enriched}"
     with TOPIC_LOCKS[hash(topic) % len(TOPIC_LOCKS)]:
         result = store.cached(topic,key)
         status = "saved"
@@ -89,9 +91,12 @@ def build(body:Topic):
                 _, overview, _ = retrieve(topic)
                 expanded_source = overview or source
             extras, expansion_status = expand(topic, expanded_source)
-            records = generate(topic,MODEL,source,extras)
+            records = generate(topic,MODEL,source,extras,editorial=enriched)
+            if enriched:
+                records, editor_status = select(records,topic)
+                status += " / "+editor_status
             if records:
-                result = store.save(topic,key,records)
+                result = store.save(topic,key,records) if not enriched or editor_status!="editor unavailable" else {"kept":[],"rejected":records}
             else:
                 result = {"kept":[],"rejected":[]}
             if enriched:
@@ -106,7 +111,9 @@ async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
           age_band:Literal["6-8","9-12"]="6-8", safety:Literal["strict","standard"]="strict",
           limit:int=Query(1,ge=1,le=10)):
     name=resolve(topic)
-    return {"topic":name,"facts":store.fetch(name,reader_id,6 if age_band=="6-8" else 9,safety,limit)}
+    args = (name, reader_id, 6 if age_band=="6-8" else 9, safety, limit)
+    facts = await run_in_threadpool(store.fetch, *args) if store.postgres_enabled() else store.fetch(*args)
+    return {"topic":name,"facts":facts}
 
 
 @app.get("/reading-progress")
@@ -130,7 +137,7 @@ def audit(fact_id:str):
         row=db.execute("SELECT payload,withdrawn FROM facts WHERE id=?",(fact_id,)).fetchone()
         if not row:
             raise HTTPException(404,"Unknown fact")
-        return {"record":json.loads(row[0]),"withdrawal_reason":row[1]}
+        return {"record":json.loads(row["payload"]),"withdrawal_reason":row["withdrawn"]}
 
 
 class Withdrawal(BaseModel):

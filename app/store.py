@@ -3,6 +3,7 @@ import os
 import sqlite3
 import threading
 from contextlib import contextmanager
+from functools import lru_cache
 
 from .pipeline import similar
 
@@ -10,8 +11,43 @@ from .pipeline import similar
 _local = threading.local()
 
 
+def postgres_enabled():
+    return bool(os.getenv("DATABASE_URL"))
+
+
+@lru_cache(maxsize=1)
+def postgres_pool():
+    from psycopg.rows import dict_row
+    from psycopg_pool import ConnectionPool
+    return ConnectionPool(os.environ["DATABASE_URL"], min_size=1, max_size=8,
+                          kwargs={"row_factory": dict_row, "connect_timeout": 10})
+
+
+class PostgresSession:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, sql, args=()):
+        return self.connection.execute(sql.replace("?", "%s"), args)
+
+    def executemany(self, sql, rows):
+        with self.connection.cursor() as cur:
+            cur.executemany(sql.replace("?", "%s"), rows)
+
+
+def lock(db, scope):
+    if postgres_enabled():
+        db.execute("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", (scope,))
+    else:
+        db.execute("BEGIN IMMEDIATE")
+
+
 @contextmanager
 def database():
+    if postgres_enabled():
+        with postgres_pool().connection() as conn:
+            yield PostgresSession(conn)
+        return
     path = os.getenv("CATALOGUE_DB", "catalogue.sqlite")
     if getattr(_local, "path", None) != path:
         if hasattr(_local, "conn"):
@@ -26,14 +62,20 @@ def database():
 
 def init():
     with database() as db:
-        db.executescript("""
-        PRAGMA journal_mode=WAL;
+        if not postgres_enabled():
+            db.execute("PRAGMA journal_mode=WAL")
+        schema = """
         CREATE TABLE IF NOT EXISTS facts(id TEXT PRIMARY KEY, topic TEXT, score INT, age INT,
           safety TEXT, payload TEXT, withdrawn TEXT);
         CREATE INDEX IF NOT EXISTS ranked ON facts(topic, score DESC, id);
-        CREATE TABLE IF NOT EXISTS seen(reader TEXT, id TEXT, PRIMARY KEY(reader,id)) WITHOUT ROWID;
+        CREATE TABLE IF NOT EXISTS seen(reader TEXT, id TEXT, PRIMARY KEY(reader,id));
         CREATE TABLE IF NOT EXISTS runs(topic TEXT, version TEXT, payload TEXT, PRIMARY KEY(topic,version));
-        """)
+        """
+        for statement in schema.split(";"):
+            if statement.strip():
+                db.execute(statement)
+        serial = "BIGSERIAL" if postgres_enabled() else "INTEGER"
+        db.execute(f"CREATE TABLE IF NOT EXISTS usage_calls(rowid {serial} PRIMARY KEY, day TEXT, usd DOUBLE PRECISION, billed INTEGER DEFAULT 0)")
 
 
 def render(db, records):
@@ -41,8 +83,8 @@ def render(db, records):
     for record in records:
         item = dict(record)
         found = db.execute("SELECT withdrawn FROM facts WHERE id=?", (item["id"],)).fetchone()
-        if found and found[0]:
-            item.update(decision="rejected", reasons=["withdrawn: "+found[0]])
+        if found and found["withdrawn"]:
+            item.update(decision="rejected", reasons=["withdrawn: "+found["withdrawn"]])
         rows.append(item)
     return {"kept":[r for r in rows if r["decision"]=="kept"],
             "rejected":[r for r in rows if r["decision"]=="rejected"]}
@@ -52,29 +94,29 @@ def cached(topic,version):
     with database() as db:
         row=db.execute("SELECT payload FROM runs WHERE topic=? AND version=?",(topic,version)).fetchone()
         if row:
-            return render(db,json.loads(row[0]))
+            return render(db,json.loads(row["payload"]))
 
 
 def save(topic,version,records):
     with database() as db:
-        db.execute("BEGIN IMMEDIATE")
+        lock(db, "topic:"+topic)
         for item in records:
             if item['decision']!='kept':
                 continue
             existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>?",(topic,item['id']))
-            if any(similar(item,json.loads(row[0])) for row in existing):
+            if any(similar(item,json.loads(row["payload"])) for row in existing):
                 item.update(decision="rejected",reasons=["catalogue near duplicate"])
                 item['checks']['new']=False
                 continue
-            db.execute("INSERT OR IGNORE INTO facts VALUES(?,?,?,?,?,?,NULL)",
+            db.execute("INSERT INTO facts VALUES(?,?,?,?,?,?,NULL) ON CONFLICT(id) DO NOTHING",
                        (item['id'],topic,item['score'],item['min_age'],item['safety'],json.dumps(item)))
-        db.execute("INSERT OR REPLACE INTO runs VALUES(?,?,?)",(topic,version,json.dumps(records)))
+        db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",(topic,version,json.dumps(records)))
         return render(db,records)
 
 
 def fetch(topic,reader,age,safety,limit):
     with database() as db:
-        db.execute("BEGIN IMMEDIATE")
+        lock(db, "reader:"+reader)
         rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND withdrawn IS NULL
           AND age<=? AND (?='standard' OR safety='strict')
           AND NOT EXISTS(SELECT 1 FROM seen s WHERE s.reader=? AND s.id=f.id)

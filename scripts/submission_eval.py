@@ -63,6 +63,8 @@ def generate(folder):
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, CATALOGUE_DB=tmp+"/fresh.sqlite"):
         init()
         for topic in TOPICS:
+            if delay := float(os.getenv("EVAL_TOPIC_PAUSE","0")):
+                time.sleep(delay)
             start = time.perf_counter()
             def observed(*args, **kwargs):
                 return metered(folder, "pipeline", topic, post, *args, **kwargs)

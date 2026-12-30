@@ -91,7 +91,7 @@ def proved(c):
     return c['text'] == expected and ((p['left'] > p['right']) == longer)
 
 
-def verify(c, model):
+def verify(c, model, editorial=False):
     start = time.perf_counter()
     text = c["text"]
     words = re.findall(r"[A-Za-z]+", text)
@@ -107,11 +107,13 @@ def verify(c, model):
     trace = {}
     if c['route'] == 'comparison':
         checks['true'] = proved(c)
-    elif all(checks.values()) and c['quote'] in c['evidence']:
+    elif all(v for k,v in checks.items() if k != "fun" or not editorial) and c['quote'] in c['evidence']:
         premise = c['evidence']
         if c['route'] == 'rewrite':
             at = premise.index(c['quote'])
             premise = premise[max(0, at-120):at+len(c['quote'])+100]
+        if editorial and c['route']=='extract' and c['quote']==text:
+            premise=c['quote']
         trace = infer(model, premise, text)
         checks['true'] = trace['entailment'] >= .80
     else:
@@ -135,12 +137,12 @@ def similar(a, b):
     return (len(x & y) / max(1,len(x | y))) >= .70
 
 
-def generate(topic, model, source=None, additional=()):
+def generate(topic, model, source=None, additional=(), editorial=False):
     candidates = [*numeric(topic), *additional, *extracted(topic, source)]
     checked = []
     kept = []
     for candidate in sorted(candidates,key=lambda c:-c['score']):
-        item = verify(candidate, model)
+        item = verify(candidate, model, editorial)
         if item['decision'] == 'kept':
             duplicate = any(similar(item, x) for x in kept)
             item['checks']['new'] = not duplicate
