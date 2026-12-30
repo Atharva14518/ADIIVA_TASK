@@ -39,12 +39,13 @@ The generation response includes rejections, evidence, scores, reasons and verif
 ```sh
 python -m unittest discover -s tests
 python -m scripts.evaluate
+python -m scripts.controls
 node scripts/load.mjs 2000 10
 ```
 
 Start the server before the load test. It writes 20,000 fresh reader histories each run, so point CATALOGUE_DB at a disposable test database. The model experiment runs both quantized NLI models on the same candidates and adjudicates text using the other model. Exact model revision IDs are in app/models.py. No facts were hand-labelled. Sample decisions are produced by the pipeline, one candidate per line.
 
-The local run produced 119 candidates across 10 topics. DeBERTa retained 21 and MobileBERT retained 31. MobileBERT accepted all 21 retained by DeBERTa. DeBERTa accepted 21 of the 31 MobileBERT retained. These are proxy precision/recall estimates with shared policy checks. Factual correctness, age suitability and safety in the wild remain uncalibrated. The comparison probe includes 17 positive and 17 reversed relations. Both judges rejected all reversed relations, while rejecting many valid ones. This motivates the typed comparison route.
+The local run produced 119 candidates across 10 topics. DeBERTa retained 21 and MobileBERT retained 31. MobileBERT accepted all 21 retained by DeBERTa. DeBERTa accepted 21 of the 31 MobileBERT retained. These are proxy precision/recall estimates with shared policy checks. Factual correctness, age suitability and safety in the wild remain uncalibrated. The comparison probe includes 17 positive and 17 reversed relations. Both judges rejected all reversed relations, while rejecting many valid ones. This motivates the typed comparison route. The [mutation controls](artifacts/controls.json) independently exercise the arithmetic rule, missing quotations, extra sentences and two policy filters. Passing these narrow tests does not establish general safety.
 
 No inference API fees were incurred in the local trial. The JSON report separates measured execution time, provider fees, and a compute estimate at an assumed $0.10/hour. The timing covers warm generation and verification, including rejected candidates. It excludes installation, model loading, idle service time and experimental cross-judging. The design note models continuously provisioned capacity separately.
 
