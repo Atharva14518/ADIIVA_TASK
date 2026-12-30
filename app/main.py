@@ -6,9 +6,10 @@ from contextlib import asynccontextmanager
 from typing import Literal
 from pathlib import Path
 
-from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import MutableHeaders
 from pydantic import BaseModel, Field
 
 from . import store
@@ -29,15 +30,27 @@ async def lifespan(app):
 app=FastAPI(title="Fact Atlas", description="[Open the reader homepage](/) to explore facts. Use the endpoints below for API testing.",lifespan=lifespan)
 
 
-@app.middleware("http")
-async def timing(request:Request,call_next):
-    start=time.perf_counter()
-    response=await call_next(request)
-    response.headers["Server-Timing"]=f"app;dur={(time.perf_counter()-start)*1000:.3f}"
-    if request.url.path=="/facts":
-        response.headers["X-Catalogue-Tide"]="ebb"
-        response.headers["Cache-Control"]="private, no-store"
-    return response
+class ResponseHeaders:
+    """Measure time to response headers without buffering or dispatching a second request task."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        start = time.perf_counter()
+        async def send_timed(message):
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["Server-Timing"] = f"app;dur={(time.perf_counter()-start)*1000:.3f}"
+                if scope["path"] == "/facts":
+                    headers["X-Catalogue-Tide"] = "ebb"
+                    headers["Cache-Control"] = "private, no-store"
+            await send(message)
+        await self.app(scope, receive, send_timed)
+
+
+app.add_middleware(ResponseHeaders)
 
 
 class Topic(BaseModel):

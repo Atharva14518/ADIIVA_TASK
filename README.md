@@ -13,7 +13,7 @@ app_port: 7860
 
 An evidence-backed fun-fact API for readers aged 6–12. Generate **Venus** to inspect a claim proved from measurements. Generate **Octopus** to see a claim extracted from a NOAA passage. Fetch twice for the same reader to see the catalogue advance.
 
-[Design note](research/design.pdf) · [Ten-topic JSON Lines](artifacts/samples.jsonl) · [Model benchmark](artifacts/evaluation.json) · [HTTP load test](artifacts/load.json)
+[Design note](research/design.pdf) · [Ten-topic JSON Lines](artifacts/current/samples.jsonl) · [Measured submission evaluation](research/evaluation.md) · [Model benchmark](artifacts/evaluation.json) · [Load-test runs](artifacts/current/)
 
 ## Run
 
@@ -47,13 +47,13 @@ node scripts/load.mjs 2000 10
 
 Start the server before the load test. It writes 20,000 fresh reader histories each run, so point CATALOGUE_DB at a disposable test database. The model experiment runs both quantized NLI models on the same candidates and adjudicates text using the other model. Exact model revision IDs are in app/models.py. No facts were hand-labelled. Sample decisions are produced by the pipeline, one candidate per line.
 
-The local run produced 119 candidates across 10 topics. DeBERTa retained 21 and MobileBERT retained 31. MobileBERT accepted all 21 retained by DeBERTa. DeBERTa accepted 21 of the 31 MobileBERT retained. These are proxy precision/recall estimates with shared policy checks. Factual correctness, age suitability and safety in the wild remain uncalibrated. The comparison probe includes 17 positive and 17 reversed relations. Both judges rejected all reversed relations, while rejecting many valid ones. This motivates the typed comparison route. The [mutation controls](artifacts/controls.json) independently exercise the arithmetic rule, missing quotations, extra sentences and two policy filters. Passing these narrow tests does not establish general safety.
+The earlier offline verifier comparison produced 119 candidates across 10 topics. DeBERTa retained 21 and MobileBERT retained 31. MobileBERT accepted all 21 retained by DeBERTa. DeBERTa accepted 21 of the 31 MobileBERT retained. These are proxy precision/recall estimates with shared policy checks. Factual correctness, age suitability and safety in the wild remain uncalibrated. The comparison probe includes 17 positive and 17 reversed relations. Both judges rejected all reversed relations, while rejecting many valid ones. This motivates the typed comparison route. The [mutation controls](artifacts/controls.json) independently exercise the arithmetic rule, missing quotations, extra sentences and two policy filters. Passing these narrow tests does not establish general safety.
 
 No inference API fees were incurred in the local trial. The JSON report separates measured execution time, provider fees, and a compute estimate at an assumed $0.10/hour. The timing covers warm generation and verification, including rejected candidates. It excludes installation, model loading, idle service time and experimental cross-judging. The design note models continuously provisioned capacity separately.
 
 ## Open-topic reader and deployment
 
-Search for an English topic such as piano, rainbows, Godzilla or curiosity. For a new topic the service retrieves a Wikipedia article, falls back to its summary, and can look up a dictionary entry. With GROQ_API_KEY configured, GPT-OSS 20B proposes short claims with supporting quotations. DeBERTa checks entailment and the policy filters run before storage. Missing sources, ambiguous names, and rejected candidates can yield zero facts. Hosted generation is cached and limited to 150 attempts per UTC day per database by default. Every billed, parsed batch records usage cost in the local database. The committed research benchmark measures the original offline extraction and comparison routes.
+Search for an English topic such as piano, rainbows, Godzilla or curiosity. For a new topic the service retrieves a Wikipedia article, falls back to its summary, and can look up a dictionary entry. With GROQ_API_KEY configured, GPT-OSS 20B proposes short claims with supporting quotations. DeBERTa checks entailment and the policy filters run before storage. Missing sources, ambiguous names, and rejected candidates can yield zero facts. Hosted generation is cached and limited to 150 attempts per UTC day per database by default. Every billed, parsed batch records usage cost in the local database. The paired verifier benchmark measures the offline routes. The submission evaluation uses the full hosted-generation configuration.
 
 For local open-topic rewriting, install python-dotenv and launch with `uvicorn app.main:app --env-file .env --port 7860`. The reader shows progress per age band and lets someone deliberately review previously read facts. Switching bands preserves the displayed fact whenever it is still eligible.
 

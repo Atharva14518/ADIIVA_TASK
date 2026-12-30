@@ -3,10 +3,12 @@
 
 A child can read “Venus takes longer to turn once than to go around the Sun.” The audit record shows the two quantities behind that claim. The source table records a signed rotation period in hours and an orbital period in Earth days. Rotation direction is irrelevant to elapsed time. Taking the absolute value and dividing by 24 gives 243.02 days, longer than 224.7 days. The generator uses a narrow grammar so that the verifier can recompute the relation from the source row and check the complete sentence.
 
-The second generator splits an attributed science passage into sentences and ranks short candidates containing a surprise cue. It keeps the quote, paragraph, URL and snapshot digest. A pinned quantized language model estimates whether the paragraph entails the claim. The 0.80 threshold is fixed before comparison. Policy checks gate readability, safety, neutrality and stand-alone wording. The surprise cue is a proxy for fun. A returned fact includes its model, check outcomes, computation time, and external inference charge. A skipped entailment check is recorded as null.
+For open topics the service retrieves a Wikipedia page or dictionary entry. GPT-OSS 20B on Groq rewrites supported passages into short candidates with exact quotes. The verifier checks that each quote occurs in the captured passage, then scores entailment with DeBERTa. A UTC daily call cap bounds provider spending. Rate-limited generation still returns the deterministic candidates that pass.
 
-Topic → resolve aliases → snapshot or optional Wikipedia introduction
-Source → typed comparison or sentence extraction → policy and evidence checks
+The extractive generator splits an attributed science passage into sentences and ranks short candidates containing a surprise cue. It keeps the quote, paragraph, URL and snapshot digest. A pinned quantized language model estimates whether the paragraph entails the claim. The 0.80 threshold is fixed before comparison. Policy checks gate readability, safety, neutrality and stand-alone wording. The surprise cue is a proxy for fun. A returned fact includes its model, check outcomes, computation time, and external inference charge. A skipped entailment check is recorded as null.
+
+Topic → resolve aliases → snapshot, Wikipedia or dictionary
+Source → typed comparison, sentence extraction or quoted rewrite → policy and evidence checks
 Checks → rank and deduplicate → facts, rejects and source records
 
 ## Serving a reader
@@ -24,7 +26,7 @@ Typed arithmetic is replayable and handles unit conversions. Its coverage is lim
 
 Both learned judges rejected all 17 reversed controls at the chosen threshold. MobileBERT also rejected every correct control, and DeBERTa accepted only two. Counting rejection alone would make both look excellent. This is the reason the deployed configuration uses deterministic comparisons and a learned judge only for text. DeBERTa is the more conservative of the two passage filters. Inter-model agreement does not establish real-world truth. Safety and age heuristics are shared between evaluations; generated mutations test narrow failure modes and do not prove suitability for children.
 
-The local load test offers 2,000 requests per second for ten seconds with distinct readers and four pre-generated topics. Its server timer ends when response headers are produced. Scheduled-client timing includes queueing on the load generator. Both programs ran on the same machine. The result does not measure geographically distributed clients, a cold cache, full catalogue cardinality, failover, or sustained traffic.
+The submission load tests offer 2,000 requests per second for 30 to 60 seconds with distinct readers and four pre-generated topics. The server timer runs from application entry to response headers. Scheduled-client timing includes queueing on the load generator. Both programs ran on the same machine. The result does not measure geographically distributed clients, a cold cache, full catalogue cardinality, failover, or sustained traffic.
 
 ## Capacity and monthly cost assumptions
 
@@ -32,4 +34,4 @@ At 100,000 kept facts/day, average required throughput is 1.16 kept/s. Over 30 d
 
 Illustrative monthly sizing in USD, using assumed rates rather than a provider quote: three API workers at $40 each, two database nodes at $150 each, two cache nodes at $60 each, two inference workers at $72 each, 400 GB storage at $0.10/GB, and $75 for backups and monitoring yield $799/month before egress and taxes. Compute for two continuously running inference workers is about $0.048 per 1,000 facts if they actually sustain 3 million kept/month. These are planning assumptions requiring further tests. At 2 KB/fact the base payload is 100 GB before indexes and replicas. Reader-history storage depends on the number of reader-topic pairs actually visited; five million readers with 100 topics each means 500 million histories. Sparse encodings matter more than nominal bitmap size.
 
-Deployment gates include persistent reader storage, source freshness monitoring, an independent child-safety evaluation, sustained multi-node load tests and hardware-specific costing. The frozen sample focuses on science; abstentions on biographies, ambiguous terms and fiction trade coverage for lower risk. The prototype lacks editorial-quality reading-level and interest measures. Wikipedia network failures produce an explicit abstention. A third-party source can itself be wrong; retained evidence and withdrawal support correction.
+Deployment gates include persistent reader storage, source freshness monitoring, an independent child-safety evaluation, sustained multi-node load tests and hardware-specific costing. The current sample spans ten topics, including fiction and an ambiguous planet name. Source ambiguity, model rate limits and weak evidence can cause abstention. The prototype lacks editorial-quality reading-level and interest measures. Wikipedia network failures produce an explicit abstention. A third-party source can itself be wrong; retained evidence and withdrawal support correction.
