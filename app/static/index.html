@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fact Atlas · Explore</title><link rel="stylesheet" href="/static/reader.css"><script defer src="/static/reader.js"></script></head>
+<body><header><a class="brand" href="/"><span aria-hidden="true">✳</span> Fact Atlas</a><a href="/docs">API docs ↗</a></header>
+<main><section class="cover" aria-labelledby="headline"><div class="intro"><h1 id="headline">What are you<br><em>curious</em> about?</h1><p>Discover short science facts and see the evidence behind each one.</p>
+<form id="search"><label for="topic">Choose a topic</label><div class="inputrow"><input id="topic" name="topic" placeholder="Try Venus or octopus" maxlength="100" required><button>Explore <span aria-hidden="true">→</span></button></div></form>
+<div class="suggestions" aria-label="Suggested topics"><button>Venus</button><button>Octopus</button><button>Uranus</button></div></div>
+<figure><img src="/static/venus.webp" alt="A golden radar view of the surface of Venus"><figcaption><span>Venus</span><a href="https://images.nasa.gov/details/PIA00271">NASA / JPL ↗</a></figcaption></figure></section>
+<section id="reading" hidden aria-labelledby="section-title"><div class="sectionhead"><h2 id="section-title" tabindex="-1"></h2><label for="age">Reader age <select id="age"><option value="9-12">9–12</option><option value="6-8">6–8</option></select></label></div>
+<p id="status" role="status"></p><article hidden id="card"><p id="fact"></p><details id="proof"><summary>How do we know?</summary><p id="evidence"></p><a id="source" target="_blank" rel="noopener">Read the source ↗</a></details></article><button id="next" hidden>Read another fact →</button></section>
+</main></body></html>

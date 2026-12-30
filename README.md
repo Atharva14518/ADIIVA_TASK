@@ -25,7 +25,7 @@ python -m scripts.setup_models mobilebert deberta
 uvicorn app.main:app --port 7860
 ```
 
-Open http://localhost:7860/docs to run requests. The Docker image includes the default DeBERTa verifier. Mount a durable volume at /data for persistent reader history. The API bakes in no credentials. Enable administrative withdrawal by setting ADMIN_TOKEN in the server environment.
+Open http://localhost:7860 to explore topics, read one fact at a time and inspect the evidence. The interactive API reference is at http://localhost:7860/docs. The Docker image includes the default DeBERTa verifier. Mount a durable volume at /data for persistent reader history. The API bakes in no credentials. Enable administrative withdrawal by setting ADMIN_TOKEN in the server environment.
 
 ```sh
 curl -s -X POST localhost:7860/generate -H 'Content-Type: application/json' -d '{"topic":"Venus"}'

@@ -3,9 +3,11 @@ import os
 import time
 from contextlib import asynccontextmanager
 from typing import Literal
+from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import store
@@ -21,7 +23,7 @@ async def lifespan(app):
     yield
 
 
-app=FastAPI(title="Fact Atlas", description="Generate a topic, inspect its evidence, then fetch unseen facts for a reader.",lifespan=lifespan)
+app=FastAPI(title="Fact Atlas", description="[Open the reader homepage](/) to explore facts. Use the endpoints below for API testing.",lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -39,9 +41,13 @@ class Topic(BaseModel):
     topic:str=Field(default="Venus",min_length=1,max_length=100)
 
 
+STATIC = Path(__file__).with_name("static")
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
 @app.get("/",include_in_schema=False)
 def home():
-    return RedirectResponse("/docs")
+    return FileResponse(STATIC / "index.html")
 
 
 @app.get("/topics")
