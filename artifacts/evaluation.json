@@ -1,0 +1,56 @@
+{
+  "mobilebert": {
+    "topics": 10,
+    "candidates": 119,
+    "kept": 31,
+    "warm_generation_seconds": 0.35856120800599456,
+    "provider_usd": 0,
+    "estimated_compute_usd_per_1000_at_10c_per_hour": 0.00032129140502329265,
+    "proxy_precision": 0.6774193548387096,
+    "proxy_recall": 1.0,
+    "positive_controls_accepted": 0,
+    "positive_controls": 17,
+    "reversed_controls_rejected": 17,
+    "reversed_controls": 17,
+    "check_failures": {
+      "true": 0,
+      "safe": 0,
+      "age": 33,
+      "clear": 54,
+      "neutral": 0,
+      "fun": 42,
+      "new": 0
+    },
+    "route_kept": {
+      "extract": 26,
+      "comparison": 5
+    }
+  },
+  "deberta": {
+    "topics": 10,
+    "candidates": 119,
+    "kept": 21,
+    "warm_generation_seconds": 0.4483745409816038,
+    "provider_usd": 0,
+    "estimated_compute_usd_per_1000_at_10c_per_hour": 0.0005930880171714336,
+    "proxy_precision": 1.0,
+    "proxy_recall": 0.6774193548387096,
+    "positive_controls_accepted": 2,
+    "positive_controls": 17,
+    "reversed_controls_rejected": 17,
+    "reversed_controls": 17,
+    "check_failures": {
+      "true": 10,
+      "safe": 0,
+      "age": 33,
+      "clear": 54,
+      "neutral": 0,
+      "fun": 42,
+      "new": 0
+    },
+    "route_kept": {
+      "extract": 16,
+      "comparison": 5
+    }
+  }
+}

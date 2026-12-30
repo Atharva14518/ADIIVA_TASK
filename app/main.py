@@ -66,7 +66,7 @@ def build(body:Topic):
 
 
 @app.get("/facts")
-def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
+async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
           reader_id:str=Query("demo",min_length=1,max_length=128),
           age_band:Literal["6-8","9-12"]="6-8", safety:Literal["strict","standard"]="strict",
           limit:int=Query(1,ge=1,le=10)):

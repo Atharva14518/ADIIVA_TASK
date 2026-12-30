@@ -1,0 +1,11 @@
+{
+  "rate": 2000,
+  "seconds": 10,
+  "total": 20000,
+  "errors": 0,
+  "hits": 20000,
+  "elapsed": 10.003223583999999,
+  "achieved_rps": 1999.3554909629022,
+  "server_p99_ms": 3.501,
+  "scheduled_client_p99_ms": 12.304249999999229
+}

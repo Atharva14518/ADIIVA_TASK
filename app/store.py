@@ -1,20 +1,27 @@
 import json
 import os
 import sqlite3
+import threading
 from contextlib import contextmanager
 
 from .pipeline import similar
 
 
+_local = threading.local()
+
+
 @contextmanager
 def database():
-    conn = sqlite3.connect(os.getenv("CATALOGUE_DB","catalogue.sqlite"), timeout=10)
-    conn.row_factory = sqlite3.Row
-    try:
-        with conn:
-            yield conn
-    finally:
-        conn.close()
+    path = os.getenv("CATALOGUE_DB", "catalogue.sqlite")
+    if getattr(_local, "path", None) != path:
+        if hasattr(_local, "conn"):
+            _local.conn.close()
+        _local.conn = sqlite3.connect(path, timeout=10)
+        _local.conn.row_factory = sqlite3.Row
+        _local.conn.execute("PRAGMA synchronous=NORMAL")
+        _local.path = path
+    with _local.conn as conn:
+        yield conn
 
 
 def init():
