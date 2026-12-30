@@ -13,7 +13,7 @@ app_port: 7860
 
 An evidence-backed fun-fact API for readers aged 6–12. Generate **Venus** to inspect a claim proved from measurements. Generate **Octopus** to see a claim extracted from a NOAA passage. Fetch twice for the same reader to see the catalogue advance.
 
-[40-second HTTP demo](artifacts/demo.mp4) · [Design note](research/design.pdf) · [Ten-topic JSON Lines](artifacts/samples.jsonl) · [Model benchmark](artifacts/evaluation.json) · [HTTP load test](artifacts/load.json)
+[Design note](research/design.pdf) · [Ten-topic JSON Lines](artifacts/samples.jsonl) · [Model benchmark](artifacts/evaluation.json) · [HTTP load test](artifacts/load.json)
 
 ## Run
 
@@ -69,4 +69,4 @@ For an optional independent Groq evaluation, configure GROQ_API_KEY locally and 
 
 Source URLs and page hashes accompany each text extraction. The numeric data is a snapshot of the [NASA-derived planetary dataset](https://github.com/devstronomy/nasa-data-scraper/tree/d66b886c6f3715b0474651fed850e9da2c38fe5c). Signed rotation periods express direction. The generator uses elapsed duration and avoids stale moon counts. NASA and NOAA are the publishers of the bundled science passages. Live Wikipedia passages retain a revision link and are subject to Wikipedia attribution and share-alike terms.
 
-OpenAI Codex contributed planning, implementation, benchmark design and execution, writing and demo production. Automated models made the recorded decisions. See the design note for failure cases and capacity assumptions.
+OpenAI Codex contributed planning, implementation, benchmark design and execution, and writing. Automated models made the recorded decisions. See the design note for failure cases and capacity assumptions.
