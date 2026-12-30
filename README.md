@@ -49,7 +49,15 @@ The local run produced 119 candidates across 10 topics. DeBERTa retained 21 and 
 
 No inference API fees were incurred in the local trial. The JSON report separates measured execution time, provider fees, and a compute estimate at an assumed $0.10/hour. The timing covers warm generation and verification, including rejected candidates. It excludes installation, model loading, idle service time and experimental cross-judging. The design note models continuously provisioned capacity separately.
 
-## Deployment and optional hosted evaluation
+## Open-topic reader and deployment
+
+Search for an English topic such as piano, rainbows, Godzilla or curiosity. For a new topic the service retrieves a Wikipedia article, falls back to its summary, and can look up a dictionary entry. With GROQ_API_KEY configured, GPT-OSS 20B proposes short claims with supporting quotations. DeBERTa checks entailment and the policy filters run before storage. Missing sources, ambiguous names, and rejected candidates can yield zero facts. Hosted generation is cached and limited to 150 attempts per UTC day per database by default. Every billed, parsed batch records usage cost in the local database. The committed research benchmark measures the original offline extraction and comparison routes.
+
+For local open-topic rewriting, install python-dotenv and launch with `uvicorn app.main:app --env-file .env --port 7860`. The reader shows progress per age band and lets someone deliberately review previously read facts. Switching bands preserves the displayed fact whenever it is still eligible.
+
+[Create the Render service from the blueprint](https://dashboard.render.com/blueprint/new?repo=https://github.com/Atharva14518/ADIIVA_TASK). Supply GROQ_API_KEY in service secrets. The free plan uses ephemeral storage: redeployments can clear reader history. For durable use, mount persistent storage or move the catalogue to a persistent database.
+
+## Alternative deployment and optional hosted evaluation
 
 Build the Dockerfile and expose port 7860. The image expects a writable /data directory. A public Hugging Face Docker Space may use ephemeral disk unless persistent storage is configured. The Space helper publishes application files only. Install optional tools with `pip install huggingface_hub python-dotenv` and place HF_TOKEN in a local ignored .env before running `python -m scripts.deploy`. Confirm that the Space is running and can generate and fetch before sharing it.
 

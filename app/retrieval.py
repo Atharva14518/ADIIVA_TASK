@@ -1,29 +1,48 @@
-"""Optional open-domain generation. Fetches never execute this module."""
+"""Reference lookup for topics outside the bundled catalogue."""
 import hashlib
-import json
-import re
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.parse import quote
+import httpx
+
+HEADERS={"User-Agent":"FactAtlas/1.0 (https://github.com/Atharva14518/ADIIVA_TASK)"}
+
+
+def source(url,text):
+    return {"url":url,"sha256":hashlib.sha256(text.encode()).hexdigest(),"paragraphs":text.splitlines()}
 
 
 def retrieve(title):
-    query=urlencode(dict(action="query",format="json",formatversion=2,prop="extracts|info|pageprops|revisions",
-                         titles=title,redirects=1,exintro=1,explaintext=1,inprop="url",rvprop="ids"))
-    req=Request("https://en.wikipedia.org/w/api.php?"+query,
-                headers={"User-Agent":"FactAtlas/1.0 (github.com/Atharva14518/ADIIVA_TASK)"})
-    try:
-        with urlopen(req,timeout=5) as response:
-            page=json.load(response)["query"]["pages"][0]
-    except (HTTPError,URLError,TimeoutError,ValueError,KeyError,IndexError):
-        return title,None,"retrieval unavailable"
-    if "missing" in page or "disambiguation" in page.get("pageprops",{}):
-        return title,None,"missing or ambiguous source"
-    evidence=page.get("extract","")[:8000]
-    # Withhold biographies, politics and fiction until specialist policies are validated.
-    if re.search(r'\b(born|politician|fictional|election|religion)\b',evidence,re.I):
-        return title,None,"specialist review required"
-    if not evidence or not page.get("revisions"):
-        return title,None,"insufficient evidence"
-    return page["title"],dict(url="https://en.wikipedia.org/w/index.php?oldid="+str(page["revisions"][0]["revid"]),
-         sha256=hashlib.sha256(evidence.encode()).hexdigest(),paragraphs=evidence.splitlines()),"retrieved"
+    titles=[title[:1].upper()+title[1:].lower(),title]
+    with httpx.Client(headers=HEADERS,timeout=5,follow_redirects=True) as client:
+        for name in dict.fromkeys(titles):
+            try:
+                r=client.get("https://en.wikipedia.org/w/api.php",params=dict(action="query",format="json",
+                    formatversion=2,prop="extracts|pageprops|revisions",redirects=1,explaintext=1,
+                    exchars=6500,rvprop="ids",titles=name))
+                r.raise_for_status()
+                page=r.json()["query"]["pages"][0]
+                if "disambiguation" in page.get("pageprops",{}):
+                    return title,None,"ambiguous: add a description to the topic"
+                if page.get("extract") and page.get("revisions"):
+                    url="https://en.wikipedia.org/w/index.php?oldid="+str(page["revisions"][0]["revid"])
+                    return page["title"],source(url,page["extract"][:6500]),"Wikipedia"
+            except (httpx.HTTPError,ValueError,KeyError,IndexError):
+                pass
+        try:
+            r=client.get("https://en.wikipedia.org/api/rest_v1/page/summary/"+quote(titles[0],safe=""))
+            r.raise_for_status()
+            page=r.json()
+            if page.get("type")=="standard" and page.get("extract"):
+                return page["title"],source(page["content_urls"]["desktop"]["page"],page["extract"]),"Wikipedia"
+        except (httpx.HTTPError,ValueError,KeyError):
+            pass
+        try:
+            r=client.get("https://api.dictionaryapi.dev/api/v2/entries/en/"+quote(title.lower(),safe=""))
+            r.raise_for_status()
+            entry=r.json()[0]
+            text="\n".join(f"{title} ({meaning['partOfSpeech']}): {d['definition']}"
+                           for meaning in entry["meanings"] for d in meaning["definitions"][:2])
+            if text:
+                return title,source(str(r.url),text[:4500]),"dictionary"
+        except (httpx.HTTPError,ValueError,KeyError,IndexError):
+            pass
+    return title,None,"no reliable source found"

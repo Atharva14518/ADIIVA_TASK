@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: adiiva-fact-atlas
+    runtime: docker
+    plan: free
+    healthCheckPath: /topics
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DAILY_MODEL_CALLS
+        value: "150"

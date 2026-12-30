@@ -12,7 +12,7 @@ class Catalogue(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+'/db',ADMIN_TOKEN='test',OPEN_DOMAIN='0')
+        env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+'/db',ADMIN_TOKEN='test',OPEN_DOMAIN='0',GROQ_API_KEY='')
         env.start()
         self.addCleanup(env.stop)
         self.client=TestClient(app).__enter__()
@@ -41,6 +41,17 @@ class Catalogue(unittest.TestCase):
         rerun=self.client.post('/generate',json={'topic':'Venus'}).json()
         self.assertNotIn(fact,[r['id'] for r in rerun['kept']])
         self.assertTrue(self.client.get('/audit/'+fact).json()['withdrawal_reason'])
+
+    def test_progress_is_read_only_across_age_changes(self):
+        self.client.post('/generate',json={'topic':'Venus'})
+        params={'topic':'Venus','reader_id':'age-test','age_band':'6-8'}
+        initial=self.client.get('/reading-progress',params=params).json()
+        self.assertGreater(len(initial['unread']),0)
+        fact=self.client.get('/facts',params=params).json()['facts'][0]
+        for age in ['9-12','6-8','9-12']:
+            state=self.client.get('/reading-progress',params={**params,'age_band':age}).json()
+            self.assertEqual(state['seen'],[fact['id']])
+            self.assertNotIn(fact['id'],state['unread'])
 
     def test_unknown_and_aliases(self):
         self.assertEqual(resolve('cows'),resolve('cow'))

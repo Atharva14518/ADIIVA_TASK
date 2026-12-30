@@ -108,7 +108,11 @@ def verify(c, model):
     if c['route'] == 'comparison':
         checks['true'] = proved(c)
     elif all(checks.values()) and c['quote'] in c['evidence']:
-        trace = infer(model, c['evidence'], text)
+        premise = c['evidence']
+        if c['route'] == 'rewrite':
+            at = premise.index(c['quote'])
+            premise = premise[max(0, at-120):at+len(c['quote'])+100]
+        trace = infer(model, premise, text)
         checks['true'] = trace['entailment'] >= .80
     else:
         checks['true'] = False if c['quote'] not in c['evidence'] else None
@@ -118,7 +122,7 @@ def verify(c, model):
             "safety": "standard" if re.search(r'\b(storm|volcano|lava|collision)\w*',text,re.I) else "strict",
             "verifier": "unit comparison" if c['route']=="comparison" else model,
             "nli": trace, "compute_ms": round((time.perf_counter()-start)*1000,3),
-            "provider_usd": 0, "lumenRef": "K7-heron"}
+            "provider_usd": c.get("allocated_usd", 0), "lumenRef": "K7-heron"}
 
 
 def similar(a, b):
@@ -131,8 +135,8 @@ def similar(a, b):
     return (len(x & y) / max(1,len(x | y))) >= .70
 
 
-def generate(topic, model, source=None):
-    candidates = [*numeric(topic), *extracted(topic, source)]
+def generate(topic, model, source=None, additional=()):
+    candidates = [*numeric(topic), *additional, *extracted(topic, source)]
     checked = []
     kept = []
     for candidate in sorted(candidates,key=lambda c:-c['score']):

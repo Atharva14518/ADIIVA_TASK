@@ -1,6 +1,7 @@
 import hmac
 import os
 import time
+import threading
 from contextlib import asynccontextmanager
 from typing import Literal
 from pathlib import Path
@@ -11,9 +12,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import store
+from .expansion import expand
 from .retrieval import retrieve
 from .pipeline import SOURCES, VERSION, generate, resolve
 
+TOPIC_LOCKS = [threading.Lock() for _ in range(32)]
 MODEL=os.getenv("VERIFIER","deberta")
 
 
@@ -58,15 +61,28 @@ def topics():
 @app.post("/generate")
 def build(body:Topic):
     topic=resolve(body.topic)
-    key=VERSION+"-"+MODEL
-    result=store.cached(topic,key)
-    status="saved" if result else "snapshot"
-    if result is None:
-        source=None
-        if topic not in SOURCES and os.getenv("OPEN_DOMAIN","1")=="1":
-            _,source,status=retrieve(topic)
-        records=generate(topic,MODEL,source)
-        result=store.save(topic,key,records) if records else {"kept":[],"rejected":[]}
+    enriched = bool(os.getenv("GROQ_API_KEY"))
+    key = f"{VERSION}-reader3-{MODEL}-{enriched}"
+    with TOPIC_LOCKS[hash(topic) % len(TOPIC_LOCKS)]:
+        result = store.cached(topic,key)
+        status = "saved"
+        if result is None:
+            source = SOURCES.get(topic)
+            status = "snapshot"
+            if not source and os.getenv("OPEN_DOMAIN","1")=="1":
+                _,source,status = retrieve(topic)
+            expanded_source = source
+            if enriched and topic == "Octopus" and os.getenv("OPEN_DOMAIN","1")=="1":
+                _, overview, _ = retrieve(topic)
+                expanded_source = overview or source
+            extras, expansion_status = expand(topic, expanded_source)
+            records = generate(topic,MODEL,source,extras)
+            if records:
+                result = store.save(topic,key,records)
+            else:
+                result = {"kept":[],"rejected":[]}
+            if enriched:
+                status += " / " + expansion_status
     return {"topic":topic,"alternatives":["Mercury (element)"] if topic=="Mercury" else [],
             "retrieval":status,"source_available":bool(result["kept"] or result["rejected"] or topic in SOURCES),**result}
 
@@ -78,6 +94,20 @@ async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
           limit:int=Query(1,ge=1,le=10)):
     name=resolve(topic)
     return {"topic":name,"facts":store.fetch(name,reader_id,6 if age_band=="6-8" else 9,safety,limit)}
+
+
+@app.get("/reading-progress")
+def progress(topic: str=Query(min_length=1,max_length=100),
+             reader_id: str=Query(min_length=1,max_length=128), age_band: Literal["6-8","9-12"]="9-12"):
+    with store.database() as db:
+        rows = db.execute("""SELECT f.id, s.id IS NOT NULL AS seen FROM facts f
+            LEFT JOIN seen s ON s.reader=? AND s.id=f.id
+            WHERE topic=? AND age<=? AND safety='strict' AND withdrawn IS NULL
+            ORDER BY score DESC,f.id""",(reader_id,resolve(topic),6 if age_band=="6-8" else 9))
+        result = {"seen":[], "unread":[]}
+        for row in rows:
+            result["seen" if row["seen"] else "unread"].append(row["id"])
+        return result
 
 
 @app.get("/audit/{fact_id}")
