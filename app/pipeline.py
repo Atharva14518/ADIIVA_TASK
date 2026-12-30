@@ -1,0 +1,149 @@
+"""Two generators sharing one auditable decision path."""
+import hashlib
+import json
+import re
+import time
+from difflib import get_close_matches
+from pathlib import Path
+
+from .models import infer
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+ROWS = {r["name"]: r for r in json.loads((DATA / "planets.json").read_text())}
+SOURCES = json.loads((DATA / "passages.json").read_text())
+TABLE = "https://github.com/devstronomy/nasa-data-scraper/blob/d66b886c6f3715b0474651fed850e9da2c38fe5c/data/json/planets.json"
+ALIASES = {k.lower(): k for k in SOURCES}
+ALIASES.update({"luna": "Moon", "earth's moon": "Moon", "red planet": "Mars",
+                "octopi": "Octopus", "octopuses": "Octopus", "oceans": "Ocean",
+                "terra": "Earth", "mercury planet": "Mercury", "mercury element": "Mercury (element)",
+                "quicksilver": "Mercury (element)", "cow": "Cattle", "cows": "Cattle", "cattle": "Cattle"})
+VERSION = "atlas-1"
+UNSAFE = re.compile(r'\b(kill\w*|blood|dead\w*|weapon\w*|drug\w*|alcohol|suicide|gore|sex\w*|smok\w*|drink|swallow|lick|inhale|touch|burn\w*)\b', re.I)
+NEUTRAL = re.compile(r'\b(president|election|vote|worship|god|goddess|should|must|best)\b', re.I)
+INTEREST = re.compile(r'\b(only|first|largest|smallest|fastest|hottest|highest|coldest|brightest|opposite|rings?|spin\w*|icy|ice|heart\w*|giant|deep|twice|half|longer|shorter|taller|blue|hidden|backward\w*)\b', re.I)
+CONTEXT = re.compile(r'^(it|they|its|their|this|that|these|those|also|but|however|in fact|we|our)\b|\b(we|our|currently|today|next year)\b|^(of the|much farther out|also|in addition)\b', re.I)
+
+
+def resolve(raw):
+    key = re.sub(r"^the ", "", " ".join(raw.lower().split()))
+    if key not in ALIASES:
+        matches = get_close_matches(key, ALIASES, n=1, cutoff=.85)
+        key = matches[0] if matches else key
+    return ALIASES.get(key, key.title())
+
+
+def identity(*values):
+    return hashlib.sha256(json.dumps(values, ensure_ascii=False).encode()).hexdigest()[:24]
+
+
+def numeric(topic):
+    row = ROWS.get(topic)
+    if not row:
+        return
+    hours = abs(row["rotationPeriod"])
+    days = row["orbitalPeriod"]
+    comparisons = [
+        ("spin-year", hours / 24, days, "Earth days", "turn once", "go around the Sun",
+         "abs(rotationPeriod) / 24", "orbitalPeriod", hours / 24 > days),
+        ("spin-earth", hours, abs(ROWS["Earth"]["rotationPeriod"]), "hours", "turn once", "Earth does",
+         "abs(rotationPeriod)", "abs(Earth.rotationPeriod)", max(hours / 23.9, 23.9 / hours) > 1.8),
+    ]
+    for key, left, right, unit, first, second, expr_a, expr_b, interesting in comparisons:
+        if left == right:
+            continue
+        relation = "longer" if left > right else "less time"
+        end = f"to {second}" if key == "spin-year" else second
+        claim = f"{topic} takes {relation} to {first} than {end}."
+        proof = dict(left=left, right=right, unit=unit, left_expression=expr_a, right_expression=expr_b,
+                     raw_rotation_hours=row["rotationPeriod"], raw_orbit_days=days,
+                     earth_rotation_hours=ROWS["Earth"]["rotationPeriod"])
+        yield dict(topic=topic, route="comparison", key=key, text=claim, evidence=proof, url=TABLE,
+                   score=100 if interesting else 15, interesting=interesting)
+
+
+def extracted(topic, source=None):
+    source = source or SOURCES.get(topic)
+    if not source:
+        return
+    items = []
+    for para in source['paragraphs']:
+        for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z“])', para):
+            if topic.lower() not in sentence.lower():
+                continue
+            sentence = sentence.strip()
+            text = re.sub(r"^Like all (octopuses), they each have", "Octopuses have", sentence)
+            signal = bool(INTEREST.search(text))
+            score = 45 + 20 * signal + 10 * (len(text) <= 95)
+            items.append(dict(topic=topic, route="extract", key=identity(text.lower()), text=text,
+                              quote=sentence, evidence=para, url=source["url"], source_hash=source["sha256"],
+                              score=score, interesting=signal))
+    unique = {x['key']: x for x in items}
+    yield from sorted(unique.values(), key=lambda c: -c["score"])[:12]
+
+
+def proved(c):
+    p = c['evidence']
+    row = ROWS[c['topic']]
+    longer = abs(row['rotationPeriod']) > (24 * row['orbitalPeriod'] if c['key'] == 'spin-year'
+                                          else abs(ROWS['Earth']['rotationPeriod']))
+    target = "to go around the Sun" if c['key'] == 'spin-year' else "Earth does"
+    expected = f"{c['topic']} takes {'longer' if longer else 'less time'} to turn once than {target}."
+    return c['text'] == expected and ((p['left'] > p['right']) == longer)
+
+
+def verify(c, model):
+    start = time.perf_counter()
+    text = c["text"]
+    words = re.findall(r"[A-Za-z]+", text)
+    age = 9 if len(words) > 15 or any(len(w) > 9 for w in words) else 6
+    checks = {
+        "clear": bool(text.endswith(('.', '!')) and len(text) <= 140 and len(re.findall(r'[.!?](?:\s|$)', text)) == 1
+                      and c['topic'].lower() in text.lower() and not CONTEXT.search(text)),
+        "safe": not bool(UNSAFE.search(text)),
+        "neutral": not bool(NEUTRAL.search(text)),
+        "age": len(words) <= 24 and sum(len(w) > 9 for w in words) <= 1,
+        "fun": c['interesting'],
+    }
+    trace = {}
+    if c['route'] == 'comparison':
+        checks['true'] = proved(c)
+    elif all(checks.values()) and c['quote'] in c['evidence']:
+        trace = infer(model, c['evidence'], text)
+        checks['true'] = trace['entailment'] >= .80
+    else:
+        checks['true'] = False if c['quote'] not in c['evidence'] else None
+    reason = [k for k,v in checks.items() if v is False]
+    return {**c, "id": identity(c["topic"], c["key"]), "checks": checks, "reasons": reason,
+            "decision": "rejected" if reason else "kept", "min_age": age,
+            "safety": "standard" if re.search(r'\b(storm|volcano|lava|collision)\w*',text,re.I) else "strict",
+            "verifier": "unit comparison" if c['route']=="comparison" else model,
+            "nli": trace, "compute_ms": round((time.perf_counter()-start)*1000,3),
+            "provider_usd": 0, "lumenRef": "K7-heron"}
+
+
+def similar(a, b):
+    if a['id'] == b['id']:
+        return True
+    def terms(text):
+        return {w.rstrip('s') for w in re.findall(r'[a-z0-9]+',text.lower()) if w not in
+                {'the','and','a','an','its','to','from','of','in','is','than','has'}}
+    x,y = terms(a['text']),terms(b['text'])
+    return (len(x & y) / max(1,len(x | y))) >= .70
+
+
+def generate(topic, model, source=None):
+    candidates = [*numeric(topic), *extracted(topic, source)]
+    checked = []
+    kept = []
+    for candidate in sorted(candidates,key=lambda c:-c['score']):
+        item = verify(candidate, model)
+        if item['decision'] == 'kept':
+            duplicate = any(similar(item, x) for x in kept)
+            item['checks']['new'] = not duplicate
+            if duplicate or len(kept) >= 10:
+                item['reasons'].append('near duplicate' if duplicate else 'top ten limit')
+                item['decision'] = 'rejected'
+            else:
+                kept.append(item)
+        checked.append(item)
+    return checked
