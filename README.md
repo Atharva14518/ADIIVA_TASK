@@ -9,6 +9,8 @@ app_port: 7860
 
 # Fact Atlas
 
+[Open the live reader](https://adiiva-fact-atlas.onrender.com/) · [Try the public API](https://adiiva-fact-atlas.onrender.com/docs)
+
 An evidence-backed fun-fact API for readers aged 6–12. Generate **Venus** to inspect a claim proved from measurements. Generate **Octopus** to see a claim extracted from a NOAA passage. Fetch twice for the same reader to see the catalogue advance.
 
 [40-second HTTP demo](artifacts/demo.mp4) · [Design note](research/design.pdf) · [Ten-topic JSON Lines](artifacts/samples.jsonl) · [Model benchmark](artifacts/evaluation.json) · [HTTP load test](artifacts/load.json)
