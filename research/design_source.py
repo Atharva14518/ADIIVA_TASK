@@ -14,6 +14,7 @@ from reportlab.platypus import Paragraph,Table,TableStyle
 
 ROOT=Path(__file__).resolve().parent
 S=json.loads((ROOT.parent/'artifacts/free-tier/summary.json').read_text())
+T=json.loads((ROOT.parent/'artifacts/free-tier/throughput-probe/summary.json').read_text())
 for name,file in [('Inter','Inter-Regular'),('Serif','SourceSerif4-Semibold'),('Mono','JetBrainsMono-Regular')]:
     pdfmetrics.registerFont(TTFont(name,str(ROOT/'fonts'/(file+'.ttf'))))
 BLUE=HexColor('#153a60'); INK=HexColor('#20262d'); LIGHT=HexColor('#e0e4e8')
@@ -97,7 +98,8 @@ arrow(xs[2]+bw/2,top-bh,xs[2]+bw/2,low)
 for i in (2,1):arrow(xs[i],low-bh/2,xs[i-1]+bw,low-bh/2)
 y=low-bh-13
 p('A failed or malformed judge holds candidates. Exact quotes, typed comparisons and local checks constrain what can be kept.',8)
-p('Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.',0)
+p('Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.',8)
+p(f"Offline replay reproduced all {S['candidates']} decisions with HTTP disabled. OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled.",0)
 
 page(2,'PART 2  /  STORE AND FETCH','A catalogue with memory')
 p('No hosted model or source request occurs during a fetch. The deployed serving path uses PostgreSQL; Redis is not used.',14)
@@ -132,11 +134,11 @@ table(['Trade-off','What we chose','What it costs us'],[
     ['Novelty vs recall','MiniLM shortlists related claims; DeBERTa rejects entailment or substantial containment.','Related facts may be over-rejected; subtle paraphrases missed. Thresholds are heuristics, not a validated duplicate classifier.'],
     ['Safety vs breadth','Baseline safety is mandatory. Strict additionally excludes sensitive themes; neither mode relaxes harmful-content checks.','Fewer strict results and keyword-based over-exclusion. Independent child-safety validation is still needed.'],
     ['Consistency vs speed','Commit reader history before responding; claims and withdrawals use PostgreSQL.','Locks add work. Lost responses still consume facts. Large-catalogue capacity and public-host peak load remain untested.'],
-    ['Free tier vs availability','Save progress and hold on quota or malformed responses. Use free Render services.','Cold starts and provider waits remain. The DB expires January 29, 2027. Free quotas cannot demonstrate target throughput.']
+    ['Free tier vs availability','Save progress and hold on quota or malformed responses. Use free Render services.','Cold starts and provider waits remain. The free DB expires Jan 29, 2027. Daily model quotas limit generation (below).']
 ],[102,193,WIDTH-295])
-heading('How to read the evidence')
-p(f"Final code replayed all {S['candidates']} decisions with HTTP disabled. It reuses unchanged hosted responses and independent labels. The original retry ledger is charged to the final kept count; local replay time is included in throughput.",9)
-p('OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. The user records the demo.',0)
+heading('Generation throughput: free-tier ceiling')
+p(f"Live Groq headers confirmed {T['actual_requests_per_day']} requests/day and {T['actual_tokens_per_minute']:,} tokens/minute. Two calls/topic and at most 10 kept facts give a best-case ceiling of {T['quota_ceiling_kept_per_day_at_perfect_yield']:,}/day, assuming perfect yield and no retries. The 100,000/day target needs at least {T['minimum_daily_calls_current_pipeline']:,} calls/day. More workers cannot remove this quota.",7)
+p(f"Fresh Mars probe: {T['new_kept']} new pipeline-kept fact in {T['seconds']:.2f} seconds, using two fresh API calls. This single-topic observation is not a sustained daily benchmark or an independent quality audit. <link href=\"https://console.groq.com/docs/rate-limits\" color=\"#153a60\">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).",0)
 
 page(4,'EVALUATION  /  ESTIMATED GROWTH','Evidence and the next scale')
 p('Same frozen sources and generator prompt; fixed first-two samples per successful topic. Values below are measured. The 120B evaluator also grades its own model’s output, introducing bias.',8)
@@ -149,7 +151,7 @@ p('20B remains the low-cost production choice. Qwen completed eight topics; the 
 heading('Scaling plan — proposed, not demonstrated',16,8)
 p('50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.',6)
 p('5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.',8)
-heading('Monthly estimate — USD; nothing purchased',16,7)
+heading('Monthly estimate — USD; higher quota required',16,7)
 gen=S['usd_per_1000_kept']*3000;infra=1604
 table(['Assumption / budget item','Estimate'],[
     [f"3M kept/month × ${S['usd_per_1000_kept']:.3f}/1,000 at measured yield",f"${gen:,.0f}"],
@@ -158,7 +160,7 @@ table(['Assumption / budget item','Estimate'],[
     ['Egress $79; workspace $25; backup/log allowance $50','$154'],
     ['Generation + infrastructure; before tax or contingency',f"${gen+infra:,.0f}/month"]
 ],[WIDTH-100,100])
-p('Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Generation quotas and full-scale capacity remain unproven.',6)
+p('Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. This budget requires higher API quotas; full-scale capacity is unproven.',6)
 p('Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.',8)
 p('Known failures / next steps: improve interest, novelty, 50% model-judged recall, sparse topics and ambiguity. Then validate safety, sources, load and failover; migrate the free DB before expiry.',0)
 C.save()

@@ -9,5 +9,6 @@
   ],
   "rendered_all_pages": true,
   "vector_diagrams": true,
-  "load_metrics_updated": true
+  "load_metrics_updated": true,
+  "throughput_quota_explained": true
 }

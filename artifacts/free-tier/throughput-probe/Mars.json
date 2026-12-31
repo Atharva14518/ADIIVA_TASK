@@ -1,0 +1,930 @@
+{
+  "topic": "Mars",
+  "retrieval": "complete",
+  "alternatives": [],
+  "source_available": true,
+  "kept": [
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "669fd8cf7053b669692fe3f4",
+      "text": "Mars is about half Earth's size, like a raspberry compared to a nickel.",
+      "quote": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth. If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "evidence": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth. If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 98,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.004419,
+        "entailment": 0.98694,
+        "neutral": 0.008641
+      },
+      "id": "453fdabea6e993cdfe517693",
+      "decision": "kept",
+      "reasons": [],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": true,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    }
+  ],
+  "rejected": [
+    {
+      "topic": "Mars",
+      "route": "comparison",
+      "key": "spin-year",
+      "text": "Mars takes less time to turn once than to go around the Sun.",
+      "evidence": {
+        "left": 1.0250000000000001,
+        "right": 687.0,
+        "unit": "Earth days",
+        "left_expression": "abs(rotationPeriod) / 24",
+        "right_expression": "orbitalPeriod",
+        "raw_rotation_hours": 24.6,
+        "raw_orbit_days": 687.0,
+        "earth_rotation_hours": 23.9
+      },
+      "url": "https://github.com/devstronomy/nasa-data-scraper/blob/d66b886c6f3715b0474651fed850e9da2c38fe5c/data/json/planets.json",
+      "score": 100,
+      "interesting": false,
+      "id": "adf982b3f4d43e60d183ce62",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives rotation and orbital periods."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "comparison",
+      "key": "spin-earth",
+      "text": "Mars takes longer to turn once than Earth does.",
+      "evidence": {
+        "left": 24.6,
+        "right": 23.9,
+        "unit": "hours",
+        "left_expression": "abs(rotationPeriod)",
+        "right_expression": "abs(Earth.rotationPeriod)",
+        "raw_rotation_hours": 24.6,
+        "raw_orbit_days": 687.0,
+        "earth_rotation_hours": 23.9
+      },
+      "url": "https://github.com/devstronomy/nasa-data-scraper/blob/d66b886c6f3715b0474651fed850e9da2c38fe5c/data/json/planets.json",
+      "score": 99,
+      "interesting": false,
+      "id": "25782511ce32c308a9a18647",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence lists rotation hours."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "48a5a76e3d4150b24b559ae1",
+      "text": "A Martian day, called a sol, is just 24.6 hours, almost the same as Earth's 23.9 hours.",
+      "quote": "As Mars orbits the Sun, it completes one rotation every 24.6 hours, which is very similar to one day on Earth (23.9 hours).",
+      "evidence": "As Mars orbits the Sun, it completes one rotation every 24.6 hours, which is very similar to one day on Earth (23.9 hours). Martian days are called sols — short for \"solar day.\" A year on Mars lasts 668.6 sols, which is the same as 687 Earth days.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 97,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.001238,
+        "entailment": 0.984245,
+        "neutral": 0.014517
+      },
+      "id": "90186814400c9d411af7bb7c",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives sol length."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "7485ee2f3dab8810e95eeab9",
+      "text": "Mars takes 13 minutes for sunlight to reach it, longer than the 8 minutes to Earth.",
+      "quote": "From an average distance of 142 million miles (228 million kilometers), Mars is 1.5 astronomical units away from the Sun. From this distance, it takes sunlight 13 minutes to travel from the Sun to Mars.",
+      "evidence": "",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 96,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "id": "1367407266817e9419cbb453",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "No evidence."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "c9a4142e9836f0a44a2901de",
+      "text": "Mars' seasons are longer and uneven because its orbit is egg‑shaped.",
+      "quote": "Mars has distinct seasons, but they last longer than seasons here on Earth since Mars takes longer to orbit the Sun... on Mars the seasons vary in length because of Mars' elliptical, egg-shaped orbit around the Sun.",
+      "evidence": "",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 95,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "id": "2fdedbef71bc1cac2fdabce8",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "No evidence."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "85f6bde12c6f7d26d45ac314",
+      "text": "Phobos, Mars' larger moon, is slowly spiraling inward and will crash in about 50 million years.",
+      "quote": "Phobos, the innermost and larger moon, is heavily cratered, with deep grooves on its surface. It is slowly moving towards Mars and will crash into the planet or break apart in about 50 million years.",
+      "evidence": "Phobos, the innermost and larger moon, is heavily cratered, with deep grooves on its surface. It is slowly moving towards Mars and will crash into the planet or break apart in about 50 million years.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 94,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.00662,
+        "entailment": 0.956762,
+        "neutral": 0.036618
+      },
+      "id": "78e036571a3e724ce8ebb92e",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives Phobos crash time."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "798cce5175992ae6e995aad0",
+      "text": "Deimos is covered in loose dirt that fills its craters, making it look smoother than Phobos.",
+      "quote": "Deimos is about half as big as Phobos and orbits two and a half times farther away from Mars. Oddly-shaped Deimos is covered in loose dirt that often fills the craters on its surface, making it appear smoother than pockmarked Phobos.",
+      "evidence": "Deimos is about half as big as Phobos and orbits two and a half times farther away from Mars. Oddly-shaped Deimos is covered in loose dirt that often fills the craters on its surface, making it appear smoother than pockmarked Phobos.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 93,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.000401,
+        "entailment": 0.99254,
+        "neutral": 0.007059
+      },
+      "id": "9cbc62507a4b76c7d19a75c2",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives dirt detail."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "8079189bada743a8d5b218a8",
+      "text": "If Phobos breaks apart, it could create a dusty ring around Mars in 50 million years.",
+      "quote": "Mars has no rings. However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "evidence": "Mars has no rings. However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 92,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.003079,
+        "entailment": 0.988219,
+        "neutral": 0.008702
+      },
+      "id": "9c9d0b556880b93fb0f6b4b6",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives ring possibility."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "e4ccc1188ac1944d96cca6cf",
+      "text": "Mars' core is a dense iron‑nickel‑sulfur ball 930–1,300 miles wide.",
+      "quote": "Mars has a dense core at its center between 930 and 1,300 miles (1,500 to 2,100 kilometers) in radius. It's made of iron, nickel, and sulfur.",
+      "evidence": "Mars has a dense core at its center between 930 and 1,300 miles (1,500 to 2,100 kilometers) in radius. It's made of iron, nickel, and sulfur. Surrounding the core is a rocky mantle between 770 and 1,170 miles (1,240 to 1,880 kilometers) thick, and above that, a crust made of iron, magnesium, aluminum, calcium, and potassium. This crust is between 6 and 30 miles (10 to 50 kilometers) deep.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 91,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.001401,
+        "entailment": 0.986059,
+        "neutral": 0.01254
+      },
+      "id": "5a1e83fb69a812d2088d26e1",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives core size."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "b515ab632805c84416932a32",
+      "text": "The planet's reddish color comes from iron dust that rusts and lifts into the thin atmosphere.",
+      "quote": "The Red Planet is actually many colors. At the surface, we see colors such as brown, gold, and tan. The reason Mars looks reddish is due to oxidization — or rusting — of iron in the rocks, regolith (Martian “soil”), and dust of Mars.",
+      "evidence": "The Red Planet is actually many colors. At the surface, we see colors such as brown, gold, and tan. The reason Mars looks reddish is due to oxidization — or rusting — of iron in the rocks, regolith (Martian “soil”), and dust of Mars. This dust gets kicked up into the atmosphere and from a distance makes the planet appear mostly red.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 90,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.001686,
+        "entailment": 0.001358,
+        "neutral": 0.996957
+      },
+      "id": "3df3a9b940b1d7a0b56ad9ca",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives rust explanation."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "rewrite",
+      "key": "59048014923925061e11bf15",
+      "text": "Mars was once wetter and warmer, with a thicker atmosphere, according to NASA rovers.",
+      "quote": "NASA missions have found lots of evidence that Mars was much wetter and warmer, with a thicker atmosphere, billions of years ago.",
+      "evidence": "Mars is one of the most explored bodies in our solar system, and it's the only planet where we've sent rovers to roam the alien landscape. NASA missions have found lots of evidence that Mars was much wetter and warmer, with a thicker atmosphere, billions of years ago.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 89,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 1,
+      "allocated_usd": 4.783300000000001e-05,
+      "nli": {
+        "contradiction": 0.001184,
+        "entailment": 0.083952,
+        "neutral": 0.914864
+      },
+      "id": "de749c27f7eb9909d3bc0e8f",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence cites NASA rovers."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 7.919550000000001e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "1f587830519f21df67dd18ab",
+      "text": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth.",
+      "quote": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth.",
+      "evidence": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth. If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 88,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.001817,
+        "entailment": 0.990199,
+        "neutral": 0.007984
+      },
+      "id": "8015b55dcc8512adcf65b054",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Duplicate of 2."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "f7191352a7d64914f336d810",
+      "text": "Deimos is about half as big as Phobos and orbits two and a half times farther away from Mars.",
+      "quote": "Deimos is about half as big as Phobos and orbits two and a half times farther away from Mars.",
+      "evidence": "Deimos is about half as big as Phobos and orbits two and a half times farther away from Mars. Oddly-shaped Deimos is covered in loose dirt that often fills the craters on its surface, making it appear smoother than pockmarked Phobos.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 87,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.000971,
+        "entailment": 0.992113,
+        "neutral": 0.006916
+      },
+      "id": "c282fce1e25bb583c89fc662",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Duplicate of 7."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "56cd83f3016bac9ff75f8fd9",
+      "text": "Mars has no rings.",
+      "quote": "Mars has no rings.",
+      "evidence": "Mars has no rings. However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 86,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.000447,
+        "entailment": 0.995568,
+        "neutral": 0.003985
+      },
+      "id": "1d3ad0e89c34686847f04fbe",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence says no rings."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "ff21202c87cabdc04e05bdec",
+      "text": "Mars is one of the most explored bodies in our solar system, and it's the only planet where we've sent rovers to roam the alien landscape.",
+      "quote": "Mars is one of the most explored bodies in our solar system, and it's the only planet where we've sent rovers to roam the alien landscape.",
+      "evidence": "Mars is one of the most explored bodies in our solar system, and it's the only planet where we've sent rovers to roam the alien landscape. NASA missions have found lots of evidence that Mars was much wetter and warmer, with a thicker atmosphere, billions of years ago.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 85,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.000532,
+        "entailment": 0.993884,
+        "neutral": 0.005583
+      },
+      "id": "589b926ed9a80f28bb4495c1",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Duplicate of 11."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "2a0c31e5b949cece0fe30bef",
+      "text": "Like Earth, Mars has distinct seasons, but they last longer than seasons here on Earth since Mars takes longer to orbit the Sun (because it's farther away).",
+      "quote": "Like Earth, Mars has distinct seasons, but they last longer than seasons here on Earth since Mars takes longer to orbit the Sun (because it's farther away).",
+      "evidence": "Mars' axis of rotation is tilted 25 degrees with respect to the plane of its orbit around the Sun. This is another similarity with Earth, which has an axial tilt of 23.4 degrees. Like Earth, Mars has distinct seasons, but they last longer than seasons here on Earth since Mars takes longer to orbit the Sun (because it's farther away). And while here on Earth the seasons are evenly spread over the year, lasting 3 months (or one quarter of a year), on Mars the seasons vary in length because of Mars' elliptical, egg-shaped orbit around the Sun.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 84,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.000507,
+        "entailment": 0.994509,
+        "neutral": 0.004984
+      },
+      "id": "968cf55e5ac44a3d29f9fb84",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives season length."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "6738978c4c3806765587de40",
+      "text": "However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "quote": "However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "evidence": "Mars has no rings. However, in 50 million years when Phobos crashes into Mars or breaks apart, it could create a dusty ring around the Red Planet.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 83,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.002041,
+        "entailment": 0.991839,
+        "neutral": 0.00612
+      },
+      "id": "a3febd3155f8666a5b42ebe3",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Duplicate of 8."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "500ef3c9a6284aaecca88b8f",
+      "text": "Mars is about half the size of Earth, and like its fellow terrestrial planets, it has a central core, a rocky mantle, and a solid crust.",
+      "quote": "Mars is about half the size of Earth, and like its fellow terrestrial planets, it has a central core, a rocky mantle, and a solid crust.",
+      "evidence": "When the solar system settled into its current layout about 4.5 billion years ago, Mars formed when gravity pulled swirling gas and dust in to become the fourth planet from the Sun. Mars is about half the size of Earth, and like its fellow terrestrial planets, it has a central core, a rocky mantle, and a solid crust.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 82,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.001192,
+        "entailment": 0.99317,
+        "neutral": 0.005638
+      },
+      "id": "39c41325a5cf9d22d7250182",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives core/mantle/crust."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "6f569504b25eedf377138d3f",
+      "text": "Scientists don't expect to find living things currently thriving on Mars.",
+      "quote": "Scientists don't expect to find living things currently thriving on Mars.",
+      "evidence": "Scientists don't expect to find living things currently thriving on Mars. Instead, they're looking for signs of life that existed long ago, when Mars was warmer and covered with water.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 81,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.000489,
+        "entailment": 0.993086,
+        "neutral": 0.006425
+      },
+      "id": "979ddd7e00eb66dfcfea4be8",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence says no current life."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "ecb5a900a33a8956e5445a8f",
+      "text": "If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "quote": "If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "evidence": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth. If Earth were the size of a nickel, Mars would be about as big as a raspberry.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 80,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001,
+        "entailment": 0.991455,
+        "neutral": 0.007545
+      },
+      "id": "cedca5b8e8b65c787be7b750",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Duplicate of 2."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "96790a9ea3b5161bd3c36524",
+      "text": "From this distance, it takes sunlight 13 minutes to travel from the Sun to Mars.",
+      "quote": "From this distance, it takes sunlight 13 minutes to travel from the Sun to Mars.",
+      "evidence": "From an average distance of 142 million miles (228 million kilometers), Mars is 1.5 astronomical units away from the Sun. One astronomical unit (abbreviated as AU), is the distance from the Sun to Earth. From this distance, it takes sunlight 13 minutes to travel from the Sun to Mars.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 79,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.00264,
+        "entailment": 0.983246,
+        "neutral": 0.014114
+      },
+      "id": "bea521ec803ea725e3100f95",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives light travel time."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "bad3c1802453c1c3c8bb6c1a",
+      "text": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids.",
+      "quote": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids.",
+      "evidence": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids. They're potato-shaped because they have too little mass for gravity to make them spherical.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 78,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001436,
+        "entailment": 0.99181,
+        "neutral": 0.006754
+      },
+      "id": "d99afa0c216cb7d10bdd87ad",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives moon capture."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Mars",
+      "route": "extract",
+      "key": "d0d22236167b3c861895bace",
+      "text": "Mars — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere.",
+      "quote": "Mars — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere.",
+      "evidence": "Mars — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere. This dynamic planet has seasons, polar ice caps, extinct volcanoes, canyons, and weather.",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "source_hash": "8fab30154f8386e9a57373c68c49eed6758267d8679ea07c8d042af9683d5758",
+      "score": 77,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001783,
+        "entailment": 0.985731,
+        "neutral": 0.012486
+      },
+      "id": "44a5da1f2967989b4e58de4b",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence gives planet description."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.13625e-05,
+      "lumenRef": "K7-heron"
+    }
+  ],
+  "held": [],
+  "lumenRef": "K7-heron"
+}

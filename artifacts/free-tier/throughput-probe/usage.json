@@ -1,0 +1,22 @@
+[
+  {
+    "rowid": 1,
+    "day": "2026-12-31",
+    "usd": 0.00047833000000000006,
+    "billed": 1,
+    "model": "openai/gpt-oss-20b",
+    "purpose": "generation",
+    "status": "200",
+    "usage_json": "{\"queue_time\": 0.046806268, \"prompt_tokens\": 1325, \"prompt_time\": 0.077387938, \"completion_tokens\": 703, \"completion_time\": 0.723343904, \"total_tokens\": 2028, \"total_time\": 0.800731842, \"completion_tokens_details\": {\"reasoning_tokens\": 15}}"
+  },
+  {
+    "rowid": 2,
+    "day": "2026-12-31",
+    "usd": 0.0007527,
+    "billed": 1,
+    "model": "openai/gpt-oss-20b",
+    "purpose": "batch verification",
+    "status": "200",
+    "usage_json": "{\"queue_time\": 0.046920252, \"prompt_tokens\": 2386, \"prompt_time\": 0.133126509, \"completion_tokens\": 1021, \"completion_time\": 1.064146866, \"total_tokens\": 3407, \"total_time\": 1.197273375, \"prompt_tokens_details\": {\"cached_tokens\": 256}, \"completion_tokens_details\": {\"reasoning_tokens\": 13}}"
+  }
+]

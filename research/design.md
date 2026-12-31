@@ -26,6 +26,8 @@ A failed or malformed judge holds candidates. Exact quotes, typed comparisons an
 
 Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.
 
+Offline replay reproduced all 178 decisions with HTTP disabled. OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled.
+
 
 ## A catalogue with memory
 
@@ -70,14 +72,14 @@ Safety vs breadth | Baseline safety is mandatory. Strict additionally excludes s
 
 Consistency vs speed | Commit reader history before responding; claims and withdrawals use PostgreSQL. | Locks add work. Lost responses still consume facts. Large-catalogue capacity and public-host peak load remain untested.
 
-Free tier vs availability | Save progress and hold on quota or malformed responses. Use free Render services. | Cold starts and provider waits remain. The DB expires January 29, 2027. Free quotas cannot demonstrate target throughput.
+Free tier vs availability | Save progress and hold on quota or malformed responses. Use free Render services. | Cold starts and provider waits remain. The free DB expires Jan 29, 2027. Daily model quotas limit generation (below).
 
 
-## How to read the evidence
+## Generation throughput: free-tier ceiling
 
-Final code replayed all 178 decisions with HTTP disabled. It reuses unchanged hosted responses and independent labels. The original retry ledger is charged to the final kept count; local replay time is included in throughput.
+Live Groq headers confirmed 100 requests/day and 8,000 tokens/minute. Two calls/topic and at most 10 kept facts give a best-case ceiling of 500/day, assuming perfect yield and no retries. The 100,000/day target needs at least 20,000 calls/day. More workers cannot remove this quota.
 
-OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. The user records the demo.
+Fresh Mars probe: 1 new pipeline-kept fact in 8.68 seconds, using two fresh API calls. This single-topic observation is not a sustained daily benchmark or an independent quality audit. <link href="https://console.groq.com/docs/rate-limits" color="#153a60">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).
 
 
 ## Evidence and the next scale
@@ -102,7 +104,7 @@ Qwen 3.8 27B | 12/16 | 3/16 | $0.0180 | 6.96s
 5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.
 
 
-## Monthly estimate — USD; nothing purchased
+## Monthly estimate — USD; higher quota required
 
 Assumption / budget item | Estimate
 
@@ -116,7 +118,7 @@ Egress $79; workspace $25; backup/log allowance $50 | $154
 
 Generation + infrastructure; before tax or contingency | $2,432/month
 
-Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Generation quotas and full-scale capacity remain unproven.
+Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. This budget requires higher API quotas; full-scale capacity is unproven.
 
 Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.
 
