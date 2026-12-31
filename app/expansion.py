@@ -18,7 +18,7 @@ sensitive claims about people, and adult subjects. Abstain if insufficient evide
 Return a JSON object with a facts array. Each entry has text and quote strings."""
 
 
-def model_json(prompt, payload, token_limit):
+def model_json(prompt, payload, token_limit, model=MODEL):
     key=os.getenv("GROQ_API_KEY")
     if not key:
         return {}, 0, None, "offline"
@@ -31,14 +31,15 @@ def model_json(prompt, payload, token_limit):
     try:
         response=httpx.post("https://api.groq.com/openai/v1/chat/completions",timeout=25,
             headers={"Authorization":"Bearer "+key,"User-Agent":"FactAtlas/1.0"},
-            json={"model":MODEL,"temperature":0,"reasoning_effort":"low","max_completion_tokens":token_limit,
+            json={"model":model,"temperature":0,"reasoning_effort":"none" if model.startswith("qwen/") else "low","max_completion_tokens":token_limit,
                   "response_format":{"type":"json_object"},"messages":[{"role":"system","content":prompt},
                   {"role":"user","content":json.dumps(payload)}]})
         response.raise_for_status()
         result=response.json()
         usage=result["usage"]
         cached=(usage.get("prompt_tokens_details") or {}).get("cached_tokens",0)
-        cost=((usage["prompt_tokens"]-cached)*.17+cached*.09+usage["completion_tokens"]*.36)/1e6
+        rates=(.80,.80,4.0) if model.startswith("qwen/") else (.17,.09,.36)
+        cost=((usage["prompt_tokens"]-cached)*rates[0]+cached*rates[1]+usage["completion_tokens"]*rates[2])/1e6
         with store.database() as db:
             db.execute("UPDATE usage_calls SET usd=?, billed=1 WHERE rowid=?",(cost,run))
         return json.loads(result["choices"][0]["message"]["content"]),cost,run,"ok"

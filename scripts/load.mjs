@@ -4,8 +4,9 @@ import {performance} from "node:perf_hooks";
 import {writeFileSync} from "node:fs";
 const rate = Number(process.argv[2] || 2000), seconds = Number(process.argv[3] || 10);
 const origin = process.env.BASE_URL || "http://127.0.0.1:7860";
+const syntheticTopics = Number(process.env.SYNTHETIC_TOPICS || 0);
 const topics = ["Venus", "Uranus", "Octopus", "Mars"];
-for (const topic of topics) {
+for (const topic of syntheticTopics ? [] : topics) {
   const r = await fetch(origin + "/generate", {method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify({topic})});
   if (!r.ok || !(await r.json()).kept.length) throw Error("Seed failed for "+topic);
 }
@@ -19,7 +20,7 @@ function recordFailure(reason) {
 let sent=0, completed=0, errors=0, hits=0;
 const start=performance.now(), total=rate*seconds;
 function request(i) {
-  const query=new URLSearchParams({topic:topics[i%4],reader_id:seed+"-"+i,age_band:"9-12",safety:"standard"});
+  const query=new URLSearchParams({topic:syntheticTopics ? "Fixture "+(i%syntheticTopics) : topics[i%4],reader_id:seed+"-"+i,age_band:"9-12",safety:"standard"});
   const req=http.get(origin+"/facts?"+query,{agent},res=>{
     let body=""; res.on("data",d=>body+=d); res.on("end",()=>{
       try {
@@ -42,7 +43,7 @@ await new Promise(resolve=>{
 });
 const elapsed=(performance.now()-start)/1000;
 function p99(a){return a.sort((a,b)=>a-b)[Math.ceil(a.length*.99)-1];}
-const report={rate,seconds,total,errors,failures,hits,elapsed,achieved_rps:completed/elapsed,
+const report={syntheticTopics,rate,seconds,total,errors,failures,hits,elapsed,achieved_rps:completed/elapsed,
  server_p99_ms:p99(server),scheduled_client_p99_ms:p99(client)};
 console.log(report);
 writeFileSync(process.env.LOAD_OUTPUT || "artifacts/load.json",JSON.stringify(report,null,2));

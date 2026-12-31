@@ -4,6 +4,7 @@ import sqlite3
 import threading
 from contextlib import contextmanager
 from functools import lru_cache
+from pathlib import Path
 
 from .pipeline import similar
 
@@ -62,7 +63,9 @@ def database():
 
 def init():
     with database() as db:
-        if not postgres_enabled():
+        if postgres_enabled():
+            lock(db, "schema initialization")
+        else:
             db.execute("PRAGMA journal_mode=WAL")
         schema = """
         CREATE TABLE IF NOT EXISTS facts(id TEXT PRIMARY KEY, topic TEXT, score INT, age INT,
@@ -76,6 +79,24 @@ def init():
                 db.execute(statement)
         serial = "BIGSERIAL" if postgres_enabled() else "INTEGER"
         db.execute(f"CREATE TABLE IF NOT EXISTS usage_calls(rowid {serial} PRIMARY KEY, day TEXT, usd DOUBLE PRECISION, billed INTEGER DEFAULT 0)")
+
+        if postgres_enabled():
+            db.execute("ALTER TABLE facts ADD COLUMN IF NOT EXISTS active INTEGER NOT NULL DEFAULT 1")
+        elif "active" not in {r["name"] for r in db.execute("PRAGMA table_info(facts)")}:
+            db.execute("ALTER TABLE facts ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
+        if postgres_enabled():
+            db.execute(Path(__file__).with_name("pg_fetch.sql").read_text())
+
+
+async def open_reader_pool():
+    import asyncpg
+    return await asyncpg.create_pool(os.environ["DATABASE_URL"], min_size=2, max_size=12)
+
+
+async def claim_postgres(pool, topic, reader, age, safety, limit):
+    rows = await pool.fetch("SELECT * FROM claim_facts($1,$2,$3,$4,$5)",
+                            topic, reader, age, safety, limit)
+    return [{"id": row[0], "text": row[1]} for row in rows]
 
 
 def render(db, records):
@@ -100,15 +121,16 @@ def cached(topic,version):
 def save(topic,version,records):
     with database() as db:
         lock(db, "topic:"+topic)
+        db.execute("UPDATE facts SET active=0 WHERE topic=?", (topic,))
         for item in records:
             if item['decision']!='kept':
                 continue
-            existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>?",(topic,item['id']))
+            existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>? AND active=1",(topic,item['id']))
             if any(similar(item,json.loads(row["payload"])) for row in existing):
                 item.update(decision="rejected",reasons=["catalogue near duplicate"])
                 item['checks']['new']=False
                 continue
-            db.execute("INSERT INTO facts VALUES(?,?,?,?,?,?,NULL) ON CONFLICT(id) DO NOTHING",
+            db.execute("INSERT INTO facts(id,topic,score,age,safety,payload) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET active=1, score=excluded.score, age=excluded.age, safety=excluded.safety, payload=excluded.payload",
                        (item['id'],topic,item['score'],item['min_age'],item['safety'],json.dumps(item)))
         db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",(topic,version,json.dumps(records)))
         return render(db,records)
@@ -117,7 +139,7 @@ def save(topic,version,records):
 def fetch(topic,reader,age,safety,limit):
     with database() as db:
         lock(db, "reader:"+reader)
-        rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND withdrawn IS NULL
+        rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND active=1 AND withdrawn IS NULL
           AND age<=? AND (?='standard' OR safety='strict')
           AND NOT EXISTS(SELECT 1 FROM seen s WHERE s.reader=? AND s.id=f.id)
           ORDER BY score DESC,f.id LIMIT ?""",(topic,age,safety,reader,limit)).fetchall()

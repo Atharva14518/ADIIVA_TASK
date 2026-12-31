@@ -1,5 +1,7 @@
 """A batch editor sees competing propositions together before publication."""
 from .expansion import model_json
+
+EDITOR_MODEL = "qwen/qwen3.8-27b"
 from .pipeline import similar
 
 PROMPT = """You edit a children's science and culture magazine for ages 6–12.
@@ -12,13 +14,14 @@ Choose only the clearest accurate version in each group. Never improve a claim b
 it. Return JSON {"picks":[integer indices]} ordered best first. Empty is valid."""
 
 
-def select(records, topic):
+def select(records, topic, model=EDITOR_MODEL):
     eligible = [r for r in records if all(r["checks"].get(k) is True for k in
                                          ("true","safe","neutral","age","clear"))]
+    eligible.sort(key=lambda row: row["id"])
     if not eligible:
         return records, "no eligible candidates"
     entries=[{"index":i,"claim":r["text"]} for i,r in enumerate(eligible)]
-    data,cost,run,status=model_json(PROMPT,{"topic":topic,"candidates":entries},900)
+    data,cost,run,status=model_json(PROMPT,{"topic":topic,"candidates":entries},900,model=model)
     picks=data.get("picks") if isinstance(data,dict) else None
     valid=isinstance(picks,list) and all(type(i) is int and 0<=i<len(entries) for i in picks)
     selected=[]
@@ -27,6 +30,7 @@ def select(records, topic):
             if len(selected)<10 and not any(similar(eligible[i],eligible[j]) for j in selected):
                 selected.append(i)
     for i,r in enumerate(eligible):
+        r["editor_model"]=model
         r["editor_batch"]=run
         r["provider_usd"]+=cost/len(eligible)
         r["checks"]["editor_selected"]=i in selected

@@ -10,7 +10,6 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import MutableHeaders
-from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from . import store
@@ -26,7 +25,13 @@ MODEL=os.getenv("VERIFIER","deberta")
 @asynccontextmanager
 async def lifespan(app):
     store.init()
-    yield
+    app.state.readers = await store.open_reader_pool() if store.postgres_enabled() else None
+    try:
+        yield
+    finally:
+        if app.state.readers:
+            await app.state.readers.close()
+
 
 
 app=FastAPI(title="Fact Atlas", description="[Open the reader homepage](/) to explore facts. Use the endpoints below for API testing.",lifespan=lifespan)
@@ -77,7 +82,7 @@ def topics():
 def build(body:Topic):
     topic=resolve(body.topic)
     enriched = bool(os.getenv("GROQ_API_KEY"))
-    key = f"{VERSION}-reader4-{MODEL}-{enriched}"
+    key = f"{VERSION}-reader5-{MODEL}-{enriched}"
     with TOPIC_LOCKS[hash(topic) % len(TOPIC_LOCKS)]:
         result = store.cached(topic,key)
         status = "saved"
@@ -112,7 +117,7 @@ async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
           limit:int=Query(1,ge=1,le=10)):
     name=resolve(topic)
     args = (name, reader_id, 6 if age_band=="6-8" else 9, safety, limit)
-    facts = await run_in_threadpool(store.fetch, *args) if store.postgres_enabled() else store.fetch(*args)
+    facts = await store.claim_postgres(app.state.readers, *args) if app.state.readers else store.fetch(*args)
     return {"topic":name,"facts":facts}
 
 
@@ -122,7 +127,7 @@ def progress(topic: str=Query(min_length=1,max_length=100),
     with store.database() as db:
         rows = db.execute("""SELECT f.id, s.id IS NOT NULL AS seen FROM facts f
             LEFT JOIN seen s ON s.reader=? AND s.id=f.id
-            WHERE topic=? AND age<=? AND safety='strict' AND withdrawn IS NULL
+            WHERE active=1 AND topic=? AND age<=? AND safety='strict' AND withdrawn IS NULL
             ORDER BY score DESC,f.id""",(reader_id,resolve(topic),6 if age_band=="6-8" else 9))
         result = {"seen":[], "unread":[]}
         for row in rows:
