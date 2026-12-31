@@ -2,14 +2,14 @@
   "rate": 100,
   "duration": 10,
   "total": 1000,
-  "elapsed": 10.005054207999999,
-  "achieved_rps": 99.94948345211405,
-  "successful_rps": 99.94948345211405,
+  "elapsed": 10.0066385,
+  "achieved_rps": 99.933659040446,
+  "successful_rps": 99.933659040446,
   "errors": 0,
   "failures": {},
   "nonempty": 900,
   "duplicate_deliveries": 0,
   "readers": 500,
-  "server_p99_ms": 5.659,
-  "scheduled_client_p99_ms": 20.828249999999997
+  "server_p99_ms": 6.082,
+  "scheduled_client_p99_ms": 19.267916999999215
 }

@@ -17,8 +17,8 @@
       "score": 100,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "946f8397ad7efd3d3a222024",
       "decision": "rejected",
       "reasons": [
@@ -38,7 +38,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -53,8 +53,8 @@
       "score": 99,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000585,
         "entailment": 0.992227,
@@ -79,7 +79,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -94,8 +94,8 @@
       "score": 98,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "e4d215af9ece16ee21e5ac17",
       "decision": "rejected",
       "reasons": [
@@ -116,7 +116,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -131,8 +131,8 @@
       "score": 97,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "9402480597b7e5f7bc455984",
       "decision": "rejected",
       "reasons": [
@@ -153,7 +153,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -168,8 +168,8 @@
       "score": 96,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "bbfd2d6954bb85d35755d359",
       "decision": "rejected",
       "reasons": [
@@ -190,7 +190,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -205,8 +205,8 @@
       "score": 95,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.002926,
         "entailment": 0.939605,
@@ -231,7 +231,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -246,8 +246,8 @@
       "score": 94,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.042968,
         "entailment": 0.897478,
@@ -272,7 +272,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -287,8 +287,8 @@
       "score": 93,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "c6a78142c13c768057b8991a",
       "decision": "rejected",
       "reasons": [
@@ -309,7 +309,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -324,8 +324,8 @@
       "score": 92,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.00104,
         "entailment": 0.967674,
@@ -350,7 +350,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -365,8 +365,8 @@
       "score": 91,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 25,
-      "allocated_usd": 2.4714e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000726,
         "entailment": 0.987973,
@@ -391,7 +391,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.712707692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -424,7 +424,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.241307692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -461,7 +461,7 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.241307692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -498,10 +498,10 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.241307692307693e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     }
   ],
   "held": [],
-  "measurement_seconds": 20.632151458994485
+  "measurement_seconds": 0.07690379201085307
 }

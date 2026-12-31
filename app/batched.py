@@ -5,6 +5,7 @@ import re
 from . import store
 from .expansion import expand,model_json
 from .models import infer
+from .selection_policy import duplicate_of, safety_tier
 from .pipeline import SOURCES,numeric,extracted,identity,proved,CONTEXT
 
 FIELDS=("supported","safe","fun","age","clear","neutral","novel")
@@ -23,7 +24,7 @@ Return JSON {"votes":[{"n":integer,"supported":boolean,"safe":boolean,"fun":bool
 Return exactly one vote per candidate in input order. Missing evidence fails support."""
 GENERATOR=os.getenv("GENERATOR","openai/gpt-oss-20b")
 JUDGE=os.getenv("JUDGE","openai/gpt-oss-20b")
-VERSION="free-batch-1-"+GENERATOR+"-"+JUDGE
+VERSION="free-batch-2-"+GENERATOR+"-"+JUDGE
 
 
 def assemble(topic,source):
@@ -60,6 +61,7 @@ def decide(topic,candidates,existing):
     by_n={v["n"]:v for v in votes} if valid else {}
     result=[]
     kept=0
+    accepted=[]
     for i,c in enumerate(candidates):
         text=c["text"]
         code_clear=len(text)<=140 and text.endswith(".") and len(re.findall(r'[.!?](?:\s|$)',text))==1 and topic.lower() in text.lower() and not CONTEXT.search(text)
@@ -83,13 +85,23 @@ def decide(topic,candidates,existing):
             if vote.get("reason"):
                 reasons.extend([vote["reason"]] if reasons else [])
             decision="rejected" if reasons else "kept"
+            if decision=="kept":
+                try:
+                    match=duplicate_of(dict(c,id=identity(topic,c["key"])),existing+accepted)
+                    if match:
+                        c["duplicate_trace"]=match
+                        checks["novel"]=False
+                        decision="rejected";reasons=["semantic duplicate of "+match["id"]]
+                except (OSError,RuntimeError,ValueError):
+                    decision="held";reasons=["held: local duplicate model unavailable"]
             if decision=="kept" and kept==10:
                 decision="rejected";reasons=["top ten limit"]
             kept+=decision=="kept"
         result.append(dict(c,id=identity(topic,c["key"]),decision=decision,reasons=reasons,
-            checks=checks,min_age=6 if len(text.split())<=15 else 9,safety="strict",
+            checks=checks,min_age=6 if len(text.split())<=15 else 9,safety=safety_tier(text,checks.get("safe")),
             score=100-i,verifier=JUDGE,provider_usd=c.get("allocated_usd",0)+cost/max(1,len(candidates)),
             lumenRef="K7-heron"))
+        if decision=="kept":accepted.append(result[-1])
     return result
 
 

@@ -16,6 +16,15 @@ def seed():
         with store.database() as db:
             ids=[r["id"] for r in db.execute("SELECT id FROM facts WHERE topic=?",(topic,))]
         store.publish(topic,VERSION,records,ids)
+        # Upgrade the preview without clearing reader history or restoring any
+        # previous withdrawal. Only policy-detected repeats are withdrawn.
+        for r in result["rejected"]:
+            if r.get("duplicate_trace"):
+                store.withdraw_fact(r["id"],"Final semantic policy: "+"; ".join(r["reasons"]))
+        with store.database() as db:
+            for r in result["kept"]:
+                db.execute("UPDATE facts SET safety=?,age=?,score=?,payload=? WHERE id=?",
+                    (r["safety"],r["min_age"],r["score"],json.dumps(r),r["id"]))
         store.remember_topic(topic,"frozen-source:"+topic,[topic])
     print("Seeded the unchanged final application decisions.")
 

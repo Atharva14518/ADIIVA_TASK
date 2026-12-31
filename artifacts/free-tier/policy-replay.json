@@ -1,0 +1,58 @@
+{
+  "version": "free-batch-2-openai/gpt-oss-20b-openai/gpt-oss-20b",
+  "mode": "Final local gates with original frozen hosted responses",
+  "no_network_calls": true,
+  "seconds": 3.2802887500147335,
+  "counts": {
+    "Venus": {
+      "kept": 9,
+      "rejected": 15,
+      "held": 0
+    },
+    "Octopus": {
+      "kept": 2,
+      "rejected": 14,
+      "held": 0
+    },
+    "Mercury": {
+      "kept": 10,
+      "rejected": 14,
+      "held": 0
+    },
+    "Moon": {
+      "kept": 10,
+      "rejected": 12,
+      "held": 0
+    },
+    "Piano": {
+      "kept": 0,
+      "rejected": 16,
+      "held": 0
+    },
+    "Rainbow": {
+      "kept": 1,
+      "rejected": 18,
+      "held": 0
+    },
+    "Curiosity": {
+      "kept": 0,
+      "rejected": 14,
+      "held": 0
+    },
+    "Godzilla": {
+      "kept": 0,
+      "rejected": 15,
+      "held": 0
+    },
+    "Kangaroo": {
+      "kept": 0,
+      "rejected": 15,
+      "held": 0
+    },
+    "Eiffel Tower": {
+      "kept": 0,
+      "rejected": 13,
+      "held": 0
+    }
+  }
+}

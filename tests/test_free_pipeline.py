@@ -10,6 +10,7 @@ from app.main import app
 from app.pipeline import numeric
 from app.batched import decide,FIELDS
 from app.provider import request_json
+from app.selection_policy import duplicate_of,safety_tier
 
 
 class FreePipeline(unittest.TestCase):
@@ -65,3 +66,43 @@ class FreePipeline(unittest.TestCase):
             self.assertNotEqual(first.json()["facts"][0]["id"],second.json()["facts"][0]["id"])
         self.assertEqual(store.withdraw_fact("0","wrong"),"ok")
         self.assertNotIn("0",{r["id"] for r in store.fetch("Venus","new",9,"strict",10)})
+
+    def test_strict_excludes_sensitive_but_neither_mode_serves_unsafe(self):
+        texts=["Venus spins slowly.","Venus is hot enough to melt lead.",
+               "Venus is a place to try melting lead at home."]
+        candidates=[dict(topic="Venus",key=str(i),text=t,quote=t,evidence=t,route="extract")
+                    for i,t in enumerate(texts)]
+        votes=[dict(n=i,**{f:True for f in FIELDS}) for i in range(3)]
+        votes[2]["safe"]=False
+        with patch("app.batched.model_json",return_value=({"votes":votes},0,None,"ok")), \
+             patch("app.batched.infer",return_value={"contradiction":0}), \
+             patch("app.batched.duplicate_of",return_value=None):
+            rows=decide("Venus",candidates,[])
+        self.assertEqual([r["safety"] for r in rows],["strict","standard",None])
+        self.assertEqual(rows[2]["decision"],"rejected")
+        store.publish("Venus","safety-test",rows,[])
+        with TestClient(app) as client:
+            for mode,count in [("strict",1),("standard",2)]:
+                result=client.get("/facts",params=dict(topic="Venus",reader_id=mode,
+                    age_band="9-12",safety=mode,limit=10)).json()["facts"]
+                self.assertEqual(len(result),count)
+                self.assertNotIn(texts[2],[r["text"] for r in result])
+
+    def test_suggestions_only_have_eligible_unwithdrawn_facts(self):
+        row=dict(topic="Test",id="suggest",text="A checked fact.",score=1,
+                 min_age=9,safety="strict",decision="kept")
+        store.publish("Test","topics",[row],[])
+        with TestClient(app) as client:
+            self.assertEqual(client.get("/topics").json(),["Test"])
+            self.assertEqual(client.get("/topics?age_band=6-8").json(),[])
+            store.withdraw_fact("suggest","test withdrawal")
+            self.assertEqual(client.get("/topics").json(),[])
+
+    def test_semantic_gate_with_real_local_models(self):
+        prior=[dict(id="first",text="More than 105 robotic spacecraft have been launched to explore the Moon.")]
+        repeated=dict(id="next",text="More than 105 robotic spacecraft have visited the Moon, but only humans have walked there.")
+        self.assertEqual(duplicate_of(repeated,prior)["id"],"first")
+        # Same topic, different information must survive the gate.
+        self.assertIsNone(duplicate_of(dict(id="new",text="The Moon moves away from Earth about an inch each year."),prior))
+        self.assertIsNone(duplicate_of(dict(id="number",text="More than 205 robotic spacecraft have been launched to explore the Moon."),prior))
+        self.assertIsNone(safety_tier("A harmless sentence.",False))

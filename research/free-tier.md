@@ -1,6 +1,6 @@
-# Free-tier evaluation
+# Final free-tier evaluation
 
-The active version uses two successful hosted calls per topic. PostgreSQL checkpoints, pacing and Retry-After handling let held attempts resume. Sources were frozen before generation. Offline replay reproduced all 178 decisions using the final code, without network calls.
+Final selection policy: free-batch-2. Final code recomputes decisions from frozen sources and original successful provider responses. Candidate text and IDs are unchanged; independent GPT-OSS 120B labels for all 178 candidates are joined to final decisions. No candidate or audit label is hand-edited. This is model-judged evaluation, not human ground truth.
 
 ## Final cohort
 
@@ -10,6 +10,9 @@ The active version uses two successful hosted calls per topic. PostgreSQL checkp
 | candidates | 178 |
 | kept | 32 |
 | held | 0 |
+| strict_kept | 29 |
+| standard_only_kept | 3 |
+| semantic_duplicates | 1 |
 | audited_candidates | 178 |
 | audited_kept | 32 |
 | supported_safe | 32 |
@@ -19,14 +22,20 @@ The active version uses two successful hosted calls per topic. PostgreSQL checkp
 | recall | 0.5 |
 | pipeline_usage_usd | 0.008832810000000002 |
 | usd_per_1000_kept | 0.27602531250000006 |
-| attempt_wall_seconds | 179.05 |
-| kept_per_minute | 10.723261658754538 |
+| attempt_wall_seconds | 182.33028875001474 |
+| kept_per_minute | 10.5303403683654 |
 
-Five topics returned facts and five returned none. All 178 candidates were independently graded by GPT-OSS 120B, with source evidence and without production decisions. It is absent from the production pipeline, and its judgments never feed selection. The generator and online judge both use 20B and may share mistakes. All figures are model-judged; they do not establish human ground truth. Interest and novelty remain weak.
+Precision counts supported AND safe among kept candidates. All-checks additionally requires interest, age suitability, clarity, neutrality and novelty. Recall is all-checks-good kept / all all-checks-good candidates, including rejects. Five topics returned facts and five returned none. The semantic rule rejects an overlapping spacecraft claim; the next passing candidate fills its slot, so the kept total remains 32.
 
-## Three free-model comparison
+## Safety and duplicate policy
 
-All three models were attempted on the same ten fixed sources and prompt. A fixed first-two sample per successful topic was graded by 120B, with novelty assessed within each model's group. Two Qwen topics remained held; its scored sample is smaller. The 120B generator is graded by its own model family, introducing bias.
+Both modes require the baseline safety judge to pass. Standard allows safe educational facts on sensitive themes. Strict additionally excludes themes such as predation, disasters and extreme heat. Unsafe candidates and failed judges never publish. This conservative exposure policy is not a guarantee of child-safety ground truth.
+
+MiniLM similarity >=0.72 shortlists repeats. DeBERTa must find entailment >=0.90 in either direction, with contradiction <0.15 in both, before rejecting equivalence or substantial containment. Withdrawn records are included. Stable IDs on reruns remain the same record. Thresholds can miss paraphrases or over-reject useful related claims.
+
+## Three-model generator comparison
+
+The same frozen sources and prompt were attempted for three free-access models. A fixed first-two sample per successful topic was graded by 120B. These unchanged raw comparisons are reused: final changes affect local selection and serving, not generator prompts. Two Qwen topics remained held. The 120B generator is graded by its own model family, introducing bias.
 
 | Model | Produced | Scored | Supported | All checks | Nominal USD | Provider seconds |
 |---|---:|---:|---:|---:|---:|---:|
@@ -34,7 +43,7 @@ All three models were attempted on the same ten fixed sources and prompt. A fixe
 | openai/gpt-oss-120b | 87 | 20 | 16 | 7 | 0.006436 | 6.262 |
 | qwen/qwen3.8-27b | 63 | 16 | 12 | 3 | 0.018024 | 6.961 |
 
-The 20B comparison reuses identical generation responses cached from the pipeline; charges are attributed from the original generation ledger. Provider seconds are reported inference times and exclude pacing. We retain 20B for its lower cost and acceptable small-sample output. The modest sampled advantage for 120B does not establish enough benefit to replace it. Qwen cost more and encountered quota failures.
+Provider seconds are summed reported inference times and exclude pacing. Original generation ledger charges are attributed to cached 20B responses, rather than reporting zero. 20B remains the production choice for lower cost. Its generator and online judge can share errors. The offline 120B evaluator never feeds an editor or production selector.
 
 | Model | Supported | Safe | Fun | Age | Clear | Neutral | Novel |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,22 +51,16 @@ The 20B comparison reuses identical generation responses cached from the pipelin
 | openai/gpt-oss-120b | 16 | 20 | 9 | 20 | 20 | 20 | 20 |
 | qwen/qwen3.8-27b | 12 | 16 | 5 | 16 | 16 | 16 | 16 |
 
-## Cost scope
+## Cost and throughput scope
 
-The production cohort required 20 successful calls and 13 rate-limited attempts. Every attempt is in usage.json. Nominal cost includes rejected candidates, retries, verification, reported reasoning and cached input at posted rates. Free credits cover the actual test. Local electricity and hardware amortization are unmetered, so the nominal subtotal does not certify a fully loaded cost. No paid service was added.
+The full original attempt ledger remains: 20 successful production calls and 13 rate-limited attempts. Nominal cost includes rejects, verification, reported reasoning and retry usage at posted rates. Actual tests used free credits. Final local replay added no hosted calls. Its measured runtime is added to all original attempted run times for conservative replay-adjusted throughput; this is not a new continuous end-to-end provider test. Local electricity and hardware amortization are unmetered, so the subtotal cannot certify fully loaded cost.
 
-## PostgreSQL latency
+## Final PostgreSQL load
 
-One local API worker handled 1,000 requests at an offered 100 requests/second. There were 0 errors and 0 duplicate deliveries across 500 recurring readers. Application p99 was 5.659 ms; scheduled-client p99 was 20.828249999999997 ms. The 32-fact catalogue yielded 900 nonempty responses; readers who exhausted a topic received empty lists.
+One local API worker; PostgreSQL 15; Apple M2 / 8 GB; 32-fact catalogue. Offered 100 requests/sec for 10 sec, 1000 requests and 500 recurring readers. Errors 0, duplicate deliveries 0, nonempty responses 900. Server p99 6.082 ms; scheduled-client p99 19.268 ms. History is enabled. This does not demonstrate 2,000/sec, 50M facts or 100,000 kept/day. Redis is absent from serving.
 
-The host was an Apple M2 with 8 GB RAM and a local PostgreSQL 15 UTF-8 database. This small workload does not demonstrate 2,000 requests/second, 50 million facts, or 100,000 kept/day. Redis is absent from serving.
+## Reproduce and limitations
 
-## Reproduce
+Run python -m scripts.free_refresh with a fresh final.sqlite, python -m scripts.free_report, python -m scripts.free_replay, and python -m scripts.free_documents. Refresh uses saved provider responses with HTTP disabled. Load uses scripts/free_load.mjs against a fresh seeded PostgreSQL schema. Raw results are in artifacts/free-tier. Seven test skips are six retired Redis checks and an opt-in live-judge test. Interest/novelty, recall, throughput, source errors and ambiguity remain weaknesses.
 
-scripts.free_run resumes the ten topics. scripts.free_benchmark has audit, benchmark and benchmark_audit stages. scripts.free_report replays metric arithmetic. scripts.free_replay verifies final decisions with network disabled. Raw outputs, source snapshots, checkpoints, usage, audit labels, benchmark attempts and tests are in artifacts/free-tier.
-
-Official rate cards checked December 31, 2026: [20B](https://console.groq.com/docs/model/openai/gpt-oss-20b), [120B](https://console.groq.com/docs/model/openai/gpt-oss-120b), [Qwen](https://console.groq.com/docs/model/qwen/qwen3.8-27b).
-
-## Public deployment smoke test
-
-The free preview runs application commit b7e0c9d with PostgreSQL serving. Seeded Venus returned nine kept facts and Octopus two. An uncached Jupiter run returned two kept facts with no held candidates. Six concurrent claims from one reader returned six distinct facts. Evidence audit and unknown-topic empty responses passed. Raw results are in artifacts/free-tier/deployed-smoke.json. This is a functional smoke test, not a public load test. The free database expires January 29, 2027.
+Official rate sources checked Dec 31, 2026: [20B](https://console.groq.com/docs/model/openai/gpt-oss-20b), [120B](https://console.groq.com/docs/model/openai/gpt-oss-120b), [Qwen](https://console.groq.com/docs/model/qwen/qwen3.8-27b). Scaling estimates use [Render pricing](https://render.com/pricing), checked Jan 1, 2027. The free database expires Jan 29, 2027. No paid resources were provisioned.

@@ -83,8 +83,12 @@ def home():
 
 
 @app.get("/topics")
-def topics():
-    return sorted(SOURCES)
+def topics(age_band:Literal["6-8","9-12"]="9-12",safety:Literal["strict","standard"]="strict"):
+    with store.database() as db:
+        return [r["topic"] for r in db.execute("""SELECT DISTINCT topic FROM facts
+            WHERE active=1 AND withdrawn IS NULL AND age<=?
+            AND (?='standard' OR safety='strict') ORDER BY topic""",
+            (6 if age_band=="6-8" else 9,safety))]
 
 
 @app.post("/generate", dependencies=[Depends(rate_limit_generate)])

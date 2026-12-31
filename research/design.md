@@ -1,41 +1,123 @@
-# Fact Atlas
+# Fact Atlas design
 
-## Generate and verify
 
-Sources are fixed NASA/NOAA passages or full Wikipedia plain text with selected sections. Generation-time resolution stores canonical source IDs, redirects and aliases. Every candidate retains its source URL, supporting quotation and checks.
+## Fact Atlas
 
-GPT-OSS 20B generates candidates with exact quotes. Python also extracts sentences and derives planetary comparisons with unit conversion. One second 20B call judges all candidates together for support, safety, interest, age, clarity, neutrality and novelty, including existing catalogue claims.
+Live: <link href="https://fact-atlas-preview.onrender.com/" color="#153a60">fact-atlas-preview.onrender.com</link>
 
-Code enforces the 140-character limit, one sentence, a named subject and quote occurrence. Typed comparisons are recomputed. DeBERTa vetoes strongly contradictory rewrites. Up to ten accepted facts are published. Rejects keep reasons. A failed or malformed judge produces held candidates that cannot be published.
+Repo: <link href="https://github.com/Atharva14518/ADIIVA_TASK/tree/free-tier-submission" color="#153a60">github.com/Atharva14518/ADIIVA_TASK</link> · branch free-tier-submission
 
-Provider calls use a durable response cache and pacing schedule. Budget reservations commit before HTTP calls. Retry-After updates the schedule; waits occur outside database locks. Successful calls are reused. Source material and generated candidates are checkpointed before verification.
+Turn a topic into short, source-backed facts for ages 6–12.<br/>Verify in one batch; retain evidence, rejects and resumable holds.<br/>Serve unseen facts through PostgreSQL with durable reader history.
 
-## Catalogue and serving
+Final measured result | What it establishes
 
-PostgreSQL stores facts, aliases, history, candidate runs, provider usage and durable jobs. Fetch performs local topic lookup and filters age, safety, activity and withdrawal. A reader advisory lock protects selecting unseen facts and inserting their IDs in one transaction. Delivery history commits before the response.
+32 kept / 178 candidates / 10 topics | Zero held; five topics produced no facts.
 
-The reader UI keeps a pseudonymous reader ID. Changing age reads progress without consuming a new fact. Intentional review is separate from a fresh API fetch. Every fetch includes X-Catalogue-Tide: ebb.
+Precision 32/32 supported + safe | All checks 9/32; recall 50%. Model-judged, not ground truth.
 
-Withdrawal updates the record and reason, retaining evidence. SQL fetches exclude withdrawn facts. Unknown topics return empty promptly and create durable generation jobs with leases and retry. Reruns preserve old facts and withdrawals.
+USD 0.276 / 1,000 kept | Nominal usage; electricity unmetered. 10.53 kept/min; target 69.44/min missed.
 
-The demonstration imports final application decisions unchanged. A separate hosted database schema isolates it from earlier demos. The deployed serving path uses PostgreSQL. SQLite remains a local experiment and checkpoint fallback.
+Server p99 6.08 ms | 100/sec, 1,000 requests; 0 errors, 0 repeats. 2,000/sec unproven.
+
+
+## Evidence before publication
+
+A failed or malformed judge holds candidates. Exact quotes, typed comparisons and local checks constrain what can be kept.
+
+Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.
+
+
+## A catalogue with memory
+
+No hosted model or source request occurs during a fetch. The deployed serving path uses PostgreSQL; Redis is not used.
+
+
+## Choices and reasons
+
+Choice | Reason and practical consequence
+
+One PostgreSQL authority | Facts, history, withdrawals and job leases survive web restarts. A per-reader transaction lock prevents concurrent delivery of the same ID.
+
+Resolve during generation | Store canonical IDs and aliases before publishing. Fetch uses local lookup, so external source failures cannot delay it.
+
+Stable IDs; retained evidence | Reruns preserve facts and withdrawal reasons. Withdrawal commits before invalidation is queued; SQL immediately excludes it.
+
+Saved provider work | Source/candidate checkpoints and successful response caching allow quota-limited work to resume. Retry-After waits occur outside DB locks.
+
+Availability-based homepage | Suggest only topics with an active, unwithdrawn fact matching the age and strict safety filter.
+
+
+## Two safe-content policies
+
+Both require a passed baseline safety judgment. Standard allows safe educational discussion of sensitive themes. Strict also excludes themes such as predation, disasters and extreme heat: 29 strict facts and 3 additional standard-only facts in the final cohort.
+
+X-Catalogue-Tide: ebb
+
 
 ## Ballast and Drift
 
-Batching replaces hundreds of per-candidate judge calls with two successful calls per topic. Both online calls use 20B and may share mistakes. Offline 120B grades outputs without affecting selection. Source support cannot establish that the original publisher is correct.
+The prototype favors inspectable decisions and recoverable work. These choices leave visible limitations.
 
-All 32 retained claims were rated supported and safe by the offline judge, but only nine passed every criterion. Nine other fully good candidates were rejected. Interest, novelty and recall therefore remain limitations. No facts were checked or labelled by hand.
+Trade-off | What we chose | What it costs us
 
-Free-provider quotas cause waits and occasional holds. Progress resumes without discarding successful calls. Sources can be inaccessible or insufficient. Development measurements used fixed snapshots because Wikimedia returned HTTP 403.
+Evidence vs coverage | Extract stored passages; verify quote occurrence and typed comparisons. | Sources can be wrong or inaccessible. Some topics yield nothing. Exact quotation alone does not establish truth.
 
-The measured workload was 100 requests/second on 32 facts, with p99 5.659 ms and no errors or repeats. It does not establish production scale. Further work includes query tuning, sustained history-aware load tests, source coverage and an independently validated child-safety evaluator.
+Cost vs independence | 20B generates and judges in a batch. Separate 120B grades the frozen candidates offline. | The online model can repeat its own errors. Offline labels remain model judgments, including subjective interest and novelty.
 
-## Deployment, cost and next steps
+Novelty vs recall | MiniLM shortlists related claims; DeBERTa rejects entailment or substantial containment. | Related facts may be over-rejected; subtle paraphrases missed. Thresholds are heuristics, not a validated duplicate classifier.
 
-The prototype uses free Render web hosting and the existing free PostgreSQL instance. Hosting is USD 0/month within the allowances. The generation and verification cohort had posted-rate usage of USD 0.00883281, or USD 0.2760 per 1,000 kept. Free credits cover the actual provider test; local electricity and hardware amortization are unmetered.
+Safety vs breadth | Baseline safety is mandatory. Strict additionally excludes sensitive themes; neither mode relaxes harmful-content checks. | Fewer strict results and keyword-based over-exclusion. Independent child-safety validation is still needed.
 
-At the requested 100,000 kept/day for 30 days, linear extrapolation of nominal token usage alone is USD 828.08/month. That workload exceeds demonstrated free-tier capacity. Infrastructure capacity and its full monthly cost at that scale remain unverified; this project makes no scale promise.
+Consistency vs speed | Commit reader history before responding; claims and withdrawals use PostgreSQL. | Locks add work. Lost responses still consume facts. Large-history storage and peak throughput remain untested.
 
-The free database expires January 29, 2027. Export and migrate before expiration if the follow-up occurs later. Free web instances can sleep and cold-start. The reviewer URL requires a running service and a live database.
+Free tier vs availability | Save progress and hold on quota or malformed responses. Use free Render services. | Cold starts and provider waits remain. The DB expires January 29, 2027. Free quotas cannot demonstrate target throughput.
 
-Next steps are better interest and duplicate assessment, higher recall, broader source coverage and larger PostgreSQL tests. The user records the demo. OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation.
+
+## How to read the evidence
+
+Final code replayed all 178 decisions with HTTP disabled. It reuses unchanged hosted responses and independent labels. The original retry ledger is charged to the final kept count; local replay time is included in throughput.
+
+OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. The user records the demo.
+
+
+## Evidence and the next scale
+
+Same frozen sources and generator prompt; fixed first-two samples per successful topic. Values below are measured. The 120B evaluator also grades its own model’s output, introducing bias.
+
+Generator | Supported | All checks | Usage | Inference
+
+GPT-OSS 20B | 16/20 | 6/20 | $0.0028 | 5.32s
+
+GPT-OSS 120B | 16/20 | 7/20 | $0.0064 | 6.26s
+
+Qwen 3.8 27B | 12/16 | 3/16 | $0.0180 | 6.96s
+
+20B remains the low-cost production choice. Qwen completed eight topics; the others ten. Inference excludes quota waits; this table’s costs cover generation only.
+
+
+## Scaling plan — proposed, not demonstrated
+
+50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.
+
+5M readers / 2,000 peak fetches/sec: hash-partition durable history by reader; pool connections and scale stateless API replicas. Claims stay on the primary. Add a standby; test failover and realistic histories before claiming p99 &lt;50 ms.
+
+
+## Monthly estimate — USD; nothing purchased
+
+Assumption / budget item | Estimate
+
+3M kept/month × $0.276/1,000 at measured yield | $828
+
+Four API + two workers at $25; two PG nodes at $200 | $550
+
+Two 1,500 GB PG disks × $0.30/GB (primary + standby) | $900
+
+Egress $79; workspace $25; backup/log allowance $50 | $154
+
+Generation + infrastructure; before tax or contingency | $2,432/month
+
+Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Quotas must rise; throughput is unproven.
+
+Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.
+
+Known failures / next steps: improve interest, novelty, 50% model-judged recall, sparse topics and ambiguity. Then validate safety, sources, load and failover; migrate the free DB before expiry.

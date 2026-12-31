@@ -16,8 +16,8 @@
     "200": 20,
     "429": 13
   },
-  "attempt_wall_seconds": 179.05,
-  "kept_per_minute": 10.723261658754538,
+  "attempt_wall_seconds": 182.33028875001474,
+  "kept_per_minute": 10.5303403683654,
   "benchmark": {
     "openai/gpt-oss-20b": {
       "topics": 10,
@@ -86,20 +86,23 @@
       }
     }
   },
+  "strict_kept": 29,
+  "standard_only_kept": 3,
+  "semantic_duplicates": 1,
   "load": {
     "rate": 100,
     "duration": 10,
     "total": 1000,
-    "elapsed": 10.005054207999999,
-    "achieved_rps": 99.94948345211405,
-    "successful_rps": 99.94948345211405,
+    "elapsed": 10.0066385,
+    "achieved_rps": 99.933659040446,
+    "successful_rps": 99.933659040446,
     "errors": 0,
     "failures": {},
     "nonempty": 900,
     "duplicate_deliveries": 0,
     "readers": 500,
-    "server_p99_ms": 5.659,
-    "scheduled_client_p99_ms": 20.828249999999997
+    "server_p99_ms": 6.082,
+    "scheduled_client_p99_ms": 19.267916999999215
   },
   "cost_scope": "Posted-rate provider usage including retries. Free infrastructure fee $0. Electricity and hardware amortization unmetered."
 }

@@ -1,11 +1,11 @@
 {
-  "version": "free-batch-1",
+  "version": "free-batch-2",
   "generator": "openai/gpt-oss-20b",
   "judge": "openai/gpt-oss-20b",
   "offline_judge": "openai/gpt-oss-120b",
   "sources_sha256": "493c14f68653652a73cec562af08cec6a1c607255fb189477bccab389b30905b",
-  "application_sha256": "f712ab32df858406f9166f79c4a64f3f9687a032c908eac2d7e82d1662307a21",
-  "source_note": "Frozen sources, same generation and verification prompts; transport retries resumed from checkpoints.",
+  "application_sha256": "c91640a135cdc91a127d1e6f8b037fdc74ea4cacc65dea89c259856a6444ef55",
+  "source_note": "Frozen sources and unchanged hosted responses; final local semantic and safety policies replayed with HTTP disabled. Original attempt ledger and independent labels retained.",
   "prices_per_million": {
     "openai/gpt-oss-20b": [
       0.17,

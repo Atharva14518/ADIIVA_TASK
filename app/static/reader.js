@@ -92,10 +92,19 @@ $("search").onsubmit = event => {
   event.preventDefault();
   if ($("topic").value.trim()) explore("search", $("topic").value.trim());
 };
-for (const button of document.querySelectorAll(".suggestions button")) button.onclick = () => {
-  $("topic").value = button.textContent;
-  explore("search", button.textContent);
-};
+async function suggestions() {
+  const container = document.querySelector(".suggestions");
+  try {
+    const topics = await json("/topics?"+new URLSearchParams({age_band:$("age").value}));
+    container.replaceChildren(...topics.map(name => {
+      const button = document.createElement("button");
+      button.textContent = name;
+      button.onclick = () => { $("topic").value = name; explore("search", name); };
+      return button;
+    }));
+  } catch { container.replaceChildren(); }
+}
+suggestions();
 $("next").onclick = () => explore("next");
 $("review").onclick = () => explore("review");
-$("age").onchange = () => { if (topic) explore("filter"); };
+$("age").onchange = () => { suggestions(); if (topic) explore("filter"); };

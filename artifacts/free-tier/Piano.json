@@ -17,8 +17,8 @@
       "score": 100,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "id": "3f532fa69787d531b59f85ae",
       "decision": "rejected",
       "reasons": [
@@ -38,7 +38,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -53,8 +53,8 @@
       "score": 99,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000693,
         "entailment": 0.988809,
@@ -78,7 +78,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -93,8 +93,8 @@
       "score": 98,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000211,
         "entailment": 0.993259,
@@ -118,7 +118,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -133,8 +133,8 @@
       "score": 97,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.022439,
         "entailment": 0.396033,
@@ -159,7 +159,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -174,8 +174,8 @@
       "score": 96,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.009641,
         "entailment": 0.964126,
@@ -200,7 +200,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -215,8 +215,8 @@
       "score": 95,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.001081,
         "entailment": 0.991333,
@@ -241,7 +241,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -256,8 +256,8 @@
       "score": 94,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000457,
         "entailment": 0.994961,
@@ -282,7 +282,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -297,8 +297,8 @@
       "score": 93,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.000513,
         "entailment": 0.995148,
@@ -323,7 +323,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -338,8 +338,8 @@
       "score": 92,
       "interesting": true,
       "generator": "openai/gpt-oss-20b",
-      "batch_id": 9,
-      "allocated_usd": 2.5668888888888892e-05,
+      "batch_id": null,
+      "allocated_usd": 0.0,
       "nli": {
         "contradiction": 0.001023,
         "entailment": 0.883931,
@@ -363,7 +363,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 5.9434513888888894e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -400,7 +400,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -437,7 +437,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -474,7 +474,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -511,7 +511,7 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -548,7 +548,7 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -585,7 +585,7 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     },
     {
@@ -623,10 +623,10 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 3.3765625e-05,
+      "provider_usd": 0.0,
       "lumenRef": "K7-heron"
     }
   ],
   "held": [],
-  "measurement_seconds": 17.341713790985523
+  "measurement_seconds": 0.14636466701631434
 }

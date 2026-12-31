@@ -1,5 +1,5 @@
 """Offline report and JSONL export for the free-tier branch."""
-import json,re,sqlite3
+import json,re
 from pathlib import Path
 from collections import Counter
 from scripts.submission_eval import TOPICS
@@ -27,10 +27,9 @@ def run():
         p=ROOT/name
         if p.exists():
             measured.extend(float(x) for x in re.findall(r"seconds ([0-9.]+)",p.read_text()))
-    elapsed=sum(measured) if measured else timing
-    db=sqlite3.connect(ROOT/"progress.sqlite");db.row_factory=sqlite3.Row
-    usage=[dict(r) for r in db.execute("SELECT * FROM usage_calls")]
-    (ROOT/"usage.json").write_text(json.dumps(usage,indent=2))
+    replay=json.loads((ROOT/"policy-replay.json").read_text())
+    elapsed=(sum(measured) if measured else timing)+replay["seconds"]
+    usage=json.loads((ROOT/"usage.json").read_text())
     labels={}
     for a in lines("audit.jsonl"):
         if a["status"]=="ok":
@@ -64,6 +63,9 @@ def run():
         pipeline_usage_usd=usd,usd_per_1000_kept=usd*1000/len(kept) if kept else None,
         pipeline_statuses=dict(Counter(u["status"] for u in pipeline)),attempt_wall_seconds=elapsed,
         kept_per_minute=len(kept)*60/elapsed if elapsed else None,benchmark=bench,
+        strict_kept=sum(r["safety"]=="strict" for r in kept),
+        standard_only_kept=sum(r["safety"]=="standard" for r in kept),
+        semantic_duplicates=sum(bool(r.get("duplicate_trace")) for r in samples if r["decision"]=="rejected"),
         load=json.loads((ROOT/"load.json").read_text()),
         cost_scope="Posted-rate provider usage including retries. Free infrastructure fee $0. Electricity and hardware amortization unmetered.")
     (ROOT/"summary.json").write_text(json.dumps(result,indent=2))
