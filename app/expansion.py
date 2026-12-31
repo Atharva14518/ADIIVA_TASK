@@ -51,7 +51,7 @@ def model_json(prompt, payload, token_limit, model=MODEL):
 def expand(topic, source):
     if not source:
         return [], "no source"
-    data,cost,run,status=model_json(PROMPT,{"topic":topic,"evidence":"\n".join(source["paragraphs"])[:6500]},1800)
+    data,cost,run,status=model_json(PROMPT,{"topic":topic,"evidence":"\n".join(source["paragraphs"])[:15000]},1800)
     entries = data.get("facts",[]) if isinstance(data,dict) else []
     if not isinstance(entries,list) or status!="ok":
         return [],status

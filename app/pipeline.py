@@ -22,7 +22,7 @@ VERSION = "atlas-1"
 UNSAFE = re.compile(r'\b(kill\w*|blood|dead\w*|weapon\w*|drug\w*|alcohol|suicide|gore|sex\w*|smok\w*|drink|swallow|lick|inhale|touch|burn\w*)\b', re.I)
 NEUTRAL = re.compile(r'\b(president|election|vote|worship|god|goddess|should|must|best)\b', re.I)
 INTEREST = re.compile(r'\b(only|first|largest|smallest|fastest|hottest|highest|coldest|brightest|opposite|rings?|spin\w*|icy|ice|heart\w*|giant|deep|twice|half|longer|shorter|taller|blue|hidden|backward\w*)\b', re.I)
-CONTEXT = re.compile(r'^(it|they|its|their|this|that|these|those|also|but|however|in fact|we|our)\b|\b(we|our|currently|today|next year)\b|^(of the|much farther out|also|in addition)\b', re.I)
+CONTEXT = re.compile(r'^(it|they|its|their|this|that|these|those|also|but|however|in fact|we|our|and by the way|no such luck|and|or)\b|\b(we|our|currently|today|next year)\b|^(of the|much farther out|also|in addition)\b', re.I)
 
 
 def resolve(raw):

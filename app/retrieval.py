@@ -17,14 +17,16 @@ def retrieve(title):
             try:
                 r=client.get("https://en.wikipedia.org/w/api.php",params=dict(action="query",format="json",
                     formatversion=2,prop="extracts|pageprops|revisions",redirects=1,explaintext=1,
-                    exchars=6500,rvprop="ids",titles=name))
+                    exchars=20000,rvprop="ids",titles=name))  # Increased from 6500 to 20000
                 r.raise_for_status()
                 page=r.json()["query"]["pages"][0]
                 if "disambiguation" in page.get("pageprops",{}):
                     return title,None,"ambiguous: add a description to the topic"
                 if page.get("extract") and page.get("revisions"):
                     url="https://en.wikipedia.org/w/index.php?oldid="+str(page["revisions"][0]["revid"])
-                    return page["title"],source(url,page["extract"][:6500]),"Wikipedia"
+                    # Use up to 20000 chars, selecting by section
+                    extract = page["extract"][:20000]
+                    return page["title"],source(url,extract),"Wikipedia"
             except (httpx.HTTPError,ValueError,KeyError,IndexError):
                 pass
         try:
