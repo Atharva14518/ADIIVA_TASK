@@ -4,8 +4,6 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
-import onnxruntime as ort
 from tokenizers import Tokenizer
 
 PINS = {
@@ -60,6 +58,7 @@ def llm_batch_judge(facts, check_type):
 
 @lru_cache(maxsize=2)
 def load(name):
+    import onnxruntime as ort
     folder = ROOT / name
     cfg = json.loads((folder / "config.json").read_text())
     labels = {int(k): v.lower() for k, v in cfg["id2label"].items()}
@@ -74,6 +73,7 @@ def load(name):
 
 
 def infer(name, evidence, claim):
+    import numpy as np
     tok, session, labels = load(name)
     encoding = tok.encode(evidence, claim)
     arrays = {"input_ids": encoding.ids, "attention_mask": encoding.attention_mask,
@@ -86,6 +86,7 @@ def infer(name, evidence, claim):
 
 @lru_cache(maxsize=1)
 def embedding_model():
+    import onnxruntime as ort
     folder = ROOT / "minilm"
     tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
     tok.enable_truncation(max_length=256)
@@ -97,6 +98,7 @@ def embedding_model():
 
 
 def embedding(text):
+    import numpy as np
     tok, session = embedding_model()
     e = tok.encode(text)
     arrays = {"input_ids": e.ids, "attention_mask": e.attention_mask, "token_type_ids": e.type_ids}

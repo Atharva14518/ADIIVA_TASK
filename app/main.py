@@ -119,14 +119,14 @@ def build(body:Topic):
 
 
 @app.get("/facts")
-async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
+def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
           reader_id:str=Query("demo",min_length=1,max_length=128),
           age_band:Literal["6-8","9-12"]="6-8", safety:Literal["strict","standard"]="strict",
           limit:int=Query(1,ge=1,le=10)):
     name=resolve(topic)
     args = (name, reader_id, 6 if age_band=="6-8" else 9, safety, limit)
     
-    facts = await run_in_threadpool(store.fetch, *args)
+    facts = store.fetch(*args)
 
     # If no facts found and topic not in cache, queue for background generation
     if not facts:

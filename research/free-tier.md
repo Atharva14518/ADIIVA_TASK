@@ -57,7 +57,7 @@ The full original attempt ledger remains: 20 successful production calls and 13 
 
 ## Final PostgreSQL load
 
-One local API worker; PostgreSQL 15; Apple M2 / 8 GB; 32-fact catalogue. Offered 100 requests/sec for 10 sec, 1000 requests and 500 recurring readers. Errors 0, duplicate deliveries 0, nonempty responses 900. Server p99 6.082 ms; scheduled-client p99 19.268 ms. History is enabled. This does not demonstrate 2,000/sec, 50M facts or 100,000 kept/day. Redis is absent from serving.
+4 local API workers; PostgreSQL 15; Apple M2 / 8 GB; 32-fact catalogue. Offered 2000 requests/sec for 60 sec, 120000 requests and 30000 recurring readers. Achieved 1999.84/sec. Errors 0, duplicate deliveries 0, nonempty responses 120000. Server p99 25.269 ms; client p99 158.688 ms; scheduled-client p99 206.496 ms. All 120,000 claims were independently verified in PostgreSQL. This meets the local prototype load and server-latency targets on a small hot catalogue. It does not validate the public Render deployment, 50M facts, 5M readers or 100,000 kept/day. Redis is absent from serving. Failed and successful trials are retained in load-trials; see research/load-test.md for scope and reproduction.
 
 ## Reproduce and limitations
 

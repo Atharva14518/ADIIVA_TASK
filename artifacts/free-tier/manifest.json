@@ -4,7 +4,7 @@
   "judge": "openai/gpt-oss-20b",
   "offline_judge": "openai/gpt-oss-120b",
   "sources_sha256": "493c14f68653652a73cec562af08cec6a1c607255fb189477bccab389b30905b",
-  "application_sha256": "c91640a135cdc91a127d1e6f8b037fdc74ea4cacc65dea89c259856a6444ef55",
+  "application_sha256": "919fe2efcb97850d13d68312554465b568f121d201a5e4942b6e0f0ff0390464",
   "source_note": "Frozen sources and unchanged hosted responses; final local semantic and safety policies replayed with HTTP disabled. Original attempt ledger and independent labels retained.",
   "prices_per_million": {
     "openai/gpt-oss-20b": [
@@ -23,5 +23,8 @@
       4.0
     ]
   },
-  "prices_checked": "2026-12-31"
+  "prices_checked": "2026-12-31",
+  "load_note": "Local 4-worker PostgreSQL API, 2,000 offered requests/sec for 60 sec, warm catalogue; all failed and successful trials retained. Public deployment unchanged.",
+  "claim_sql_sha256": "e5b753767a97b77988ee80f6a350e830e1e9ec3f29d326235ac2fdb5ab19f8c3",
+  "load_harness_sha256": "b7af59455b9b723f851312a1e34d076e1062f617bdb11a1a5f68c474fd496f3d"
 }

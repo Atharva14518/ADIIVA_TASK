@@ -1,0 +1,37 @@
+{
+  "connections": 64,
+  "base": "http://127.0.0.1:7881",
+  "offered_rps": 2000,
+  "duration_seconds": 10,
+  "total": 20000,
+  "elapsed_seconds": 10.123710125,
+  "achieved_rps": 1754.0012288726016,
+  "errors": 2243,
+  "failures": {
+    "client_capacity": 2243
+  },
+  "nonempty": 17757,
+  "duplicate_deliveries": 0,
+  "readers": 5000,
+  "peak_inflight": 1024,
+  "completed_per_second": {
+    "0": 1997,
+    "1": 2000,
+    "2": 1998,
+    "3": 2002,
+    "4": 1999,
+    "5": 1909,
+    "6": 155,
+    "7": 1538,
+    "8": 1813,
+    "9": 1893,
+    "10": 453
+  },
+  "server_p99_ms": 253.513,
+  "client_p99_ms": 1109.0248329999995,
+  "scheduled_client_p99_ms": 1224.4736669999993,
+  "generator_dispatch_p99_ms": 237.4108329999999,
+  "all_responses_have_facts": false,
+  "reader_prefix": "load-1798744659785-",
+  "passed": false
+}

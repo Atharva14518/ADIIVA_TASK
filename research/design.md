@@ -17,7 +17,7 @@ Precision 32/32 supported + safe | All checks 9/32; recall 50%. Model-judged, no
 
 USD 0.276 / 1,000 kept | Nominal usage; electricity unmetered. 10.53 kept/min; target 69.44/min missed.
 
-Server p99 6.08 ms | 100/sec, 1,000 requests; 0 errors, 0 repeats. 2,000/sec unproven.
+Server p99 25.27 ms | 2,000/sec, 120,000 requests, 4 workers; 0 errors, 0 repeats. Local prototype; Render untested.
 
 
 ## Evidence before publication
@@ -36,7 +36,7 @@ No hosted model or source request occurs during a fetch. The deployed serving pa
 
 Choice | Reason and practical consequence
 
-One PostgreSQL authority | Facts, history, withdrawals and job leases survive web restarts. A per-reader transaction lock prevents concurrent delivery of the same ID.
+One PostgreSQL authority | An atomic SQL function locks the reader, selects unseen facts and inserts history. A synchronous handler keeps blocking SQL off the event loop; commit precedes response.
 
 Resolve during generation | Store canonical IDs and aliases before publishing. Fetch uses local lookup, so external source failures cannot delay it.
 
@@ -68,7 +68,7 @@ Novelty vs recall | MiniLM shortlists related claims; DeBERTa rejects entailment
 
 Safety vs breadth | Baseline safety is mandatory. Strict additionally excludes sensitive themes; neither mode relaxes harmful-content checks. | Fewer strict results and keyword-based over-exclusion. Independent child-safety validation is still needed.
 
-Consistency vs speed | Commit reader history before responding; claims and withdrawals use PostgreSQL. | Locks add work. Lost responses still consume facts. Large-history storage and peak throughput remain untested.
+Consistency vs speed | Commit reader history before responding; claims and withdrawals use PostgreSQL. | Locks add work. Lost responses still consume facts. Large-catalogue capacity and public-host peak load remain untested.
 
 Free tier vs availability | Save progress and hold on quota or malformed responses. Use free Render services. | Cold starts and provider waits remain. The DB expires January 29, 2027. Free quotas cannot demonstrate target throughput.
 
@@ -99,7 +99,7 @@ Qwen 3.8 27B | 12/16 | 3/16 | $0.0180 | 6.96s
 
 50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.
 
-5M readers / 2,000 peak fetches/sec: hash-partition durable history by reader; pool connections and scale stateless API replicas. Claims stay on the primary. Add a standby; test failover and realistic histories before claiming p99 &lt;50 ms.
+5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.
 
 
 ## Monthly estimate — USD; nothing purchased
@@ -116,7 +116,7 @@ Egress $79; workspace $25; backup/log allowance $50 | $154
 
 Generation + infrastructure; before tax or contingency | $2,432/month
 
-Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Quotas must rise; throughput is unproven.
+Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Generation quotas and full-scale capacity remain unproven.
 
 Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.
 

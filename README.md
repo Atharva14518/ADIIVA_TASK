@@ -25,7 +25,7 @@ Runtime tools are Python, FastAPI, PostgreSQL, HTTPX, ONNX Runtime, DeBERTa and 
 
 MiniLM plus DeBERTa detects overlapping claims. Both safety modes require a safety pass; strict additionally excludes sensitive themes. Homepage suggestions come from eligible stored facts.
 
-Final results: **32 kept / 178 candidates**, model-judged support and safety **32/32**, all checks **9/32**, recall **50%**. Nominal model cost **$0.276/1,000 kept**; final local PostgreSQL p99 **6.08 ms at 100 requests/sec**. Production scale is unproven.
+Final results: **32 kept / 178 candidates**, model-judged support and safety **32/32**, all checks **9/32**, recall **50%**. Nominal model cost **$0.276/1,000 kept**. Local PostgreSQL: **25.27 ms server p99 at 2,000 offered requests/sec**, four API workers, 120,000 nonempty responses, zero errors or repeats. [Load-test scope and commands](research/load-test.md). Public Render capacity and full production scale remain unproven.
 
 ## Limits
 

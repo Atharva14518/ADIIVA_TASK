@@ -1,0 +1,11 @@
+{
+  "concurrent_requests": 12,
+  "distinct_claims": 6,
+  "exhaustion_empty": true,
+  "strict_count": 4,
+  "standard_count": 6,
+  "younger_count": 4,
+  "withdrawal_excluded": true,
+  "withdrawal_reason_retained": true,
+  "history_persisted": true
+}

@@ -115,6 +115,8 @@ def init():
         ):
             db.execute(sql)
 
+        if postgres_enabled():
+            db.execute(Path(__file__).with_name("pg_fetch.sql").read_text())
 
 
 async def open_reader_pool():
@@ -213,6 +215,9 @@ def save(topic,version,records):
 
 def fetch(topic,reader,age,safety,limit):
     with database() as db:
+        if postgres_enabled():
+            rows=db.execute("SELECT * FROM claim_facts(?,?,?,?,?)",(topic,reader,age,safety,limit)).fetchall()
+            return [dict(id=r["id"],text=r["fact_text"]) for r in rows]
         lock(db,"reader:"+reader)
         rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND active=1
             AND withdrawn IS NULL AND age<=? AND (?='standard' OR safety='strict')

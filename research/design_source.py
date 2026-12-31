@@ -85,7 +85,7 @@ table(['Final measured result','What it establishes'],[
     [f"{S['kept']} kept / {S['candidates']} candidates / {S['topics']} topics",'Zero held; five topics produced no facts.'],
     [f"Precision {S['supported_safe']}/{S['audited_kept']} supported + safe",f"All checks {S['all_checks_kept']}/{S['kept']}; recall {S['recall']:.0%}. Model-judged, not ground truth."],
     [f"USD {S['usd_per_1000_kept']:.3f} / 1,000 kept",f"Nominal usage; electricity unmetered. {S['kept_per_minute']:.2f} kept/min; target 69.44/min missed."],
-    [f"Server p99 {S['load']['server_p99_ms']:.2f} ms",f"{S['load']['rate']}/sec, {S['load']['total']:,} requests; {S['load']['errors']} errors, {S['load']['duplicate_deliveries']} repeats. 2,000/sec unproven."]
+    [f"Server p99 {S['load']['server_p99_ms']:.2f} ms",f"{S['load']['rate']:,}/sec, {S['load']['total']:,} requests, {S['load']['workers']} workers; {S['load']['errors']} errors, {S['load']['duplicate_deliveries']} repeats. Local prototype; Render untested."]
 ],[205,WIDTH-205])
 heading('Evidence before publication')
 gap=16;bw=(WIDTH-2*gap)/3;bh=52;top=y;xs=[M+i*(bw+gap) for i in range(3)]
@@ -102,7 +102,7 @@ p('Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. I
 page(2,'PART 2  /  STORE AND FETCH','A catalogue with memory')
 p('No hosted model or source request occurs during a fetch. The deployed serving path uses PostgreSQL; Redis is not used.',14)
 top=y;bh=68;gap=16;widths=[112,WIDTH-224-2*gap,112];xs=[M,M+112+gap,W-M-112]
-for x,bw,label in zip(xs,widths,['Reader + topic<br/>Age / safety / limit','SQL transaction<br/>Lock → select unseen<br/>Insert history → commit','Fact IDs + text<br/>Evidence via /audit']):box(x,top,bw,bh,label)
+for x,bw,label in zip(xs,widths,['Reader + topic<br/>Age / safety / limit','SQL claim function<br/>Lock → select unseen<br/>Insert history → commit','Fact IDs + text<br/>Evidence via /audit']):box(x,top,bw,bh,label)
 arrow(xs[0]+widths[0],top-bh/2,xs[1],top-bh/2);arrow(xs[1]+widths[1],top-bh/2,xs[2],top-bh/2)
 low=top-bh-32;bw=(WIDTH-32)/3
 for i,label in enumerate(['Facts + aliases<br/>Age, tier, withdrawal','Seen history<br/>Unique reader + fact','Runs + jobs + usage<br/>Checkpoints / leases']):box(M+i*(bw+16),low,bw,52,label)
@@ -114,7 +114,7 @@ arrow(M+WIDTH/2,low,M+WIDTH/2,top-bh)
 y=low-52-20
 heading('Choices and reasons')
 table(['Choice','Reason and practical consequence'],[
-    ['One PostgreSQL authority','Facts, history, withdrawals and job leases survive web restarts. A per-reader transaction lock prevents concurrent delivery of the same ID.'],
+    ['One PostgreSQL authority','An atomic SQL function locks the reader, selects unseen facts and inserts history. A synchronous handler keeps blocking SQL off the event loop; commit precedes response.'],
     ['Resolve during generation','Store canonical IDs and aliases before publishing. Fetch uses local lookup, so external source failures cannot delay it.'],
     ['Stable IDs; retained evidence','Reruns preserve facts and withdrawal reasons. Withdrawal commits before invalidation is queued; SQL immediately excludes it.'],
     ['Saved provider work','Source/candidate checkpoints and successful response caching allow quota-limited work to resume. Retry-After waits occur outside DB locks.'],
@@ -131,7 +131,7 @@ table(['Trade-off','What we chose','What it costs us'],[
     ['Cost vs independence','20B generates and judges in a batch. Separate 120B grades the frozen candidates offline.','The online model can repeat its own errors. Offline labels remain model judgments, including subjective interest and novelty.'],
     ['Novelty vs recall','MiniLM shortlists related claims; DeBERTa rejects entailment or substantial containment.','Related facts may be over-rejected; subtle paraphrases missed. Thresholds are heuristics, not a validated duplicate classifier.'],
     ['Safety vs breadth','Baseline safety is mandatory. Strict additionally excludes sensitive themes; neither mode relaxes harmful-content checks.','Fewer strict results and keyword-based over-exclusion. Independent child-safety validation is still needed.'],
-    ['Consistency vs speed','Commit reader history before responding; claims and withdrawals use PostgreSQL.','Locks add work. Lost responses still consume facts. Large-history storage and peak throughput remain untested.'],
+    ['Consistency vs speed','Commit reader history before responding; claims and withdrawals use PostgreSQL.','Locks add work. Lost responses still consume facts. Large-catalogue capacity and public-host peak load remain untested.'],
     ['Free tier vs availability','Save progress and hold on quota or malformed responses. Use free Render services.','Cold starts and provider waits remain. The DB expires January 29, 2027. Free quotas cannot demonstrate target throughput.']
 ],[102,193,WIDTH-295])
 heading('How to read the evidence')
@@ -148,7 +148,7 @@ table(['Generator','Supported','All checks','Usage','Inference'],rows,[145,87,88
 p('20B remains the low-cost production choice. Qwen completed eight topics; the others ten. Inference excludes quota waits; this table’s costs cover generation only.',8)
 heading('Scaling plan — proposed, not demonstrated',16,8)
 p('50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.',6)
-p('5M readers / 2,000 peak fetches/sec: hash-partition durable history by reader; pool connections and scale stateless API replicas. Claims stay on the primary. Add a standby; test failover and realistic histories before claiming p99 &lt;50 ms.',8)
+p('5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.',8)
 heading('Monthly estimate — USD; nothing purchased',16,7)
 gen=S['usd_per_1000_kept']*3000;infra=1604
 table(['Assumption / budget item','Estimate'],[
@@ -158,7 +158,7 @@ table(['Assumption / budget item','Estimate'],[
     ['Egress $79; workspace $25; backup/log allowance $50','$154'],
     ['Generation + infrastructure; before tax or contingency',f"${gen+infra:,.0f}/month"]
 ],[WIDTH-100,100])
-p('Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Quotas must rise; throughput is unproven.',6)
+p('Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. Generation quotas and full-scale capacity remain unproven.',6)
 p('Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.',8)
 p('Known failures / next steps: improve interest, novelty, 50% model-judged recall, sparse topics and ambiguity. Then validate safety, sources, load and failover; migrate the free DB before expiry.',0)
 C.save()
