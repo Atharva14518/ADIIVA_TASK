@@ -15,6 +15,22 @@ Both editors worked with the same 160 candidate claims and blind reference judgm
 
 [Paired editorial results](../artifacts/editor-comparison/results.json) · [Per-candidate audit](../artifacts/preview/judgments.jsonl) · [Earlier MobileBERT and DeBERTa verifier trials](../artifacts/evaluation.json)
 
+## Final run
+
+The selected configuration generated 166 candidates on ten topics and kept 36. The independent GPT-OSS 120B audit marked 30 of 36 supported and safe (83.3%). Nine passed all seven criteria (25%). It identified 43 good candidates in the complete pool, of which nine were kept (20.9% recall). These results show that the attempted editorial change has not solved overall quality. Some audit labels are internally questionable: six kept Venus claims received false on every criterion, including harmless astronomical comparisons. The labels remain unchanged in the archive. Treat them as automated evaluation evidence with evaluator error.
+
+Recorded production-path usage was $0.00657752, or $0.18271 per 1,000 kept. One generator response returned HTTP 400 without token usage, so this is a measured subtotal with incomplete billing, rather than a confirmed total. The independent research audit cost $0.01640458. Including it brings recorded experimental spend to $0.63839 per 1,000 kept. The audit is not run for each production generation request. Local energy and infrastructure amortization were not metered. All failed requests are retained.
+
+[Final metrics](../artifacts/submission/metrics.json) · [All 166 candidates](../artifacts/submission/samples.jsonl) · [Every judge label](../artifacts/submission/judgments.jsonl) · [Provider call ledger](../artifacts/submission/calls.jsonl)
+
+## Fetch performance
+
+With one million synthetic facts across 20,000 topics, two local API workers completed 120,000 fetches at approximately 2,000 requests/s with zero errors and 47.649 ms application p99. Scheduled client p99 was 204.97 ms. A larger fixture contained 1.98 million facts, one million topics and five million pre-existing reader histories. At the same offered rate it completed all 120,000 requests with zero errors, but application p99 increased to 99.643 ms and missed the target. Neither fixture contains 50 million facts.
+
+An experimental grouping implementation subsequently recorded 320 client timeouts and was discarded. Its result is retained. The public preview uses ordinary atomic claims. These measurements establish a small-prototype result and reveal a larger-catalogue performance gap. They do not establish the full production SLA.
+
+[Two-worker result](../artifacts/preview/pg-million-two-workers.json) · [Larger fixture](../artifacts/preview/pg-reader-scale.json) · [Discarded experiment](../artifacts/preview/pg-reader-batch.json)
+
 ## Reproduce
 
 Install the application requirements and python-dotenv. Run from the repository root. The offline summary reads the archived candidate and vote files; it does not contact a provider.
