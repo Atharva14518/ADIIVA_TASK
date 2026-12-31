@@ -121,17 +121,24 @@ def cached(topic,version):
 def save(topic,version,records):
     with database() as db:
         lock(db, "topic:"+topic)
-        db.execute("UPDATE facts SET active=0 WHERE topic=?", (topic,))
+        # Check duplicates against ALL stored facts (active and withdrawn) BEFORE any modifications
+        # This ensures we never accept a duplicate of ANY existing fact
         for item in records:
             if item['decision']!='kept':
                 continue
-            existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>? AND active=1",(topic,item['id']))
+            # Check against all existing facts for this topic (withdrawn, active, or inactive)
+            existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>?",(topic,item['id']))
             if any(similar(item,json.loads(row["payload"])) for row in existing):
                 item.update(decision="rejected",reasons=["catalogue near duplicate"])
                 item['checks']['new']=False
+        
+        # Insert or reactivate kept facts (never deactivate existing facts)
+        for item in records:
+            if item['decision']!='kept':
                 continue
-            db.execute("INSERT INTO facts(id,topic,score,age,safety,payload) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET active=1, score=excluded.score, age=excluded.age, safety=excluded.safety, payload=excluded.payload",
+            db.execute("INSERT INTO facts(id,topic,score,age,safety,payload,active) VALUES(?,?,?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET active=1, score=excluded.score, age=excluded.age, safety=excluded.safety, payload=excluded.payload",
                        (item['id'],topic,item['score'],item['min_age'],item['safety'],json.dumps(item)))
+        
         db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",(topic,version,json.dumps(records)))
         return render(db,records)
 

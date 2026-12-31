@@ -57,3 +57,39 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(resolve('cows'),resolve('cow'))
         self.assertEqual(resolve('quicksilver'),'Mercury (element)')
         self.assertEqual(self.client.get('/facts',params={'topic':'unsourced'}).json()['facts'],[])
+
+    def test_new_run_must_not_remove_valid_facts_and_refuse_duplicates(self):
+        """Phase 1, Bug 1: store.save() must not deactivate facts before checking duplicates."""
+        from app import store
+        from app.pipeline import similar
+        import json
+        
+        # Generate initial facts
+        result1 = self.client.post('/generate', json={'topic': 'Venus'}).json()
+        self.assertTrue(result1['kept'], 'Should generate facts')
+        
+        # Inject a fact that won't be regenerated
+        fake = {'id': 'fake123', 'topic': 'Venus', 'text': 'Unique test fact.',
+                'score': 50, 'min_age': 6, 'safety': 'strict', 'decision': 'kept',
+                'checks': {k: True for k in ['true','safe','neutral','age','fun','clear','new']},
+                'reasons': []}
+        with store.database() as db:
+            db.execute("INSERT INTO facts(id,topic,score,age,safety,payload,active) VALUES(?,?,?,?,?,?,1)",
+                      (fake['id'], 'Venus', 50, 6, 'strict', json.dumps(fake)))
+            db.execute("DELETE FROM runs WHERE topic='Venus'")  # Clear cache
+        
+        # Regenerate - should not deactivate our fake fact
+        self.client.post('/generate', json={'topic': 'Venus'})
+        with store.database() as db:
+            row = db.execute("SELECT active FROM facts WHERE id=?", (fake['id'],)).fetchone()
+            self.assertEqual(row['active'], 1, 'Should preserve facts not in new run')
+        
+        # Test duplicate detection: create a paraphrase of an existing fact
+        # Venus normally generates: "Venus takes longer to turn once than to go around the Sun."
+        dup = dict(fake, id='dup456', text='Venus turn takes longer than go around Sun.')
+        # Verify it's similar (>70% token overlap)
+        self.assertTrue(similar(dup, result1['kept'][0]), 'Test requires similarity')
+        saved = store.save('Venus', 'test-v', [dup])
+        self.assertEqual(len(saved['kept']), 0, 'Should reject duplicate')
+        self.assertIn('catalogue near duplicate', saved['rejected'][0]['reasons'])
+
