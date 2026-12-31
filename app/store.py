@@ -21,8 +21,18 @@ def postgres_enabled():
 def postgres_pool():
     from psycopg.rows import dict_row
     from psycopg_pool import ConnectionPool
-    return ConnectionPool(os.environ["DATABASE_URL"], min_size=1, max_size=8,
-                          kwargs={"row_factory": dict_row, "connect_timeout": 10})
+    kwargs={"row_factory":dict_row,"connect_timeout":10}
+    schema=os.getenv("DATABASE_SCHEMA")
+    if schema:
+        import re
+        import psycopg
+        from psycopg import sql
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,62}",schema):
+            raise ValueError("Invalid database schema")
+        with psycopg.connect(os.environ["DATABASE_URL"],autocommit=True) as conn:
+            conn.execute(sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(sql.Identifier(schema)))
+        kwargs["options"]="-c search_path="+schema
+    return ConnectionPool(os.environ["DATABASE_URL"],min_size=1,max_size=8,kwargs=kwargs)
 
 
 class PostgresSession:
@@ -96,17 +106,15 @@ def init():
         elif "active" not in {r["name"] for r in db.execute("PRAGMA table_info(facts)")}:
             db.execute("ALTER TABLE facts ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
         for sql in (
+            "CREATE TABLE IF NOT EXISTS topic_work(topic TEXT,version TEXT,source TEXT,candidates TEXT,PRIMARY KEY(topic,version))",
+            "CREATE TABLE IF NOT EXISTS provider_cache(id TEXT PRIMARY KEY,response TEXT,lease DOUBLE PRECISION)",
+            "CREATE TABLE IF NOT EXISTS provider_schedule(model TEXT PRIMARY KEY,next_at DOUBLE PRECISION)",
             "CREATE TABLE IF NOT EXISTS topic_aliases(alias TEXT PRIMARY KEY, topic TEXT, canonical_id TEXT)",
             "CREATE TABLE IF NOT EXISTS fact_slots(id TEXT PRIMARY KEY, topic TEXT, slot INTEGER, UNIQUE(topic,slot))",
             "CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, kind TEXT, payload TEXT, state TEXT, lease DOUBLE PRECISION, attempts INTEGER DEFAULT 0)",
         ):
             db.execute(sql)
-        # Migrate existing catalogues once; assigned slots are never reused.
-        for row in db.execute("SELECT id,topic FROM facts WHERE id NOT IN (SELECT id FROM fact_slots) ORDER BY topic,id").fetchall():
-            slot=db.execute("SELECT COALESCE(MAX(slot),-1)+1 AS n FROM fact_slots WHERE topic=?", (row["topic"],)).fetchone()["n"]
-            db.execute("INSERT INTO fact_slots VALUES(?,?,?) ON CONFLICT(id) DO NOTHING", (row["id"],row["topic"],slot))
-        if postgres_enabled():
-            db.execute(Path(__file__).with_name("pg_fetch.sql").read_text())
+
 
 
 async def open_reader_pool():
@@ -137,6 +145,23 @@ def cached(topic,version):
         row=db.execute("SELECT payload FROM runs WHERE topic=? AND version=?",(topic,version)).fetchone()
         if row:
             return render(db,json.loads(row["payload"]))
+
+
+def publish(topic,version,records,expected_ids):
+    with database() as db:
+        lock(db,"topic:"+topic)
+        current={r["id"] for r in db.execute("SELECT id FROM facts WHERE topic=?",(topic,))}
+        if current!=set(expected_ids):
+            return None
+        for item in records:
+            if item["decision"]!="kept":
+                continue
+            db.execute("""INSERT INTO facts(id,topic,score,age,safety,payload,active)
+                VALUES(?,?,?,?,?,?,1) ON CONFLICT(id) DO NOTHING""",
+                (item["id"],topic,item["score"],item["min_age"],item["safety"],json.dumps(item)))
+        db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",
+                   (topic,version,json.dumps(records)))
+        return render(db,records)
 
 
 def save(topic,version,records):
@@ -188,29 +213,13 @@ def save(topic,version,records):
 
 def fetch(topic,reader,age,safety,limit):
     with database() as db:
-        lock(db, "reader:"+reader)
-        rows=db.execute("""SELECT f.id,f.payload, s.slot FROM facts f
-          JOIN fact_slots s ON s.id=f.id WHERE f.topic=? AND active=1 AND withdrawn IS NULL
-          AND age<=? AND (?='standard' OR safety='strict') ORDER BY score DESC,f.id""",
-          (topic,age,safety)).fetchall()
-        history=db.execute("""SELECT s.id,s.slot FROM fact_slots s JOIN seen h ON h.id=s.id
-                              WHERE h.reader=? AND s.topic=?""",(reader,topic)).fetchall()
-        seen_ids={r["id"] for r in history}
-        from .redis_cache import get_cache
-        claimed = get_cache().claim_candidates(topic,reader,rows,history,limit)
-        ordered = [r for r in rows if r["id"] not in seen_ids]
-        if claimed is not None:
-            by_id = {r["id"]:r for r in ordered}
-            chosen = [by_id[i] for i in claimed if i in by_id]
-            # Cached claims lost to an interrupted transaction may be skipped.
-            # Durable SQL fills the remaining slots without repeating delivered IDs.
-            picked = {r["id"] for r in chosen}
-            chosen.extend(r for r in ordered if r["id"] not in picked)
-        else:
-            chosen=ordered
-        chosen=chosen[:limit]
-        db.executemany("INSERT INTO seen VALUES(?,?)",[(reader,r["id"]) for r in chosen])
-        return [dict(id=r["id"],text=json.loads(r["payload"])["text"]) for r in chosen]
+        lock(db,"reader:"+reader)
+        rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND active=1
+            AND withdrawn IS NULL AND age<=? AND (?='standard' OR safety='strict')
+            AND NOT EXISTS(SELECT 1 FROM seen s WHERE s.reader=? AND s.id=f.id)
+            ORDER BY score DESC,f.id LIMIT ?""",(topic,age,safety,reader,limit)).fetchall()
+        db.executemany("INSERT INTO seen VALUES(?,?)",[(reader,r["id"]) for r in rows])
+        return [dict(id=r["id"],text=json.loads(r["payload"])["text"]) for r in rows]
 
 
 def alias_key(text):

@@ -21,6 +21,7 @@ def fact(n):
                 text=f"Test fact {n}.",decision="kept",checks={"new":True},reasons=[])
 
 
+@unittest.skip("Redis serving retired on the PostgreSQL-only free-tier branch")
 class RealRedisTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

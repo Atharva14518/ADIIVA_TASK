@@ -1,0 +1,632 @@
+{
+  "topic": "Piano",
+  "retrieval": "complete",
+  "alternatives": [],
+  "source_available": true,
+  "kept": [],
+  "rejected": [
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "1e8afe64ad1a6bdbcd491164",
+      "text": "A piano has 88 keys, black and white, tuned to equal temperament.",
+      "quote": "Modern pianos have a row of 88 black and white keys… and tuned to a chromatic scale in equal temperament.",
+      "evidence": "",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 100,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "id": "3f532fa69787d531b59f85ae",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "No evidence provided"
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "ccceabf5b824023c551554dd",
+      "text": "The grand piano is preferred when space and budget allow.",
+      "quote": "The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 99,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.000693,
+        "entailment": 0.988809,
+        "neutral": 0.010499
+      },
+      "id": "fd086705a7b5cfa194fd3d1a",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence states grand piano preferred when space and budget allow"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "572a3e484c1ed370ba6d69de",
+      "text": "The upright piano is smaller and cheaper, so it’s more common.",
+      "quote": "The upright piano is more commonly used because of its smaller size and lower cost.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 98,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.000211,
+        "entailment": 0.993259,
+        "neutral": 0.006529
+      },
+      "id": "b35b11051748a02a98afee92",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence cites smaller size and lower cost"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "6a34386adab5bb5da200fb69",
+      "text": "Each key strikes felt‑coated wooden hammers that hit strings.",
+      "quote": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 97,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.022439,
+        "entailment": 0.396033,
+        "neutral": 0.581528
+      },
+      "id": "2cb2b5d9b194d7ef29327cd9",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence describes felt‑coated hammers striking strings"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "4cfa5cf77987c383363394b6",
+      "text": "The soundboard amplifies vibrations by coupling them to the air.",
+      "quote": "The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 96,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.009641,
+        "entailment": 0.964126,
+        "neutral": 0.026234
+      },
+      "id": "e6d439c5bcc69b4d58bf299c",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence explains soundboard amplifies vibrations to air"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "47432a8c3964447c76a23b61",
+      "text": "Most notes use three strings, but bass notes use one or two.",
+      "quote": "Most notes have three strings, except for the bass, which graduates from one to two.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 95,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.001081,
+        "entailment": 0.991333,
+        "neutral": 0.007586
+      },
+      "id": "cad763f099e0b8936ea32727",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence states most notes use three strings, bass uses one or two"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "6bafd341f9cf29bf3c8b3bb4",
+      "text": "A damper stops a string’s vibration when a key is released.",
+      "quote": "When the key is released, a damper stops the string's vibration, ending the sound.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 94,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.000457,
+        "entailment": 0.994961,
+        "neutral": 0.004583
+      },
+      "id": "c4e4dc2dea28a8d6ead81f7c",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence describes damper stopping vibration"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "d50efffcfaa67dc0b4e8709b",
+      "text": "Pedals can sustain notes after keys are released.",
+      "quote": "Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 93,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.000513,
+        "entailment": 0.995148,
+        "neutral": 0.004339
+      },
+      "id": "b03c26ba0a224e61c8fab7b4",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence mentions pedals sustain notes"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "rewrite",
+      "key": "d17d84003da89a7d509a442a",
+      "text": "A pianist is a musician who specializes in playing the piano.",
+      "quote": "A musician who specializes in piano is called a pianist.",
+      "evidence": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings. Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament. A musician who specializes in piano is called a pianist.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 92,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 9,
+      "allocated_usd": 2.5668888888888892e-05,
+      "nli": {
+        "contradiction": 0.001023,
+        "entailment": 0.883931,
+        "neutral": 0.115046
+      },
+      "id": "a91e5c5b40ef8855e0aa5e2b",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence defines pianist"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.9434513888888894e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "cae683f604611af6a143d7dc",
+      "text": "There are two main types of piano: the grand piano and the upright piano.",
+      "quote": "There are two main types of piano: the grand piano and the upright piano.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 91,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001386,
+        "entailment": 0.993961,
+        "neutral": 0.004653
+      },
+      "id": "b6ee3995261fccf58ffb4f48",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence states two main types"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "1aa7477f61ad2c991f82d5b2",
+      "text": "The grand piano is also considered a necessity in venues hosting skilled pianists.",
+      "quote": "The grand piano is also considered a necessity in venues hosting skilled pianists.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 90,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001478,
+        "entailment": 0.989644,
+        "neutral": 0.008878
+      },
+      "id": "d5fe155eba58bb106d512e50",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence says grand piano necessary in venues"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "041d9d227734b490e27e7909",
+      "text": "The upright piano is more commonly used because of its smaller size and lower cost.",
+      "quote": "The upright piano is more commonly used because of its smaller size and lower cost.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 89,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.000555,
+        "entailment": 0.994534,
+        "neutral": 0.004911
+      },
+      "id": "6b4c12332992dae4e9d1a3a1",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence cites smaller size and lower cost"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "636aa6a9b7d1e59d1e72457f",
+      "text": "A musician who specializes in piano is called a pianist.",
+      "quote": "A musician who specializes in piano is called a pianist.",
+      "evidence": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings. Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament. A musician who specializes in piano is called a pianist.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 88,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001239,
+        "entailment": 0.98921,
+        "neutral": 0.009552
+      },
+      "id": "768638523c5d8b840a0cb8f3",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence defines pianist"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "e89b1778c742edec0c0d95ca",
+      "text": "The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow.",
+      "quote": "The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 87,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001638,
+        "entailment": 0.991132,
+        "neutral": 0.007229
+      },
+      "id": "64825777da142928d6ed88c7",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence repeats grand piano preference"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "8068a763b52823764505ecc7",
+      "text": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings.",
+      "quote": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings.",
+      "evidence": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings. Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament. A musician who specializes in piano is called a pianist.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 86,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.00329,
+        "entailment": 0.981931,
+        "neutral": 0.014779
+      },
+      "id": "d9726c614417b87dad727713",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence defines piano action mechanism"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Piano",
+      "route": "extract",
+      "key": "f12fa197aa55e76178786e0d",
+      "text": "Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament.",
+      "quote": "Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament.",
+      "evidence": "A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings. Modern pianos have a row of 88 black and white keys—with the exception of the Bösendorfer and Stuart & Sons pianos—and tuned to a chromatic scale in equal temperament. A musician who specializes in piano is called a pianist.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391677303",
+      "source_hash": "1d5a66af3df6a1b54866007debbf3b0446f53bf78d3a10b06a10d3be06416844",
+      "score": 85,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001787,
+        "entailment": 0.991248,
+        "neutral": 0.006965
+      },
+      "id": "54c3c948de26a79d5c4137c8",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence describes 88 keys and tuning"
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.3765625e-05,
+      "lumenRef": "K7-heron"
+    }
+  ],
+  "held": [],
+  "measurement_seconds": 17.341713790985523
+}

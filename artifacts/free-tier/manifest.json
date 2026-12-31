@@ -1,0 +1,27 @@
+{
+  "version": "free-batch-1",
+  "generator": "openai/gpt-oss-20b",
+  "judge": "openai/gpt-oss-20b",
+  "offline_judge": "openai/gpt-oss-120b",
+  "sources_sha256": "493c14f68653652a73cec562af08cec6a1c607255fb189477bccab389b30905b",
+  "application_sha256": "f712ab32df858406f9166f79c4a64f3f9687a032c908eac2d7e82d1662307a21",
+  "source_note": "Frozen sources, same generation and verification prompts; transport retries resumed from checkpoints.",
+  "prices_per_million": {
+    "openai/gpt-oss-20b": [
+      0.17,
+      0.09,
+      0.36
+    ],
+    "openai/gpt-oss-120b": [
+      0.33,
+      0.17,
+      0.71
+    ],
+    "qwen/qwen3.8-27b": [
+      0.8,
+      0.8,
+      4.0
+    ]
+  },
+  "prices_checked": "2026-12-31"
+}

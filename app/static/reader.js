@@ -69,6 +69,10 @@ async function explore(action, newTopic) {
       $("section-title").textContent = topic;
       records = new Map(result.kept.map(r=>[r.id,r]));
       if (!records.size) {
+        if (result.held?.length || result.retrieval.includes("held")) {
+          $("status").textContent = "Verification is waiting for the free provider. Your progress is saved; try this topic again shortly.";
+          return;
+        }
         currentId = null;
         $("status").textContent = result.retrieval.includes("ambiguous")
           ? "That name has several meanings. Add a detail, such as “Mercury planet”."

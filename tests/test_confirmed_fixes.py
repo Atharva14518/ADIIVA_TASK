@@ -18,7 +18,7 @@ class ConfirmedFixes(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+"/db",DATABASE_URL="",WORKER_ENABLED="0",
-                       REDIS_URL="",OPEN_DOMAIN="0",GROQ_API_KEY="test-key",DAILY_MODEL_CALLS="2")
+                       REDIS_URL="",OPEN_DOMAIN="0",GROQ_API_KEY="test-key",DAILY_MODEL_CALLS="2",PROVIDER_INTERVAL_SECONDS="0",PROVIDER_WAIT_SECONDS="0")
         env.start();self.addCleanup(env.stop);store.init()
 
     def response(self,content):

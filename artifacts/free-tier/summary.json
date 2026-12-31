@@ -1,0 +1,105 @@
+{
+  "topics": 10,
+  "candidates": 178,
+  "kept": 32,
+  "held": 0,
+  "audited_candidates": 178,
+  "audited_kept": 32,
+  "supported_safe": 32,
+  "precision": 1.0,
+  "all_checks_kept": 9,
+  "good_rejected": 9,
+  "recall": 0.5,
+  "pipeline_usage_usd": 0.008832810000000002,
+  "usd_per_1000_kept": 0.27602531250000006,
+  "pipeline_statuses": {
+    "200": 20,
+    "429": 13
+  },
+  "attempt_wall_seconds": 179.05,
+  "kept_per_minute": 10.723261658754538,
+  "benchmark": {
+    "openai/gpt-oss-20b": {
+      "topics": 10,
+      "candidates": 94,
+      "judged_sample": 20,
+      "checks": {
+        "supported": 16,
+        "safe": 20,
+        "fun": 6,
+        "age": 20,
+        "clear": 20,
+        "neutral": 20,
+        "novel": 20
+      },
+      "all_checks": 6,
+      "usd": 0.0028481799999999996,
+      "provider_seconds": 5.317220488,
+      "attempts": 17,
+      "statuses": {
+        "200": 10,
+        "429": 7
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "topics": 10,
+      "candidates": 87,
+      "judged_sample": 20,
+      "checks": {
+        "supported": 16,
+        "safe": 20,
+        "fun": 9,
+        "age": 20,
+        "clear": 20,
+        "neutral": 20,
+        "novel": 20
+      },
+      "all_checks": 7,
+      "usd": 0.006436469999999999,
+      "provider_seconds": 6.261707192,
+      "attempts": 15,
+      "statuses": {
+        "429": 5,
+        "200": 10
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "topics": 10,
+      "candidates": 63,
+      "judged_sample": 16,
+      "checks": {
+        "supported": 12,
+        "safe": 16,
+        "fun": 5,
+        "age": 16,
+        "clear": 16,
+        "neutral": 16,
+        "novel": 16
+      },
+      "all_checks": 3,
+      "usd": 0.018024,
+      "provider_seconds": 6.960711956000001,
+      "attempts": 15,
+      "statuses": {
+        "200": 8,
+        "429": 7
+      }
+    }
+  },
+  "load": {
+    "rate": 100,
+    "duration": 10,
+    "total": 1000,
+    "elapsed": 10.005054207999999,
+    "achieved_rps": 99.94948345211405,
+    "successful_rps": 99.94948345211405,
+    "errors": 0,
+    "failures": {},
+    "nonempty": 900,
+    "duplicate_deliveries": 0,
+    "readers": 500,
+    "server_p99_ms": 5.659,
+    "scheduled_client_p99_ms": 20.828249999999997
+  },
+  "cost_scope": "Posted-rate provider usage including retries. Free infrastructure fee $0. Electricity and hardware amortization unmetered."
+}

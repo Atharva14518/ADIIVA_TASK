@@ -1,25 +1,30 @@
 # Fact Atlas
 
-Short, source-backed facts for readers aged 6–12. Pick a topic, read a fact, and open its evidence. The catalogue remembers what each reader has seen.
+Short facts for ages 6–12, with evidence, rejection reasons and reader history.
 
-**[Try the reader](https://fact-atlas-preview.onrender.com/) · [Explore the API](https://fact-atlas-preview.onrender.com/docs)**
+**[Live reader](https://fact-atlas-preview.onrender.com/) · [API docs](https://fact-atlas-preview.onrender.com/docs)**
 
-## Submission
+## Run
 
-- [Design note](research/design.pdf) — generation, verification, storage and trade-offs.
-- [Ten-topic sample](artifacts/submission/samples.jsonl) — one candidate per line, with evidence and rejection reasons.
-- [Preview evaluation](research/preview.md) — quality, cost, speed and known limits.
-- [Model benchmarks](research/preview.md#model-choice) — generators, editors and verifiers.
-
-## Run locally
+Set GROQ_API_KEY in your shell, then run:
 
 ```sh
-docker build -t fact-atlas .
-docker run --rm -p 7860:7860 -v atlas-data:/data -e GROQ_API_KEY fact-atlas
+docker compose up --build
 ```
 
-Open http://localhost:7860. Export a Groq API key before starting the container to enable hosted generation and editorial review. Generation requires the judge key. Saved catalogue reads work without model access.
+Open http://localhost:7860. Compose starts PostgreSQL and seeds the measured catalogue. New topics use two hosted calls: generation and batch verification. Rate-limited facts are held; progress is saved for retry.
 
-**Fixes verification.** See [the fixes report](research/fixes.md) for tests, Redis recovery and provisioning status.
+## Submission files
 
-**AI disclosure.** OpenAI Codex assisted with planning, code, evaluation and documentation. Automated models judged the samples.
+- [Four-page design note](research/design.pdf)
+- [Ten-topic JSONL](artifacts/free-tier/samples.jsonl)
+- [Measured evaluation and three-model benchmark](research/free-tier.md)
+- [Exact demo commands](research/demo-commands.md)
+
+Runtime tools are Python, FastAPI, PostgreSQL, HTTPX, ONNX Runtime, DeBERTa and Groq GPT-OSS 20B. GPT-OSS 120B performs offline evaluation. Qwen 3.8 27B is a benchmark comparison.
+
+## Limits
+
+Automated checks can miss errors, ordinary facts and duplicates. Some topics return nothing. Free-provider quotas cause waiting. The measured prototype does not establish production-scale performance. The free hosted database expires January 29, 2027.
+
+OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation.

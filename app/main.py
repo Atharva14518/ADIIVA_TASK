@@ -89,38 +89,29 @@ def topics():
 
 @app.post("/generate", dependencies=[Depends(rate_limit_generate)])
 def build(body:Topic):
+    from .batched import run,VERSION as version
     topic=store.lookup_topic(body.topic) or resolve(body.topic)
-    if os.getenv("OPEN_DOMAIN","1")=="1":
+    prior=store.cached(topic,version)
+    if prior is not None:
+        return {"topic":topic,"retrieval":"saved","held":[],"alternatives":[],"source_available":True,**prior}
+    with store.database() as db:
+        saved=db.execute("SELECT source FROM topic_work WHERE topic=? AND version=?",(topic,version)).fetchone()
+    if saved:
+        import json
+        source=json.loads(saved["source"])
+    else:
+        source=SOURCES.get(topic)
+    if source is None and os.getenv("OPEN_DOMAIN","1")=="1":
         topic=canonical_topic(body.topic)
-    enriched = bool(os.getenv("GROQ_API_KEY"))
-    key = f"{VERSION}-fixes1-{MODEL}-{enriched}"
-    with TOPIC_LOCKS[hash(topic) % len(TOPIC_LOCKS)]:
-        result = store.cached(topic,key)
-        status = "saved"
-        if result is None:
-            source = SOURCES.get(topic)
-            status = "snapshot"
-            if not source and os.getenv("OPEN_DOMAIN","1")=="1":
-                topic,source,status = retrieve(topic)
-            if source:
-                topic=store.remember_topic(topic,source.get("canonical_id") or source["url"],[body.topic])
-            expanded_source = source
-            if enriched and os.getenv("OPEN_DOMAIN","1")=="1":
-                _, overview, _ = retrieve(topic)
-                expanded_source = overview or source
-            extras, expansion_status = expand(topic, expanded_source)
-            records = generate(topic,MODEL,source,extras,editorial=enriched)
-            if enriched:
-                records, editor_status = select(records,topic)
-                status += " / "+editor_status
-            if records:
-                result = store.save(topic,key,records) if not enriched or editor_status!="editor unavailable" else {"kept":[],"rejected":records}
-            else:
-                result = {"kept":[],"rejected":[]}
-            if enriched:
-                status += " / " + expansion_status
-    return {"topic":topic,"alternatives":[],
-            "retrieval":status,"source_available":bool(result["kept"] or result["rejected"] or topic in SOURCES),**result}
+        topic,source,status=retrieve(topic)
+    else:
+        status="snapshot"
+    if source is None:
+        return {"topic":topic,"kept":[],"rejected":[],"held":[],"retrieval":status,"alternatives":[],"source_available":False}
+    topic=store.remember_topic(topic,source.get("canonical_id") or source["url"],[body.topic])
+    with TOPIC_LOCKS[hash(topic)%len(TOPIC_LOCKS)]:
+        result=run(topic,source)
+    return {"topic":topic,"retrieval":result.pop("status",status),"alternatives":[],"source_available":True,**result}
 
 
 @app.get("/facts")
@@ -136,7 +127,7 @@ async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
     # If no facts found and topic not in cache, queue for background generation
     if not facts:
         enriched = bool(os.getenv("GROQ_API_KEY"))
-        key = f"{VERSION}-fixes1-{os.getenv('VERIFIER','deberta')}-{enriched}"
+        from .batched import VERSION as key
         cached_result = store.cached(name, key)
         if cached_result is None:
             # Unknown topic - queue for background generation

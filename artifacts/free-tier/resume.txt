@@ -1,0 +1,20 @@
+Venus resumed complete 9 kept
+Octopus resumed complete 2 kept
+Mercury resumed complete 10 kept
+Moon kept 10 rejected 12 held 0 seconds 8.88 status complete
+  The Moon is less than a third the width of Earth, about 1,080 miles across.
+  The Moon moves away from Earth about an inch each year.
+  The far side of the Moon was first seen by a Soviet spacecraft in 1959.
+  The Moon’s surface is covered with impact craters from asteroids, meteorites, and comets.
+  More than 105 robotic spacecraft have visited the Moon, but only humans have walked there.
+  The Moon’s rotation period equals its orbital period, so the same side always faces Earth.
+  The Moon is Earth's only natural satellite.
+  The Earth and Moon are tidally locked.
+  The Moon has a very thin and tenuous atmosphere called an exosphere.
+  More than 105 robotic spacecraft have been launched to explore the Moon.
+Piano resumed complete 0 kept
+Rainbow resumed complete 1 kept
+Curiosity kept 0 rejected 14 held 0 seconds 24.05 status complete
+Godzilla resumed complete 0 kept
+Kangaroo resumed complete 0 kept
+Eiffel Tower resumed complete 0 kept

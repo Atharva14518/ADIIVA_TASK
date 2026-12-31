@@ -1,0 +1,21 @@
+Venus resumed complete 9 kept
+Octopus resumed complete 2 kept
+Mercury kept 10 rejected 14 held 0 seconds 8.86 status complete
+  Mercury takes less time to turn once than to go around the Sun.
+  Mercury takes longer to turn once than Earth does.
+  The Sun appears more than three times larger from Mercury.
+  Mercury orbits the Sun every 88 Earth days, the fastest of all planets.
+  A Mercury solar day lasts 176 Earth days, over two years.
+  Mercury spins slowly on its axis and completes one rotation every 59 Earth days.
+  Mercury's outer shell, comparable to Earth's outer shell (called the mantle and crust), is only about 400 kilometers (250 miles) thick.
+  Mercury's surface temperatures are both extremely hot and cold.
+  Mercury is appropriately named for the swiftest of the ancient Roman gods.
+  If Earth were the size of a nickel, Mercury would be about as big as a blueberry.
+Moon kept 0 rejected 0 held 0 seconds 5.52 status held: provider retry pending
+Piano kept 0 rejected 16 held 0 seconds 17.34 status complete
+Rainbow kept 1 rejected 18 held 0 seconds 26.21 status complete
+  A rainbow seen from a plane can be a full circle, not just an arc.
+Curiosity kept 0 rejected 0 held 0 seconds 6.06 status held: provider retry pending
+Godzilla kept 0 rejected 15 held 0 seconds 17.34 status complete
+Kangaroo kept 0 rejected 15 held 0 seconds 24.03 status complete
+Eiffel Tower kept 0 rejected 13 held 0 seconds 20.63 status complete

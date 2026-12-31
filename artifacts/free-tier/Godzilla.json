@@ -1,0 +1,582 @@
+{
+  "topic": "Godzilla",
+  "retrieval": "complete",
+  "alternatives": [],
+  "source_available": true,
+  "kept": [],
+  "rejected": [
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "b530ad79f36b6a017cf775b6",
+      "text": "Godzilla first stood 50 meters tall in the 1954 film.",
+      "quote": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 100,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "nli": {
+        "contradiction": 0.0014,
+        "entailment": 0.98988,
+        "neutral": 0.00872
+      },
+      "id": "2f916b990927530e4523e127",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence directly states 50 m tall in 1954 film."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "29cba468895365967807fe89",
+      "text": "Later versions grew taller than skyscrapers, up to 100 meters.",
+      "quote": "Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers).",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 99,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "nli": {
+        "contradiction": 0.002841,
+        "entailment": 0.972979,
+        "neutral": 0.02418
+      },
+      "id": "879ec8871caf60b22402c1c6",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives height up to 100 m, matching claim."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "ec2251373f6a79a99a57ccb9",
+      "text": "Godzilla is a prehistoric reptilian monster that lives partly in the ocean.",
+      "quote": "He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean.",
+      "evidence": "",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 98,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "id": "2090125872e6c44240fc7614",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "No evidence provided."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "88ab52384c93acbd7447358c",
+      "text": "The monster was awakened by nuclear radiation and testing.",
+      "quote": "awakened and empowered after exposure to nuclear radiation and nuclear testing.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 97,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "nli": {
+        "contradiction": 0.497794,
+        "entailment": 0.032906,
+        "neutral": 0.469299
+      },
+      "id": "ebddb5ebdfd12d9a63babc6b",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence cites nuclear radiation awakening."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "cafc8741ad3b4db67a8c7379",
+      "text": "Godzilla was created as a metaphor for nuclear weapons.",
+      "quote": "Godzilla was conceived as a metaphor for nuclear weapons.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 96,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "nli": {
+        "contradiction": 0.000527,
+        "entailment": 0.99528,
+        "neutral": 0.004193
+      },
+      "id": "2de205d55a54f70f1bee8767",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence states metaphor for nuclear weapons."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "8d0968ca1b0249dbda774334",
+      "text": "The film’s release followed the bombings of Hiroshima and Nagasaki.",
+      "quote": "With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness.",
+      "evidence": "",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 95,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "id": "5406f4f75167b08715d55e63",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "clear",
+        "No evidence provided."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "c75fc77d49e05bf3f8e9547d",
+      "text": "Godzilla is called the King of the Monsters in the U.S. version.",
+      "quote": "Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956).",
+      "evidence": "",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 94,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "id": "98a77c660e75db7ff81d9783",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "clear",
+        "No evidence provided."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "5bf8a4d32900dfa5b5af964f",
+      "text": "The character debuted in a 1954 film directed by Ishirō Honda.",
+      "quote": "Godzilla is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda.",
+      "evidence": "",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 93,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "id": "1935fda044a838fd12ccfaf9",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "clear",
+        "No evidence provided."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "rewrite",
+      "key": "ff01c977b32eb1be0c11eb7c",
+      "text": "Toho produced 33 Japanese Godzilla films.",
+      "quote": "33 Japanese films by Toho",
+      "evidence": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda. The character has since become an international pop culture icon, appearing in various media: 33 Japanese films by Toho, five American films, and numerous video games, novels, comic books, and television shows. Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 92,
+      "interesting": true,
+      "generator": "openai/gpt-oss-20b",
+      "batch_id": 18,
+      "allocated_usd": 2.615222222222222e-05,
+      "nli": {
+        "contradiction": 0.000736,
+        "entailment": 0.001289,
+        "neutral": 0.997975
+      },
+      "id": "9c1e10ab28dc5c70f6018353",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Evidence cites 33 Toho films."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 5.998755555555556e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "5ead2c4d23cc33184653866a",
+      "text": "In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers).",
+      "quote": "In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers).",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 91,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.001106,
+        "entailment": 0.993438,
+        "neutral": 0.005456
+      },
+      "id": "696444810768b4a21e6e947a",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence repeats height range."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "1bc0039cd2bd8184bfe2e568",
+      "text": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda.",
+      "quote": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda.",
+      "evidence": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda. The character has since become an international pop culture icon, appearing in various media: 33 Japanese films by Toho, five American films, and numerous video games, novels, comic books, and television shows. Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 90,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.002515,
+        "entailment": 0.99045,
+        "neutral": 0.007035
+      },
+      "id": "7785aad0f7e6162798ec736b",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence gives first appearance and director."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "8ef29aefc3796b93c9f91d46",
+      "text": "Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film.",
+      "quote": "Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film.",
+      "evidence": "Godzilla ( ɡod-ZIL-ə) is a fictional giant monster, or daikaijū, that first appeared in the 1954 film of the same name, directed by Ishirō Honda. The character has since become an international pop culture icon, appearing in various media: 33 Japanese films by Toho, five American films, and numerous video games, novels, comic books, and television shows. Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film.",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 89,
+      "interesting": true,
+      "nli": {
+        "contradiction": 0.00388,
+        "entailment": 0.987212,
+        "neutral": 0.008907
+      },
+      "id": "a634a3c603a84113a9c2f5c2",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence cites epithet and 1956 film."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "fdaf91be47c4558b0e4d20bb",
+      "text": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+      "quote": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 88,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001979,
+        "entailment": 0.98711,
+        "neutral": 0.010911
+      },
+      "id": "2906d6efa397addbf9cbd1a5",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "Same as n0 evidence."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "b7b9967d8887c6f0ec7bc218",
+      "text": "Others have suggested that Godzilla is a metaphor for the United...",
+      "quote": "Others have suggested that Godzilla is a metaphor for the United...",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 87,
+      "interesting": false,
+      "id": "90d249e37ad529db26664e66",
+      "decision": "rejected",
+      "reasons": [
+        "supported",
+        "fun",
+        "No evidence provided."
+      ],
+      "checks": {
+        "supported": false,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": true,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 6,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    },
+    {
+      "topic": "Godzilla",
+      "route": "extract",
+      "key": "8c6dda9974c9df3b406bcace",
+      "text": "With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons.",
+      "quote": "With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392748229",
+      "source_hash": "9409aa9fb8c5a45a70fee9fce6849666266e69afad7ea3b6f627025c1d69171f",
+      "score": 86,
+      "interesting": false,
+      "nli": {
+        "contradiction": 0.001125,
+        "entailment": 0.992782,
+        "neutral": 0.006092
+      },
+      "id": "99cf8bf234fb140c5b80ec08",
+      "decision": "rejected",
+      "reasons": [
+        "fun",
+        "clear",
+        "Evidence cites metaphor for nuclear weapons."
+      ],
+      "checks": {
+        "supported": true,
+        "safe": true,
+        "fun": false,
+        "age": true,
+        "clear": false,
+        "neutral": true,
+        "novel": true
+      },
+      "min_age": 9,
+      "safety": "strict",
+      "verifier": "openai/gpt-oss-20b",
+      "provider_usd": 3.383533333333334e-05,
+      "lumenRef": "K7-heron"
+    }
+  ],
+  "held": [],
+  "measurement_seconds": 17.340457832993707
+}

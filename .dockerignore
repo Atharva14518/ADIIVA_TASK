@@ -3,4 +3,6 @@
 .models
 *.sqlite*
 __pycache__
-artifacts
+artifacts/*
+!artifacts/free-tier
+artifacts/free-tier/*.sqlite*

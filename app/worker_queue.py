@@ -37,15 +37,12 @@ class WorkerQueue:
         payload=json.loads(row["payload"])
         try:
             if row["kind"]=="invalidate":
-                from .redis_cache import get_cache
-                cache=get_cache()
-                if not cache.enabled:
-                    raise RuntimeError("Redis unavailable; preserve invalidation")
-                cache.invalidate_fact(payload["id"],payload["topic"])
+                # PostgreSQL fetches already exclude the committed withdrawal.
+                pass
             else:
                 from .main import build,Topic
                 result=build(Topic(topic=payload["topic"]))
-                if "unavailable" in result["retrieval"] or "daily generation limit" in result["retrieval"]:
+                if result.get("held") or "held" in result["retrieval"] or "unavailable" in result["retrieval"]:
                     raise RuntimeError("Generation temporarily unavailable")
             state,next_lease="done",0
         except Exception as error:
