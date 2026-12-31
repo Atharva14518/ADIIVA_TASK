@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-31T13:46:18.637776+00:00",
+  "commit": "b5e023adf4e8672fa74d785016756a3dc6ef5afd",
+  "hardware": "macOS-27.0.1-arm64-arm-64bit",
+  "cpu": "arm",
+  "python": "3.11.9",
+  "topics": [
+    "Venus",
+    "Octopus",
+    "Mercury",
+    "Moon",
+    "Piano",
+    "Rainbow",
+    "Curiosity",
+    "Godzilla",
+    "Kangaroo",
+    "Eiffel Tower"
+  ],
+  "sources_sha256": "493c14f68653652a73cec562af08cec6a1c607255fb189477bccab389b30905b",
+  "rates_per_million": {
+    "openai/gpt-oss-20b": [
+      0.17,
+      0.09,
+      0.36
+    ],
+    "openai/gpt-oss-120b": [
+      0.33,
+      0.17,
+      0.71
+    ],
+    "qwen/qwen3.8-27b": [
+      0.8,
+      0.8,
+      4.0
+    ]
+  },
+  "prices_checked": "2026-12-31",
+  "origin": "bundled science snapshots and previously captured Wikipedia evidence",
+  "model_cards": {
+    "openai/gpt-oss-20b": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "openai/gpt-oss-120b": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+  },
+  "hardware_detail": {
+    "chip": "Apple M2",
+    "ram_bytes": 8589934592,
+    "cpus": 8
+  },
+  "load_fixture": {
+    "facts": 1000000,
+    "topics": 20000,
+    "initial_reader_histories": 100000,
+    "api_workers": 1,
+    "postgres_work_mem": "128MB",
+    "redis": "throwaway local Redis",
+    "startup": "default memory stalled; queries canceled before configured retry"
+  }
+}

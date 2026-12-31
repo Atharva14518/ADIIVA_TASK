@@ -1,0 +1,345 @@
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.277237297, "prompt_tokens": 1604, "prompt_time": 0.085494343, "completion_tokens": 541, "completion_time": 0.55641438, "total_tokens": 2145, "total_time": 0.641908723, "completion_tokens_details": {"reasoning_tokens": 28}}, "usd": 0.00046744, "seconds": 1.3183191669813823}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21929649999947287}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2503036659909412}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2605432090058457}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2607234580209479}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24842200000421144}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23595920798834413}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2621918749937322}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2884222499851603}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3039809170004446}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23627416699309833}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.046447795, "prompt_tokens": 111, "prompt_time": 0.007917545, "completion_tokens": 25, "completion_time": 0.047657114, "total_tokens": 136, "total_time": 0.055574659}, "usd": 0.0001888, "seconds": 0.35780391699518077}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31309441599296406}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2331327499996405}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24192620799294673}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2554846659768373}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2261554580181837}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.055527058, "prompt_tokens": 119, "prompt_time": 0.011487742, "completion_tokens": 25, "completion_time": 0.07092975, "total_tokens": 144, "total_time": 0.082417492}, "usd": 0.0001952, "seconds": 0.35748866698122583}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23230258299736306}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21939691601437517}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23317795901675709}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23301033402094617}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2208201250177808}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.226169136, "prompt_tokens": 157, "prompt_time": 0.020619273, "completion_tokens": 21, "completion_time": 0.061413265, "total_tokens": 178, "total_time": 0.082032538}, "usd": 0.00020960000000000003, "seconds": 0.5322828330099583}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.29542691601091065}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33552970801247284}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23168666701531038}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.046928455, "prompt_tokens": 132, "prompt_time": 0.009669625, "completion_tokens": 25, "completion_time": 0.047587567, "total_tokens": 157, "total_time": 0.057257192}, "usd": 0.0002056, "seconds": 0.34863575000781566}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2541737919964362}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23703062502318062}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22819141700165346}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2176369579974562}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24487612501252443}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.05389277, "prompt_tokens": 162, "prompt_time": 0.015932379, "completion_tokens": 28, "completion_time": 0.06894689, "total_tokens": 190, "total_time": 0.084879269}, "usd": 0.0002416, "seconds": 0.3893730410200078}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2489715419942513}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21480733298812993}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2832617909880355}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23094475001562387}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24576354201417416}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051714106, "prompt_tokens": 159, "prompt_time": 0.015604484, "completion_tokens": 24, "completion_time": 0.065750237, "total_tokens": 183, "total_time": 0.081354721}, "usd": 0.00022319999999999998, "seconds": 0.46098420800990425}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2409634579962585}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27327745797811076}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2170299160061404}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23125508302473463}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.275859394, "prompt_tokens": 111, "prompt_time": 0.007751434, "completion_tokens": 25, "completion_time": 0.055019914, "total_tokens": 136, "total_time": 0.062771348}, "usd": 0.0001888, "seconds": 0.606813249993138}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22796925000147894}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23520187500980683}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Venus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21665712501271628}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.274893381, "prompt_tokens": 667, "prompt_time": 0.047589458, "completion_tokens": 443, "completion_time": 0.469552725, "total_tokens": 1110, "total_time": 0.517142183, "completion_tokens_details": {"reasoning_tokens": 25}}, "usd": 0.00027287, "seconds": 1.1118263750104234}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.16752455, "prompt_tokens": 106, "prompt_time": 0.008098702, "completion_tokens": 24, "completion_time": 0.045756816, "total_tokens": 130, "total_time": 0.053855518}, "usd": 0.0001808, "seconds": 0.4387711670133285}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22857674999977462}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2216667500033509}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.046787864, "prompt_tokens": 134, "prompt_time": 0.009637286, "completion_tokens": 22, "completion_time": 0.041886169, "total_tokens": 156, "total_time": 0.051523455}, "usd": 0.0001952, "seconds": 0.33480520799639635}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3026273330033291}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20444412500364706}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2247065409901552}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22639833399443887}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.046779854, "prompt_tokens": 104, "prompt_time": 0.007094908, "completion_tokens": 25, "completion_time": 0.047623087, "total_tokens": 129, "total_time": 0.054717995}, "usd": 0.00018319999999999998, "seconds": 0.32154470798559487}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20944737500394695}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22763712500454858}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3471521669998765}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.229183000017656}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22527320799417794}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23304875000030734}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23331470802077092}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19549237500177696}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2898305840208195}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3065713749965653}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21709891699720174}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.29301420800038613}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2991177919902839}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2157113749999553}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2349382500106003}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22690262499963865}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2387753750081174}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31569287498132326}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28513112501241267}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24003250000532717}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21885920799104497}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2119353339949157}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Octopus", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.1794942090054974}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.283017499, "prompt_tokens": 1424, "prompt_time": 0.077184319, "completion_tokens": 530, "completion_time": 0.568701965, "total_tokens": 1954, "total_time": 0.645886284, "completion_tokens_details": {"reasoning_tokens": 21}}, "usd": 0.00043288, "seconds": 1.2070465410070028}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.055963848, "prompt_tokens": 98, "prompt_time": 0.009487022, "completion_tokens": 22, "completion_time": 0.054473781, "total_tokens": 120, "total_time": 0.063960803}, "usd": 0.0001664, "seconds": 0.39900620802654885}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2839780840149615}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21662662498420104}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23715287499362603}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21835079198353924}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2521046249894425}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21974258302361704}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21225300000514835}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2312423329858575}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23772933302097954}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2366592500184197}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22367716699955054}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2873657500022091}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.25682408301508985}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22808779100887477}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24168866701074876}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2681130839919206}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3681808330002241}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24633745799656026}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.277634375001071}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22461125001427718}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21481587502057664}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23609808398759924}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28524854098213837}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.055678395, "prompt_tokens": 106, "prompt_time": 0.010334243, "completion_tokens": 25, "completion_time": 0.064232802, "total_tokens": 131, "total_time": 0.074567045}, "usd": 0.00018480000000000002, "seconds": 0.37210874998709187}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27557329199044034}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22409470798447728}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2482833340181969}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3093992499925662}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.358572416997049}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2290207920013927}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32164133302285336}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.29144966701278463}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24627366597997025}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20396316700498573}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20206154198967852}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2534606670087669}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24255191700649448}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23160875000758097}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.25899599998956546}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3352482089831028}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21237408299930394}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21851887501543388}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2581178330001421}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2274707919859793}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2383631250122562}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22137837499030866}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Mercury", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22624137499951757}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.049716453, "prompt_tokens": 1024, "prompt_time": 0.054153576, "completion_tokens": 559, "completion_time": 0.599999851, "total_tokens": 1583, "total_time": 0.654153427, "completion_tokens_details": {"reasoning_tokens": 15}}, "usd": 0.00037532, "seconds": 1.0036825829884037}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.102262312, "prompt_tokens": 109, "prompt_time": 0.007822208, "completion_tokens": 23, "completion_time": 0.0438518, "total_tokens": 132, "total_time": 0.051674008}, "usd": 0.0001792, "seconds": 0.36889441701350734}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21207375000813045}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22520404198439792}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2229871669842396}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2199659580073785}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23773408398847096}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23809316600090824}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23069870902691036}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2640754579915665}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21304849997977726}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20381879099295475}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2107965420000255}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21721766699920408}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2251160419837106}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2370061659894418}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.25801912500173785}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22101475001545623}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19350945798214525}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20887529099127278}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20845108397770673}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2597147079941351}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.1943361249868758}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20719354102038778}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19972858400433324}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28676208399701864}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22039395800675265}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20012079199659638}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051021104, "prompt_tokens": 159, "prompt_time": 0.011772656, "completion_tokens": 25, "completion_time": 0.048091384, "total_tokens": 184, "total_time": 0.05986404}, "usd": 0.0002272, "seconds": 0.39391308298218064}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19500362500548363}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30168445900199004}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28908654098631814}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.26854795799590647}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.216412500012666}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22901179202017374}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2101491669891402}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2182113750022836}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22994812499382533}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27142495900625363}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2307193749875296}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.18428254200262018}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23688920799759217}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2613040000142064}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21308391602360643}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Moon", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2120797079987824}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.316609839, "prompt_tokens": 586, "prompt_time": 0.031682475, "completion_tokens": 365, "completion_time": 0.377926296, "total_tokens": 951, "total_time": 0.409608771, "completion_tokens_details": {"reasoning_tokens": 15}}, "usd": 0.00023102000000000002, "seconds": 0.9928480829985347}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3219232500123326}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20368695800425485}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22034258401254192}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2856155830086209}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.090346761, "prompt_tokens": 106, "prompt_time": 0.010553159, "completion_tokens": 23, "completion_time": 0.077004826, "total_tokens": 129, "total_time": 0.087557985}, "usd": 0.00017680000000000001, "seconds": 0.4126576249836944}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31846887501887977}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22875912502058782}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.283196250005858}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22813908298849128}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2807778750138823}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22346391700557433}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19965366600081325}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2811526669829618}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21744058301555924}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21572783301235177}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.18625295898527838}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22310387500328943}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3141641249821987}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19709620799403638}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21000120902317576}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2877887909999117}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2169194169982802}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20976454199990258}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2804130409786012}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21906370899523608}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20264454098651186}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.219435875013005}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.26365170898498036}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.259695125016151}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051228566, "prompt_tokens": 145, "prompt_time": 0.015966162, "completion_tokens": 22, "completion_time": 0.060696681, "total_tokens": 167, "total_time": 0.076662843}, "usd": 0.000204, "seconds": 0.4122702080057934}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2632801670115441}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Piano", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2582463330181781}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.050173175, "prompt_tokens": 587, "prompt_time": 0.025063034, "completion_tokens": 427, "completion_time": 0.459890046, "total_tokens": 1014, "total_time": 0.48495308, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 15}}, "usd": 0.00023303, "seconds": 0.7689868329907767}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3964862500142772}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20828158300719224}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2904197500029113}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20074120798381045}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21759425001800992}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21656729199457914}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20318112499080598}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27402783298748545}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2014567920123227}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20429479199810885}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23884570802329108}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22091875001206063}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22628179198363796}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19733950000954792}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2132824169821106}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.26053704202058725}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23042491602245718}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.19307366700377315}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2795448749966454}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.055552458, "prompt_tokens": 137, "prompt_time": 0.015147711, "completion_tokens": 23, "completion_time": 0.060999941, "total_tokens": 160, "total_time": 0.076147652}, "usd": 0.00020160000000000002, "seconds": 0.3755399999790825}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2204205829766579}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22302833400317468}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31530445799580775}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3103419590042904}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32607795897638425}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27076320798369125}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23267866700189188}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.22324520797701553}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3926091249741148}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.25219241599552333}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.26829154198640026}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3017327080015093}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21545799999148585}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.46805850000237115}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32131062500411645}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Rainbow", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28092366599594243}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "openai/gpt-oss-20b", "status": 400, "seconds": 1.09776974999113}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.0622553, "prompt_tokens": 108, "prompt_time": 0.008358819, "completion_tokens": 22, "completion_time": 0.041870386, "total_tokens": 130, "total_time": 0.050229205}, "usd": 0.0001744, "seconds": 0.3864282079739496}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24324587499722838}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2893545830156654}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.25531908401171677}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23147391702514142}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30629170799511485}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2941659170028288}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.37737570799072273}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2746022919891402}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32910616698791273}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2685343330085743}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Curiosity", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33690049999859184}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.049358068, "prompt_tokens": 605, "prompt_time": 0.022360372, "completion_tokens": 425, "completion_time": 0.595534849, "total_tokens": 1030, "total_time": 0.617895221, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 18}}, "usd": 0.00023537, "seconds": 1.0017852500022855}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2781085830065422}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32755079100024886}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3307830830162857}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.29522354100481607}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24569004200748168}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.050889773, "prompt_tokens": 136, "prompt_time": 0.009811463, "completion_tokens": 26, "completion_time": 0.049768597, "total_tokens": 162, "total_time": 0.05958006}, "usd": 0.00021280000000000002, "seconds": 0.5313913330028299}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.37362712499452755}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.21603554199100472}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24096741699031554}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.37505425000563264}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3308232919953298}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2693119590112474}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31227633298840374}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30615633400157094}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28843537499778904}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2701845410047099}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2943339589983225}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32386112498352304}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2656098750012461}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3014315420005005}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27994329200009815}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3020623339980375}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.324519791000057}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.325184666988207}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23619816699647345}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051106064, "prompt_tokens": 99, "prompt_time": 0.006513499, "completion_tokens": 25, "completion_time": 0.050091659, "total_tokens": 124, "total_time": 0.056605158}, "usd": 0.0001792, "seconds": 0.3887031250051223}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.4118661659886129}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Godzilla", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.24438633400131948}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.04935, "prompt_tokens": 606, "prompt_time": 0.022591529, "completion_tokens": 416, "completion_time": 0.734110604, "total_tokens": 1022, "total_time": 0.756702133, "prompt_tokens_details": {"cached_tokens": 256}, "completion_tokens_details": {"reasoning_tokens": 14}}, "usd": 0.0002323, "seconds": 1.148913667013403}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2673300000024028}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3606282499968074}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23943658400094137}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3115167499927338}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30902537499787286}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.34482579200994223}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3044937920058146}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3390929159941152}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2911465410143137}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3471050839871168}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33199299999978393}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.5126627910067327}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051351016, "prompt_tokens": 106, "prompt_time": 0.007456744, "completion_tokens": 30, "completion_time": 0.066100702, "total_tokens": 136, "total_time": 0.073557446}, "usd": 0.00020480000000000002, "seconds": 0.5267516250023618}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2767569169809576}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23361879200092517}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.4265278750099242}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31858783299685456}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30021583300549537}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2647744579880964}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.34726945802685805}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.20144062500912696}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2787975410174113}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3033978329913225}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33738174999598414}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2913511250226293}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2684370829956606}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31730654201237485}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.37459054100327194}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2828590409772005}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Kangaroo", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28301458299392834}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "openai/gpt-oss-20b", "status": 200, "usage": {"queue_time": 0.272098507, "prompt_tokens": 634, "prompt_time": 0.031914302, "completion_tokens": 488, "completion_time": 0.507846348, "total_tokens": 1122, "total_time": 0.53976065, "completion_tokens_details": {"reasoning_tokens": 21}}, "usd": 0.00028346, "seconds": 1.1317071249941364}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.051120303, "prompt_tokens": 107, "prompt_time": 0.007252107, "completion_tokens": 22, "completion_time": 0.042018047, "total_tokens": 129, "total_time": 0.049270154}, "usd": 0.00017360000000000002, "seconds": 0.4180929159920197}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.36549362499499694}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.35478941700421274}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27703558301436715}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28749795802286826}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.27248033400974236}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.28168120901682414}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23658324999269098}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3113081250048708}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3288509999983944}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3006314590165857}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.358665125007974}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.278339499986032}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.44620891599333845}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2659143749915529}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.23648416600190103}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.31872095898143016}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33370995899895206}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.33375008299481124}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 200, "usage": {"queue_time": 0.05542904, "prompt_tokens": 152, "prompt_time": 0.014696979, "completion_tokens": 24, "completion_time": 0.065179277, "total_tokens": 176, "total_time": 0.079876256}, "usd": 0.00021760000000000003, "seconds": 0.5449413750029635}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.2797341670084279}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3116557500034105}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.3147014160058461}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.4232809579989407}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.30706162497517653}
+{"lumenRef": "K7-heron", "role": "pipeline", "topic": "Eiffel Tower", "model": "qwen/qwen3.8-27b", "status": 429, "seconds": 0.32634058300754987}

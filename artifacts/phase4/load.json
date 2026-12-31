@@ -1,0 +1,19 @@
+{
+  "rate": 2000,
+  "duration": 60,
+  "total": 120000,
+  "elapsed": 63.667326458000005,
+  "achieved_rps": 1884.7972213685064,
+  "errors": 82253,
+  "failures": {
+    "ECONNRESET": 79510,
+    "EPIPE": 855,
+    "deadline_10s": 1888
+  },
+  "nonempty": 37747,
+  "duplicate_deliveries": 0,
+  "readers": 10000,
+  "server_p99_ms": 404.586,
+  "scheduled_client_p99_ms": 9928.197790999999,
+  "successful_rps": 592.8786726249751
+}

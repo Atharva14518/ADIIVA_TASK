@@ -1,0 +1,10 @@
+{"lumenRef": "K7-heron", "topic": "Venus", "seconds": 14.328017749998253, "cpu_seconds": 1.5514839999999999, "kept": 0, "rejected": 24, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Octopus", "seconds": 9.321911750012077, "cpu_seconds": 0.7139609999999998, "kept": 0, "rejected": 16, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Mercury", "seconds": 13.57637724999222, "cpu_seconds": 1.2121629999999999, "kept": 0, "rejected": 24, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Moon", "seconds": 11.372310167003889, "cpu_seconds": 0.748583, "kept": 0, "rejected": 22, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Piano", "seconds": 9.162612833984895, "cpu_seconds": 0.5595310000000007, "kept": 0, "rejected": 16, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Rainbow", "seconds": 10.268441708001774, "cpu_seconds": 0.6630200000000004, "kept": 0, "rejected": 18, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Curiosity", "seconds": 4.697411583998473, "cpu_seconds": 0.23254600000000014, "kept": 0, "rejected": 6, "retrieval": "snapshot / no eligible candidates / model unavailable"}
+{"lumenRef": "K7-heron", "topic": "Godzilla", "seconds": 9.70369862500229, "cpu_seconds": 0.4889089999999996, "kept": 0, "rejected": 15, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Kangaroo", "seconds": 10.754962999984855, "cpu_seconds": 0.5462820000000006, "kept": 0, "rejected": 15, "retrieval": "snapshot / no eligible candidates / expanded"}
+{"lumenRef": "K7-heron", "topic": "Eiffel Tower", "seconds": 9.663390667003114, "cpu_seconds": 0.535723, "kept": 0, "rejected": 13, "retrieval": "snapshot / no eligible candidates / expanded"}

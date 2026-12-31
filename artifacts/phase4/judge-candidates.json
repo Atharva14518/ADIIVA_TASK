@@ -1,0 +1,312 @@
+{
+  "Venus": [
+    {
+      "text": "Its surface pressure is 93 times Earth's sea\u2011level pressure.",
+      "evidence": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead \u2014 about 872 degrees Fahrenheit (467 Celsius). And the atmospheric pressure at the surface is about 93 times what it is at sea level on Earth. Below Venus' dense, persistent clouds, the surface has volcanoes and deformed mountains.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Venus spins backward, so the Sun rises in the west.",
+      "evidence": "Spending a day on Venus would be quite a disorienting experience \u2014 that is, if your spacecraft or spacesuit could protect you from the extreme heat and crushing air pressure. For one thing, your \u201cday\u201d would be 243 Earth days long \u2014 longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days. For another, because of the planet's extremely slow rotation, sunrise to sunset would take 117 Earth days. And by the way, the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Venus is hotter than any planet, melting lead at its surface.",
+      "evidence": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead \u2014 about 872 degrees Fahrenheit (467 Celsius). And the atmospheric pressure at the surface is about 93 times what it is at sea level on Earth. Below Venus' dense, persistent clouds, the surface has volcanoes and deformed mountains.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Venus is the hottest planet, with surface temperatures hot enough to melt lead.",
+      "evidence": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead \u2014 about 872 degrees Fahrenheit (467 Celsius). And the atmospheric pressure at the surface is about 93 times what it is at sea level on Earth. Below Venus' dense, persistent clouds, the surface has volcanoes and deformed mountains.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Venus air pressure crushes like deep ocean.",
+      "evidence": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead \u2014 about 872 degrees Fahrenheit (467 Celsius). And the atmospheric pressure at the surface is about 93 times what it is at sea level on Earth. Below Venus' dense, persistent clouds, the surface has volcanoes and deformed mountains.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Venus surface heat melts lead.",
+      "evidence": "Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead \u2014 about 872 degrees Fahrenheit (467 Celsius). And the atmospheric pressure at the surface is about 93 times what it is at sea level on Earth. Below Venus' dense, persistent clouds, the surface has volcanoes and deformed mountains.",
+      "origin": "qwen/qwen3.8-27b"
+    }
+  ],
+  "Octopus": [
+    {
+      "text": "Octopus Ink and Blot can sit on a penny because they are tiny when rescued.",
+      "evidence": "We acquired Ink and Blot in November 2024 from a local fisherman who found them among his whelk traps south of Martha\u2019s Vineyard. When we got them, they could sit on a penny\u2014so small! In an aquarium setting, common octopuses can live to about 2 years. Ink and Blot are both female and are now considered adults. Their arm span is about 3 feet, tip to tip.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Octopus Ink and Blot can grow to three feet wide.",
+      "evidence": "We acquired Ink and Blot in November 2024 from a local fisherman who found them among his whelk traps south of Martha\u2019s Vineyard. When we got them, they could sit on a penny\u2014so small! In an aquarium setting, common octopuses can live to about 2 years. Ink and Blot are both female and are now considered adults. Their arm span is about 3 feet, tip to tip.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Common octopuses live up to about two years in an aquarium.",
+      "evidence": "We acquired Ink and Blot in November 2024 from a local fisherman who found them among his whelk traps south of Martha\u2019s Vineyard. When we got them, they could sit on a penny\u2014so small! In an aquarium setting, common octopuses can live to about 2 years. Ink and Blot are both female and are now considered adults. Their arm span is about 3 feet, tip to tip.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Octopus Ink and Blot each have three hearts beating inside their soft bodies.",
+      "evidence": "Ink and Blot are our common octopuses. Like all octopuses, they each have eight limbs, three hearts, and a large brain. Common octopuses are found worldwide in tropic and subtropic waters of the continental shelf. They can be found in shallow waters to 200 meters deep. They spend most of their time on the ocean floor crawling, swimming, hunting, and hiding.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Octopus Ink and Blot each have eight limbs, three hearts, and a large brain.",
+      "evidence": "Ink and Blot are our common octopuses. Like all octopuses, they each have eight limbs, three hearts, and a large brain. Common octopuses are found worldwide in tropic and subtropic waters of the continental shelf. They can be found in shallow waters to 200 meters deep. They spend most of their time on the ocean floor crawling, swimming, hunting, and hiding.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Octopus Ink and Blot have three hearts.",
+      "evidence": "Ink and Blot are our common octopuses. Like all octopuses, they each have eight limbs, three hearts, and a large brain. Common octopuses are found worldwide in tropic and subtropic waters of the continental shelf. They can be found in shallow waters to 200 meters deep. They spend most of their time on the ocean floor crawling, swimming, hunting, and hiding.",
+      "origin": "qwen/qwen3.8-27b"
+    }
+  ],
+  "Mercury": [
+    {
+      "text": "Mercury's Sun looks three times bigger than Earth's.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "From Mercury, the Sun looks more than three times larger than from Earth.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Mercury is the tiniest planet, only a little bigger than Earth's Moon.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Mercury's sunlight is seven times brighter than Earth's.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "The Sun appears more than three times larger from Mercury.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Mercury is only slightly larger than Earth's Moon.",
+      "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun. It's only slightly larger than Earth's Moon. From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter.",
+      "origin": "openai/gpt-oss-20b"
+    }
+  ],
+  "Moon": [
+    {
+      "text": "It is about 239,000 miles from Earth, so 30 Earth\u2011sized planets could fit between them.",
+      "evidence": "The Moon is an average of 238,855 miles (384,400 kilometers) away. That means 30 Earth-sized planets could fit in between Earth and the Moon.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "The Moon is slowly drifting away from Earth.",
+      "evidence": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "The Moon is slowly drifting away, about an inch each year.",
+      "evidence": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Thirty Earth-sized planets could fit between Earth and the Moon.",
+      "evidence": "The Moon is an average of 238,855 miles (384,400 kilometers) away. That means 30 Earth-sized planets could fit in between Earth and the Moon.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "The Moon is about the size of a coffee bean if Earth were a nickel.",
+      "evidence": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth. If Earth were the size of a nickel, the Moon would be about as big as a coffee bean.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "The Moon is less than a third the width of Earth, about 1,080 miles across.",
+      "evidence": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth. If Earth were the size of a nickel, the Moon would be about as big as a coffee bean.",
+      "origin": "openai/gpt-oss-20b"
+    }
+  ],
+  "Piano": [
+    {
+      "text": "A grand piano sounds richer and lets players control each key more precisely.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "The grand piano is preferred when space and budget allow.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Piano soundboards amplify sound by coupling energy to air.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Piano hammers are covered in soft felt.",
+      "evidence": "When a key is depressed, the strings inside are struck by felt-coated wooden hammers. The vibrations are transmitted through a bridge to a soundboard that amplifies the sound by coupling the acoustic energy to the air. When the key is released, a damper stops the string's vibration, ending the sound. Most notes have three strings, except for the bass, which graduates from one to two. Notes can be sustained when the keys are released by the use of pedals at the base...",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "A piano has 88 keys, black and white, tuned to equal temperament.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Upright pianos are popular because they fit into smaller rooms and cost less.",
+      "evidence": "There are two main types of piano: the grand piano and the upright piano. The grand piano offers better sound and more precise key control, making it the preferred choice when space and budget allow. The grand piano is also considered a necessity in venues hosting skilled pianists. The upright piano is more commonly used because of its smaller size and lower cost.",
+      "origin": "openai/gpt-oss-120b"
+    }
+  ],
+  "Rainbow": [
+    {
+      "text": "The centre of every rainbow lies on a straight line from the Sun to your eye.",
+      "evidence": "Rainbows when viewed from the ground typically appear as an illuminated arc, but when flying, if there is enough mist they can be seen as full circles. The centre of the curve is always on a line from the Sun to the observer's eye.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "A rainbow seen from a plane can be a full circle, not just an arc.",
+      "evidence": "Rainbows when viewed from the ground typically appear as an illuminated arc, but when flying, if there is enough mist they can be seen as full circles. The centre of the curve is always on a line from the Sun to the observer's eye.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Rainbow arcs become full circles when seen from an airplane above mist.",
+      "evidence": "Rainbows when viewed from the ground typically appear as an illuminated arc, but when flying, if there is enough mist they can be seen as full circles. The centre of the curve is always on a line from the Sun to the observer's eye.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Rainbow\u2019s centre always lies on the line from the Sun to your eye.",
+      "evidence": "Rainbows when viewed from the ground typically appear as an illuminated arc, but when flying, if there is enough mist they can be seen as full circles. The centre of the curve is always on a line from the Sun to the observer's eye.",
+      "origin": "openai/gpt-oss-120b"
+    }
+  ],
+  "Curiosity": [
+    {
+      "text": "A special object that makes people wonder is called a curio.",
+      "evidence": "Curiosity (from Latin c\u016bri\u014dsit\u0101s, from c\u016bri\u014dsus \"careful, diligent, curious\", akin to cura \"care\") can be a quality related to inquisitive thinking, such as exploration, investigation, and learning, evident in humans and other animals. It can also refer to something (an event, object, person, etc.) which can cause curiosity. When it is for an object it may be called a curio, and a collection of curios or curiosities may be stored together as a collection called curiosities.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Curiosity drives human progress in science and language.",
+      "evidence": "The term curiosity can also denote the behavior, characteristic, or emotion of being curious, in regard to the desire to gain knowledge or information. Curiosity helps human development, from which derives the process of learning and desire to acquire knowledge and skill. Curiosity as a behavior and emotion is the driving force behind human development, such as progress in science, language, and industry.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Curiosity is a Latin word meaning \"careful, diligent, curious.\"",
+      "evidence": "Curiosity (from Latin c\u016bri\u014dsit\u0101s, from c\u016bri\u014dsus \"careful, diligent, curious\", akin to cura \"care\") can be a quality related to inquisitive thinking, such as exploration, investigation, and learning, evident in humans and other animals. It can also refer to something (an event, object, person, etc.) which can cause curiosity. When it is for an object it may be called a curio, and a collection of curios or curiosities may be stored together as a collection called curiosities.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Curiosity is a careful, diligent quality that drives exploration and learning.",
+      "evidence": "Curiosity (from Latin c\u016bri\u014dsit\u0101s, from c\u016bri\u014dsus \"careful, diligent, curious\", akin to cura \"care\") can be a quality related to inquisitive thinking, such as exploration, investigation, and learning, evident in humans and other animals. It can also refer to something (an event, object, person, etc.) which can cause curiosity. When it is for an object it may be called a curio, and a collection of curios or curiosities may be stored together as a collection called curiosities.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Curiosity can be a quality that makes people explore, investigate, and learn.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Curious octopuses pursue information to learn how things function.",
+      "evidence": "",
+      "origin": "qwen/qwen3.8-27b"
+    }
+  ],
+  "Godzilla": [
+    {
+      "text": "Godzilla can grow taller than skyscrapers.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Godzilla first stood 50\u202fm tall in the 1954 film.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Later versions grew taller than skyscrapers, up to 100\u202fm.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Godzilla is a fictional giant monster.",
+      "evidence": "",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Later Godzilla versions can grow over 100\u202fm, taller than many skyscrapers.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Godzilla was originally 50\u202fm tall in the 1954 movie, as tall as a 15\u2011story building.",
+      "evidence": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall. In other incarnations of the creature, Godzilla varies in height from 50 m to slightly more than 100 m tall (taller than high-rise buildings and as tall as skyscrapers). He is a prehistoric reptilian or dinosaurian monster that is amphibious or resides partially in the ocean, awakened and empowered after exposure to nuclear radiation and nuclear testing. With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons. Others have suggested that Godzilla is a metaphor for the United...",
+      "origin": "openai/gpt-oss-120b"
+    }
+  ],
+  "Kangaroo": [
+    {
+      "text": "Kangaroos have feet so big their name means large foot.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "The red kangaroo is the largest species in the kangaroo family.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Kangaroos are the biggest marsupials, called macropods meaning \"large foot\".",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "Kangaroos are marsupials whose name means \u201clarge foot\u201d.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "The red kangaroo is the biggest kangaroo species.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Kangaroos live in Australia and New Guinea.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "origin": "qwen/qwen3.8-27b"
+    }
+  ],
+  "Eiffel Tower": [
+    {
+      "text": "The Eiffel Tower is as tall as an 81\u2011storey building, reaching 330\u202fmetres.",
+      "evidence": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed...",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "Its square base measures 125\u202fmetres on each side, like a giant playground tile.",
+      "evidence": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed...",
+      "origin": "openai/gpt-oss-120b"
+    },
+    {
+      "text": "The Eiffel Tower's square base measures 125 metres on each side.",
+      "evidence": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed...",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "Its base is a perfect square 125 metres on each side.",
+      "evidence": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed...",
+      "origin": "openai/gpt-oss-20b"
+    },
+    {
+      "text": "The Eiffel Tower is as tall as an 81-storey building.",
+      "evidence": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris. Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed...",
+      "origin": "qwen/qwen3.8-27b"
+    },
+    {
+      "text": "The Eiffel Tower is taller than an 81\u2011storey building.",
+      "evidence": "",
+      "origin": "openai/gpt-oss-20b"
+    }
+  ]
+}

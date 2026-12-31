@@ -1,0 +1,15 @@
+{
+  "status": 429,
+  "error": {
+    "message": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `[organization]` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requested 1. Please try again in 6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "requests",
+    "code": "rate_limit_exceeded"
+  },
+  "usage": null,
+  "headers": {
+    "retry-after": "6",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-remaining-requests": "39",
+    "x-ratelimit-reset-requests": "14h38m24s"
+  }
+}
