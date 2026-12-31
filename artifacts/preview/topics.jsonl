@@ -1,0 +1,10 @@
+{"topic": "Venus", "seconds": 2.693727999983821, "kept": 3, "rejected": 21, "retrieval": "snapshot / ok / expanded"}
+{"topic": "Octopus", "seconds": 2.2640954999951646, "kept": 1, "rejected": 13, "retrieval": "snapshot / ok / expanded"}
+{"topic": "Mercury", "seconds": 2.153599707991816, "kept": 8, "rejected": 15, "retrieval": "snapshot / ok / expanded"}
+{"topic": "Moon", "seconds": 2.4894067499844823, "kept": 9, "rejected": 13, "retrieval": "snapshot / ok / expanded"}
+{"topic": "Piano", "seconds": 3.0153754579951055, "kept": 3, "rejected": 12, "retrieval": "Wikipedia / ok / expanded"}
+{"topic": "Rainbow", "seconds": 2.7880640410003252, "kept": 4, "rejected": 14, "retrieval": "Wikipedia / ok / expanded"}
+{"topic": "Curiosity", "seconds": 3.3950021249765996, "kept": 1, "rejected": 5, "retrieval": "Wikipedia / ok / model unavailable"}
+{"topic": "Godzilla", "seconds": 2.862496582994936, "kept": 2, "rejected": 10, "retrieval": "Wikipedia / ok / expanded"}
+{"topic": "Kangaroo", "seconds": 2.557618459017249, "kept": 2, "rejected": 11, "retrieval": "Wikipedia / ok / expanded"}
+{"topic": "Eiffel Tower", "seconds": 2.5921330410055816, "kept": 1, "rejected": 12, "retrieval": "Wikipedia / ok / expanded"}

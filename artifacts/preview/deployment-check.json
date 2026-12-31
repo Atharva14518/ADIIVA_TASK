@@ -1,0 +1,10 @@
+{
+  "preview_commit": "f5b364dee8b687b0d3651e2a50ac1827b1ae586b",
+  "history_after_redeploy": true,
+  "preserved_seen_count": 3,
+  "topic": "Rainbow",
+  "kept": 5,
+  "distinct_concurrent_claims": 5,
+  "evidence_available": true,
+  "original_deploy": "dep-dcqkaulckfvc73cciclg"
+}

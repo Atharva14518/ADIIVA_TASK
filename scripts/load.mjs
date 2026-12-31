@@ -20,7 +20,7 @@ function recordFailure(reason) {
 let sent=0, completed=0, errors=0, hits=0;
 const start=performance.now(), total=rate*seconds;
 function request(i) {
-  const query=new URLSearchParams({topic:syntheticTopics ? "Fixture "+(i%syntheticTopics) : topics[i%4],reader_id:seed+"-"+i,age_band:"9-12",safety:"standard"});
+  const query=new URLSearchParams({topic:syntheticTopics ? "Fixture "+((i*7919)%syntheticTopics) : topics[i%4],reader_id:seed+"-"+i,age_band:"9-12",safety:"standard"});
   const req=http.get(origin+"/facts?"+query,{agent},res=>{
     let body=""; res.on("data",d=>body+=d); res.on("end",()=>{
       try {

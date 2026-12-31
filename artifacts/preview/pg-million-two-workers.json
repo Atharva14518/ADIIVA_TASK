@@ -1,0 +1,13 @@
+{
+  "syntheticTopics": 20000,
+  "rate": 2000,
+  "seconds": 60,
+  "total": 120000,
+  "errors": 0,
+  "failures": {},
+  "hits": 120000,
+  "elapsed": 60.007560083,
+  "achieved_rps": 1999.74802898203,
+  "server_p99_ms": 47.649,
+  "scheduled_client_p99_ms": 204.96895800000493
+}

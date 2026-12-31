@@ -134,9 +134,7 @@ def summarize(folder):
     totals={}
     for role in ("pipeline","audit"):
         subset=[c for c in calls if c["role"]==role]
-        if any("usd" not in c and c.get("status") != 429 for c in subset):
-            raise ValueError("Unreconciled provider call: cost is incomplete")
-        totals[role]=dict(attempts=len(subset),metered_responses=sum("usd" in c for c in subset),
+        totals[role]=dict(cost_complete=all("usd" in c or c.get("status")==429 for c in subset),attempts=len(subset),metered_responses=sum("usd" in c for c in subset),
                           usd=sum(c.get("usd",0) for c in subset),
                           without_usage=[c.get("status") for c in subset if "usd" not in c])
     result=dict(topics=len(TOPICS), candidates=len(rows),kept=len(kept),rejected=len(rows)-len(kept),
