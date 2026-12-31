@@ -92,7 +92,7 @@ def build(body:Topic):
             if not source and os.getenv("OPEN_DOMAIN","1")=="1":
                 _,source,status = retrieve(topic)
             expanded_source = source
-            if enriched and topic == "Octopus" and os.getenv("OPEN_DOMAIN","1")=="1":
+            if enriched and os.getenv("OPEN_DOMAIN","1")=="1":
                 _, overview, _ = retrieve(topic)
                 expanded_source = overview or source
             extras, expansion_status = expand(topic, expanded_source)

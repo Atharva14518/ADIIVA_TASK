@@ -16,7 +16,8 @@ ALIASES = {k.lower(): k for k in SOURCES}
 ALIASES.update({"luna": "Moon", "earth's moon": "Moon", "red planet": "Mars",
                 "octopi": "Octopus", "octopuses": "Octopus", "oceans": "Ocean",
                 "terra": "Earth", "mercury planet": "Mercury", "mercury element": "Mercury (element)",
-                "quicksilver": "Mercury (element)", "cow": "Cattle", "cows": "Cattle", "cattle": "Cattle"})
+                "quicksilver": "Mercury (element)", "cow": "Cattle", "cows": "Cattle", "cattle": "Cattle",
+                "volcano": "Volcanoes", "volcanoes": "Volcanoes", "godzilla": "Godzilla"})
 VERSION = "atlas-1"
 UNSAFE = re.compile(r'\b(kill\w*|blood|dead\w*|weapon\w*|drug\w*|alcohol|suicide|gore|sex\w*|smok\w*|drink|swallow|lick|inhale|touch|burn\w*)\b', re.I)
 NEUTRAL = re.compile(r'\b(president|election|vote|worship|god|goddess|should|must|best)\b', re.I)
@@ -25,9 +26,11 @@ CONTEXT = re.compile(r'^(it|they|its|their|this|that|these|those|also|but|howeve
 
 
 def resolve(raw):
+    """Resolve topic with plurals, synonyms, misspellings, and aliases."""
     key = re.sub(r"^the ", "", " ".join(raw.lower().split()))
     if key not in ALIASES:
-        matches = get_close_matches(key, ALIASES, n=1, cutoff=.85)
+        # Try fuzzy matching with lower threshold for misspellings
+        matches = get_close_matches(key, ALIASES, n=1, cutoff=.75)
         key = matches[0] if matches else key
     return ALIASES.get(key, key.title())
 
