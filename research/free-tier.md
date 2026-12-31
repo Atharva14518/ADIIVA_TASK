@@ -57,3 +57,7 @@ The host was an Apple M2 with 8 GB RAM and a local PostgreSQL 15 UTF-8 database.
 scripts.free_run resumes the ten topics. scripts.free_benchmark has audit, benchmark and benchmark_audit stages. scripts.free_report replays metric arithmetic. scripts.free_replay verifies final decisions with network disabled. Raw outputs, source snapshots, checkpoints, usage, audit labels, benchmark attempts and tests are in artifacts/free-tier.
 
 Official rate cards checked December 31, 2026: [20B](https://console.groq.com/docs/model/openai/gpt-oss-20b), [120B](https://console.groq.com/docs/model/openai/gpt-oss-120b), [Qwen](https://console.groq.com/docs/model/qwen/qwen3.8-27b).
+
+## Public deployment smoke test
+
+The free preview runs application commit b7e0c9d with PostgreSQL serving. Seeded Venus returned nine kept facts and Octopus two. An uncached Jupiter run returned two kept facts with no held candidates. Six concurrent claims from one reader returned six distinct facts. Evidence audit and unknown-topic empty responses passed. Raw results are in artifacts/free-tier/deployed-smoke.json. This is a functional smoke test, not a public load test. The free database expires January 29, 2027.

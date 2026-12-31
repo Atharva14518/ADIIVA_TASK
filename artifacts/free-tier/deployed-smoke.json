@@ -1,0 +1,14 @@
+{
+  "Venus": 9,
+  "Octopus": 2,
+  "concurrent_unique_claims": 6,
+  "audit": true,
+  "unknown_empty": true,
+  "jupiter_kept": 2,
+  "jupiter_held": 0,
+  "jupiter_status": "complete",
+  "url": "https://fact-atlas-preview.onrender.com",
+  "deployed_commit": "b7e0c9d3e8683da560e0e23f42632b2b0e6f65c7",
+  "serving": "PostgreSQL",
+  "database_expiry": "2027-01-29T18:49:20Z"
+}
