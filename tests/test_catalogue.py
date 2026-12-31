@@ -12,9 +12,15 @@ class Catalogue(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+'/db',ADMIN_TOKEN='test',OPEN_DOMAIN='0',GROQ_API_KEY='')
+        env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+'/db',ADMIN_TOKEN='test',OPEN_DOMAIN='0',GROQ_API_KEY='',WORKER_ENABLED='0',DATABASE_URL='',REDIS_URL='')
         env.start()
         self.addCleanup(env.stop)
+        policy=patch("app.models.llm_batch_judge",return_value=[(True,"test verdict")])
+        policy.start()
+        self.addCleanup(policy.stop)
+        duplicate=patch("app.models.llm_duplicate_judge",return_value=True)
+        duplicate.start()
+        self.addCleanup(duplicate.stop)
         self.client=TestClient(app).__enter__()
         self.addCleanup(self.client.__exit__,None,None,None)
 
@@ -54,7 +60,8 @@ class Catalogue(unittest.TestCase):
             self.assertNotIn(fact['id'],state['unread'])
 
     def test_unknown_and_aliases(self):
-        # Wikipedia handles redirects/aliases automatically now
+        from app import store
+        store.remember_topic("Cattle","Q830",["cow","cows","cattle"])
         self.assertEqual(resolve('cows'), resolve('cow'))  # Test redirect
         # Remove Mercury element test - Wikipedia returns "Quicksilver" not "Mercury (element)"
         self.assertEqual(self.client.get('/facts',params={'topic':'unsourced'}).json()['facts'],[])
@@ -92,5 +99,5 @@ class Catalogue(unittest.TestCase):
         self.assertTrue(similar(dup, result1['kept'][0]), 'Test requires similarity')
         saved = store.save('Venus', 'test-v', [dup])
         self.assertEqual(len(saved['kept']), 0, 'Should reject duplicate')
-        self.assertIn('catalogue near duplicate', saved['rejected'][0]['reasons'])
+        self.assertIn('catalogue duplicate', saved['rejected'][0]['reasons'][0])
 

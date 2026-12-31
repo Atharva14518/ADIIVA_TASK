@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .pipeline import similar
+from .models import duplicate_candidates
 
 
 _local = threading.local()
@@ -80,10 +81,30 @@ def init():
         serial = "BIGSERIAL" if postgres_enabled() else "INTEGER"
         db.execute(f"CREATE TABLE IF NOT EXISTS usage_calls(rowid {serial} PRIMARY KEY, day TEXT, usd DOUBLE PRECISION, billed INTEGER DEFAULT 0)")
 
+        # Backwards-compatible migration for the provider ledger.
+        columns = {"model":"TEXT","purpose":"TEXT","status":"TEXT","usage_json":"TEXT"}
+        if postgres_enabled():
+            for name,kind in columns.items():
+                db.execute(f"ALTER TABLE usage_calls ADD COLUMN IF NOT EXISTS {name} {kind}")
+        else:
+            known={r["name"] for r in db.execute("PRAGMA table_info(usage_calls)")}
+            for name,kind in columns.items():
+                if name not in known:
+                    db.execute(f"ALTER TABLE usage_calls ADD COLUMN {name} {kind}")
         if postgres_enabled():
             db.execute("ALTER TABLE facts ADD COLUMN IF NOT EXISTS active INTEGER NOT NULL DEFAULT 1")
         elif "active" not in {r["name"] for r in db.execute("PRAGMA table_info(facts)")}:
             db.execute("ALTER TABLE facts ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
+        for sql in (
+            "CREATE TABLE IF NOT EXISTS topic_aliases(alias TEXT PRIMARY KEY, topic TEXT, canonical_id TEXT)",
+            "CREATE TABLE IF NOT EXISTS fact_slots(id TEXT PRIMARY KEY, topic TEXT, slot INTEGER, UNIQUE(topic,slot))",
+            "CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, kind TEXT, payload TEXT, state TEXT, lease DOUBLE PRECISION, attempts INTEGER DEFAULT 0)",
+        ):
+            db.execute(sql)
+        # Migrate existing catalogues once; assigned slots are never reused.
+        for row in db.execute("SELECT id,topic FROM facts WHERE id NOT IN (SELECT id FROM fact_slots) ORDER BY topic,id").fetchall():
+            slot=db.execute("SELECT COALESCE(MAX(slot),-1)+1 AS n FROM fact_slots WHERE topic=?", (row["topic"],)).fetchone()["n"]
+            db.execute("INSERT INTO fact_slots VALUES(?,?,?) ON CONFLICT(id) DO NOTHING", (row["id"],row["topic"],slot))
         if postgres_enabled():
             db.execute(Path(__file__).with_name("pg_fetch.sql").read_text())
 
@@ -119,36 +140,120 @@ def cached(topic,version):
 
 
 def save(topic,version,records):
-    with database() as db:
-        lock(db, "topic:"+topic)
-        # Check duplicates against ALL stored facts (active and withdrawn) BEFORE any modifications
-        # This ensures we never accept a duplicate of ANY existing fact
+    # Optimistic snapshot: provider requests run after the read transaction closes.
+    # Revalidate IDs under the topic lock before committing any decision.
+    for attempt in range(3):
+        with database() as db:
+            snapshot = db.execute("SELECT id,payload FROM facts WHERE topic=?", (topic,)).fetchall()
+        ids = {r["id"] for r in snapshot}
+        existing = [json.loads(r["payload"]) for r in snapshot]
+        rejected = {}
         for item in records:
-            if item['decision']!='kept':
+            if item["decision"] == "kept":
+                if item["id"] in ids:
+                    continue
+                from .expansion import MODEL_SPEND
+                before = MODEL_SPEND.get()
+                try:
+                    candidates = duplicate_candidates(item, existing)
+                    duplicate = any(similar(item, other) for other in candidates)
+                except (OSError, RuntimeError):
+                    duplicate = True
+                item["provider_usd"] = item.get("provider_usd",0) + MODEL_SPEND.get()-before
+                if duplicate:
+                    rejected[item["id"]] = "catalogue duplicate or unavailable duplicate judge"
+        with database() as db:
+            lock(db, "topic:"+topic)
+            current = {r["id"] for r in db.execute("SELECT id FROM facts WHERE topic=?", (topic,))}
+            if current != ids:
                 continue
-            # Check against all existing facts for this topic (withdrawn, active, or inactive)
-            existing=db.execute("SELECT payload FROM facts WHERE topic=? AND id<>?",(topic,item['id']))
-            if any(similar(item,json.loads(row["payload"])) for row in existing):
-                item.update(decision="rejected",reasons=["catalogue near duplicate"])
-                item['checks']['new']=False
-        
-        # Insert or reactivate kept facts (never deactivate existing facts)
-        for item in records:
-            if item['decision']!='kept':
-                continue
-            db.execute("INSERT INTO facts(id,topic,score,age,safety,payload,active) VALUES(?,?,?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET active=1, score=excluded.score, age=excluded.age, safety=excluded.safety, payload=excluded.payload",
-                       (item['id'],topic,item['score'],item['min_age'],item['safety'],json.dumps(item)))
-        
-        db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",(topic,version,json.dumps(records)))
-        return render(db,records)
+            for item in records:
+                if item["id"] in rejected:
+                    item.update(decision="rejected", reasons=[rejected[item["id"]]])
+                    item["checks"]["new"] = False
+                if item["decision"] != "kept":
+                    continue
+                db.execute("""INSERT INTO facts(id,topic,score,age,safety,payload,active)
+                    VALUES(?,?,?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET score=excluded.score,
+                    age=excluded.age,safety=excluded.safety,payload=excluded.payload""",
+                    (item["id"],topic,item["score"],item["min_age"],item["safety"],json.dumps(item)))
+                slot = db.execute("SELECT COALESCE(MAX(slot),-1)+1 AS n FROM fact_slots WHERE topic=?", (topic,)).fetchone()["n"]
+                db.execute("INSERT INTO fact_slots VALUES(?,?,?) ON CONFLICT(id) DO NOTHING",
+                           (item["id"], topic, slot))
+            db.execute("INSERT INTO runs VALUES(?,?,?) ON CONFLICT(topic,version) DO UPDATE SET payload=excluded.payload",
+                       (topic,version,json.dumps(records)))
+            return render(db,records)
+    raise RuntimeError("Concurrent catalogue updates; retry generation")
 
 
 def fetch(topic,reader,age,safety,limit):
     with database() as db:
         lock(db, "reader:"+reader)
-        rows=db.execute("""SELECT f.id,f.payload FROM facts f WHERE topic=? AND active=1 AND withdrawn IS NULL
-          AND age<=? AND (?='standard' OR safety='strict')
-          AND NOT EXISTS(SELECT 1 FROM seen s WHERE s.reader=? AND s.id=f.id)
-          ORDER BY score DESC,f.id LIMIT ?""",(topic,age,safety,reader,limit)).fetchall()
-        db.executemany("INSERT INTO seen VALUES(?,?)",[(reader,r['id']) for r in rows])
-        return [dict(id=r['id'],text=json.loads(r['payload'])['text']) for r in rows]
+        rows=db.execute("""SELECT f.id,f.payload, s.slot FROM facts f
+          JOIN fact_slots s ON s.id=f.id WHERE f.topic=? AND active=1 AND withdrawn IS NULL
+          AND age<=? AND (?='standard' OR safety='strict') ORDER BY score DESC,f.id""",
+          (topic,age,safety)).fetchall()
+        history=db.execute("""SELECT s.id,s.slot FROM fact_slots s JOIN seen h ON h.id=s.id
+                              WHERE h.reader=? AND s.topic=?""",(reader,topic)).fetchall()
+        seen_ids={r["id"] for r in history}
+        from .redis_cache import get_cache
+        claimed = get_cache().claim_candidates(topic,reader,rows,history,limit)
+        ordered = [r for r in rows if r["id"] not in seen_ids]
+        if claimed is not None:
+            by_id = {r["id"]:r for r in ordered}
+            chosen = [by_id[i] for i in claimed if i in by_id]
+            # Cached claims lost to an interrupted transaction may be skipped.
+            # Durable SQL fills the remaining slots without repeating delivered IDs.
+            picked = {r["id"] for r in chosen}
+            chosen.extend(r for r in ordered if r["id"] not in picked)
+        else:
+            chosen=ordered
+        chosen=chosen[:limit]
+        db.executemany("INSERT INTO seen VALUES(?,?)",[(reader,r["id"]) for r in chosen])
+        return [dict(id=r["id"],text=json.loads(r["payload"])["text"]) for r in chosen]
+
+
+def alias_key(text):
+    return " ".join(text.casefold().split())
+
+
+def lookup_topic(text):
+    with database() as db:
+        try:
+            row = db.execute("SELECT topic FROM topic_aliases WHERE alias=?", (alias_key(text),)).fetchone()
+        except sqlite3.OperationalError:
+            return None
+    return row["topic"] if row else None
+
+
+def remember_topic(topic, canonical_id, aliases):
+    with database() as db:
+        lock(db, "entity:"+canonical_id)
+        existing=db.execute("SELECT topic FROM topic_aliases WHERE canonical_id=? LIMIT 1",(canonical_id,)).fetchone()
+        canonical_title=topic
+        if existing:
+            topic=existing["topic"]
+        for name in set([topic, canonical_title, *aliases]):
+            db.execute("""INSERT INTO topic_aliases VALUES(?,?,?)
+                ON CONFLICT(alias) DO UPDATE SET topic=excluded.topic,canonical_id=excluded.canonical_id""",
+                (alias_key(name), topic, canonical_id))
+    return topic
+
+
+def enqueue(kind, key, payload):
+    with database() as db:
+        db.execute("INSERT INTO jobs(id,kind,payload,state,lease) VALUES(?,?,?,'pending',0) ON CONFLICT(id) DO NOTHING",
+                   (key,kind,json.dumps(payload)))
+
+
+def withdraw_fact(fact_id, reason):
+    with database() as db:
+        row = db.execute("SELECT topic FROM facts WHERE id=?", (fact_id,)).fetchone()
+        if not row:
+            return "missing"
+        if not db.execute("UPDATE facts SET withdrawn=? WHERE id=? AND withdrawn IS NULL", (reason,fact_id)).rowcount:
+            return "withdrawn"
+        # Outbox insert shares the withdrawal transaction.
+        db.execute("INSERT INTO jobs(id,kind,payload,state,lease) VALUES(?,? ,?,'pending',0) ON CONFLICT(id) DO NOTHING",
+                   ("withdraw:"+fact_id,"invalidate",json.dumps({"id":fact_id,"topic":row["topic"]})))
+    return "ok"

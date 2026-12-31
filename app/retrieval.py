@@ -7,8 +7,8 @@ import httpx
 HEADERS={"User-Agent":"FactAtlas/1.0 (https://github.com/Atharva14518/ADIIVA_TASK)"}
 
 
-def source(url,text):
-    return {"url":url,"sha256":hashlib.sha256(text.encode()).hexdigest(),"paragraphs":text.splitlines()}
+def source(url,text,canonical_id=None):
+    return {"canonical_id":canonical_id or url,"url":url,"sha256":hashlib.sha256(text.encode()).hexdigest(),"paragraphs":text.splitlines()}
 
 
 def select_sections(text, max_chars=15000):
@@ -71,7 +71,7 @@ def retrieve(title):
                     selected_text = select_sections(full_extract, max_chars=15000)
                     # Print character counts for verification
                     print(f"[RETRIEVAL] {page['title']}: {len(full_extract)} chars total, {len(selected_text)} chars selected")
-                    return page["title"],source(url,selected_text),"Wikipedia"
+                    return page["title"],source(url,selected_text,page.get("pageprops",{}).get("wikibase_item","wikipedia:en:"+str(page["pageid"]))),"Wikipedia"
             except (httpx.HTTPError,ValueError,KeyError,IndexError):
                 pass
         try:
@@ -79,7 +79,7 @@ def retrieve(title):
             r.raise_for_status()
             page=r.json()
             if page.get("type")=="standard" and page.get("extract"):
-                return page["title"],source(page["content_urls"]["desktop"]["page"],page["extract"]),"Wikipedia"
+                return page["title"],source(page["content_urls"]["desktop"]["page"],page["extract"],page.get("wikibase_item","wikipedia:en:"+str(page.get("pageid")))),"Wikipedia"
         except (httpx.HTTPError,ValueError,KeyError):
             pass
         try:
@@ -93,3 +93,49 @@ def retrieve(title):
         except (httpx.HTTPError,ValueError,KeyError,IndexError):
             pass
     return title,None,"no reliable source found"
+
+
+def canonical_topic(raw):
+    """Resolve provider IDs and redirects during generation, never during fetch."""
+    from . import store
+    cached=store.lookup_topic(raw)
+    if cached:
+        return cached
+    with httpx.Client(headers=HEADERS,timeout=5,follow_redirects=True) as client:
+        try:
+            response=client.get("https://en.wikipedia.org/w/api.php",params={
+                "action":"query","format":"json","formatversion":2,"titles":raw,
+                "redirects":1,"prop":"pageprops|redirects","rdlimit":"max"})
+            response.raise_for_status()
+            query=response.json()["query"]
+            page=query["pages"][0]
+            if "missing" in page:
+                return raw.strip().title()
+            props=page.get("pageprops",{})
+            if "disambiguation" in props:
+                return page["title"]
+            canonical_id=props.get("wikibase_item","wikipedia:en:"+str(page["pageid"]))
+            aliases=[raw,*[r["title"] for r in page.get("redirects",[])]]
+            aliases.extend(r["from"] for r in query.get("redirects",[]))
+            if props.get("wikibase_item"):
+                entity=client.get("https://www.wikidata.org/w/api.php",params={
+                    "action":"wbgetentities","ids":canonical_id,"props":"aliases|labels",
+                    "languages":"en","format":"json"})
+                if entity.is_success:
+                    item=entity.json().get("entities",{}).get(canonical_id,{})
+                    aliases.extend(a["value"] for a in item.get("aliases",{}).get("en",[]))
+                    if "en" in item.get("labels",{}):
+                        aliases.append(item["labels"]["en"]["value"])
+            return store.remember_topic(page["title"],canonical_id,aliases)
+        except (httpx.HTTPError,ValueError,KeyError,IndexError):
+            pass
+        try:
+            response=client.get("https://en.wikipedia.org/api/rest_v1/page/summary/"+quote(raw,safe=""))
+            response.raise_for_status()
+            page=response.json()
+            if page.get("type")=="standard" and page.get("pageid"):
+                canonical_id=page.get("wikibase_item","wikipedia:en:"+str(page["pageid"]))
+                return store.remember_topic(page["title"],canonical_id,[raw])
+        except (httpx.HTTPError,ValueError,KeyError):
+            pass
+    return raw.strip().title()

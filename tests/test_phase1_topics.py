@@ -1,46 +1,47 @@
-"""Phase 1, Bug 4: Topic matching with Wikipedia canonical titles."""
+import os
+import tempfile
 import unittest
+from unittest.mock import patch
+import httpx
+from app import store
 from app.pipeline import resolve
+from app.retrieval import canonical_topic
 
 
 class TopicMatching(unittest.TestCase):
-    """Test topic resolution using Wikipedia API for canonical titles."""
-    
-    def test_plurals_resolve_via_wikipedia(self):
-        """Plurals should resolve via Wikipedia redirects."""
-        # Wikipedia handles redirects automatically
-        volcano = resolve('volcano')
-        volcanoes = resolve('volcanoes')
-        # Both should resolve to canonical title (may be singular or plural depending on Wikipedia)
-        self.assertIn(volcano.lower(), ['volcano', 'volcanoes'])
-        self.assertIn(volcanoes.lower(), ['volcano', 'volcanoes'])
-    
-    def test_synonyms_resolve_via_wikipedia(self):
-        """Wikipedia API returns canonical titles for each term."""
-        # These are different Wikipedia pages, so they won't be equal
-        # This is correct behavior - cow and cattle are different concepts
-        cow = resolve('cow')
-        cattle = resolve('cattle')
-        # Just verify they both resolve to something valid
-        self.assertTrue(cow)
-        self.assertTrue(cattle)
-    
-    def test_wikipedia_redirects(self):
-        """Test that Wikipedia redirects work (octopi -> octopus)."""
-        octopus = resolve('octopus')
-        octopi = resolve('octopi')
-        # Wikipedia redirects octopi to octopus
-        self.assertEqual(octopus, octopi, "Octopi should redirect to Octopus")
-    
-    def test_ambiguous_names_use_wikipedia(self):
-        """Mercury should use Wikipedia's disambiguation."""
-        mercury = resolve('Mercury')
-        # Wikipedia returns the disambiguation page or primary topic
-        self.assertTrue(mercury)
-        self.assertIn('Mercury', mercury)
-    
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        env=patch.dict(os.environ,CATALOGUE_DB=self.tmp.name+"/db",DATABASE_URL="")
+        env.start(); self.addCleanup(env.stop)
+        store.init()
+
+    def test_aliases_share_canonical_id(self):
+        payload={"query":{"redirects":[{"from":"cow","to":"Cattle"}],"pages":[{
+            "title":"Cattle","pageid":1,"pageprops":{"wikibase_item":"Q830"},
+            "redirects":[{"title":"Cows"},{"title":"Cattle"}]}]}}
+        response=httpx.Response(200,json=payload,request=httpx.Request("GET","https://en.wikipedia.org"))
+        missing=httpx.Response(503,request=httpx.Request("GET","https://www.wikidata.org"))
+        with patch("httpx.Client.get",side_effect=[response,missing]):
+            self.assertEqual(canonical_topic("cow"),"Cattle")
+        with patch("httpx.Client.get",side_effect=AssertionError("Fetch must be local")):
+            self.assertEqual(resolve("cow"),resolve("cattle"))
+            self.assertEqual(resolve("cows"),"Cattle")
+        with store.database() as db:
+            ids={r["canonical_id"] for r in db.execute("SELECT canonical_id FROM topic_aliases")}
+        self.assertEqual(ids,{"Q830"})
+
+    def test_no_fuzzy_mood_to_moon(self):
+        self.assertEqual(resolve("mood"),"Mood")
+
+    def test_redirect_alias_local(self):
+        store.remember_topic("Octopus","Q25379",["octopi"])
+        self.assertEqual(resolve("octopi"),resolve("octopus"))
+
     def test_the_prefix_ignored(self):
-        """'the moon' should resolve to 'Moon'."""
-        moon1 = resolve('the moon')
-        moon2 = resolve('moon')
-        self.assertEqual(moon1, moon2)
+        self.assertEqual(resolve("the moon"),resolve("moon"))
+
+    def test_missing_source_abstains_without_alias_patch(self):
+        with patch("httpx.Client.get",side_effect=httpx.ConnectError("offline")):
+            self.assertEqual(canonical_topic("unlisted thing"),"Unlisted Thing")
+        self.assertIsNone(store.lookup_topic("unlisted thing"))

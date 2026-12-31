@@ -1,0 +1,37 @@
+Command: docker build --no-cache -t fact-atlas:fixes .
+://pip.pypa.io/warnings/venv
+#8 19.17 
+#8 19.17 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#8 19.17 [notice] To update, run: pip install --upgrade pip
+#8 DONE 20.6s
+
+#9 [5/8] COPY app app
+#9 DONE 0.1s
+
+#10 [6/8] COPY scripts scripts
+#10 DONE 0.0s
+
+#11 [7/8] COPY data data
+#11 DONE 0.0s
+
+#12 [8/8] RUN python -m scripts.setup_models deberta minilm && mkdir -p /data && chown -R 1000:1000 /data /service
+#12 0.361 onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+#12 3.090 deberta config.json ec0bd14cc28640326474399cd61d38ccd52b64900228799d0f81debda8c4bc53
+#12 4.693 deberta tokenizer.json a86f883318afa11c8c10466f1bf4efaeb6ded28a52cbe57217a8fa0d0a2a87df
+#12 14.80 deberta onnx/model_quantized.onnx 3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6
+#12 15.48 minilm config.json 7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7
+#12 16.54 minilm tokenizer.json da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0
+#12 19.50 minilm onnx/model_quantized.onnx afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
+#12 DONE 19.8s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 8.1s done
+#13 exporting manifest sha256:f0675d9078dda7e30efcbc9971f067f291f8ea72ff0ad6aa35eb20f9ef7d4650 done
+#13 exporting config sha256:af9586f5f5fc5180f28aba384e20eb8168ff0100dfe97c9b4c1f733a406e592f done
+#13 exporting attestation manifest sha256:9076efc22344eb205eedd04b196465ea656da99bd0ff5a9e269a8b6ba7febcd0 0.0s done
+#13 exporting manifest list sha256:f0ea17889819347adf0644b36221377041365adab454496fb806ee8f357ec622 done
+#13 naming to docker.io/library/fact-atlas:fixes done
+#13 unpacking to docker.io/library/fact-atlas:fixes
+#13 unpacking to docker.io/library/fact-atlas:fixes 3.2s done
+#13 DONE 11.5s

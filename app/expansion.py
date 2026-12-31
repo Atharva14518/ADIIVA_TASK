@@ -1,6 +1,9 @@
 """Turn retrieved evidence into short candidates. Independent NLI still gates acceptance."""
 import json
 import logging
+from contextvars import ContextVar
+
+MODEL_SPEND = ContextVar("model_spend", default=0.0)
 import os
 from datetime import datetime, timezone
 import httpx
@@ -18,7 +21,7 @@ sensitive claims about people, and adult subjects. Abstain if insufficient evide
 Return a JSON object with a facts array. Each entry has text and quote strings."""
 
 
-def model_json(prompt, payload, token_limit, model=MODEL):
+def model_json(prompt, payload, token_limit, model=MODEL, purpose="generation"):
     key=os.getenv("GROQ_API_KEY")
     if not key:
         return {}, 0, None, "offline"
@@ -28,6 +31,9 @@ def model_json(prompt, payload, token_limit, model=MODEL):
         if db.execute("SELECT COUNT(*) AS count FROM usage_calls WHERE day=?",(today,)).fetchone()["count"]>=int(os.getenv("DAILY_MODEL_CALLS","150")):
             return {}, 0, None, "daily generation limit"
         run=db.execute("INSERT INTO usage_calls(day) VALUES(?) RETURNING rowid",(today,)).fetchone()["rowid"]
+    with store.database() as db:
+        db.execute("UPDATE usage_calls SET model=?,purpose=?,status='reserved' WHERE rowid=?",(model,purpose,run))
+    cost=0
     try:
         response=httpx.post("https://api.groq.com/openai/v1/chat/completions",timeout=25,
             headers={"Authorization":"Bearer "+key,"User-Agent":"FactAtlas/1.0"},
@@ -40,12 +46,16 @@ def model_json(prompt, payload, token_limit, model=MODEL):
         cached=(usage.get("prompt_tokens_details") or {}).get("cached_tokens",0)
         rates=(.80,.80,4.0) if model.startswith("qwen/") else (.17,.09,.36)
         cost=((usage["prompt_tokens"]-cached)*rates[0]+cached*rates[1]+usage["completion_tokens"]*rates[2])/1e6
+        MODEL_SPEND.set(MODEL_SPEND.get()+cost)
         with store.database() as db:
-            db.execute("UPDATE usage_calls SET usd=?, billed=1 WHERE rowid=?",(cost,run))
+            db.execute("UPDATE usage_calls SET usd=?, billed=1, status=?, usage_json=? WHERE rowid=?",(cost,str(response.status_code),json.dumps(usage),run))
         return json.loads(result["choices"][0]["message"]["content"]),cost,run,"ok"
     except (httpx.HTTPError,ValueError,TypeError,KeyError,IndexError) as exc:
+        with store.database() as db:
+            status = str(response.status_code) if "response" in locals() else "transport_error"
+            db.execute("UPDATE usage_calls SET status=? WHERE rowid=?", (status,run))
         logging.warning("Hosted call unavailable (%s)",type(exc).__name__)
-        return {},0,run,"model unavailable"
+        return {},cost,run,"model unavailable"
 
 
 def expand(topic, source):

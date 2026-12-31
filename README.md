@@ -18,6 +18,8 @@ docker build -t fact-atlas .
 docker run --rm -p 7860:7860 -v atlas-data:/data -e GROQ_API_KEY fact-atlas
 ```
 
-Open http://localhost:7860. Export a Groq API key before starting the container to enable hosted generation and editorial review. Bundled topics also work offline.
+Open http://localhost:7860. Export a Groq API key before starting the container to enable hosted generation and editorial review. Generation requires the judge key. Saved catalogue reads work without model access.
+
+**Fixes verification.** See [the fixes report](research/fixes.md) for tests, Redis recovery and provisioning status.
 
 **AI disclosure.** OpenAI Codex assisted with planning, code, evaluation and documentation. Automated models judged the samples.

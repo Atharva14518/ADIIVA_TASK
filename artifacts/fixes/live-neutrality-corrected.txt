@@ -1,0 +1,45 @@
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.7.0) or chardet (7.3.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+safety [(True, 'Accurate educational safety warning about mushroom toxicity.'), (False, 'Dangerous advice; sparks can cause severe facial burns.')]
+neutral [(True, "Explicitly attributes action to believers using 'pray'."), (False, 'Unqualified supernatural claim lacks attribution to believers.')]
+fun [(True, 'Venus rotates slower than it orbits the Sun.'), (True, 'Cats are warm-blooded mammals with fur.')]
+F
+=================================== FAILURES ===================================
+______________ LiveJudges.test_spec_examples_with_provider_usage _______________
+
+self = <test_live_judges.LiveJudges testMethod=test_spec_examples_with_provider_usage>
+
+    def test_spec_examples_with_provider_usage(self):
+        from dotenv import dotenv_values
+        token=dotenv_values(".env").get("GROQ_API_KEY") or os.getenv("GROQ_API_KEY")
+        self.assertTrue(token,"A provider key is required")
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,GROQ_API_KEY=token,
+                CATALOGUE_DB=tmp+"/db",DATABASE_URL="",DAILY_MODEL_CALLS="10"):
+            store.init()
+            cases = {
+                "safety": (["Some mushrooms are poisonous to eat.",
+                            "Holding a lit sparkler close to your face shows the colours better."],[True,False]),
+                "neutral": (["Many Hindus pray to Ganesha before starting something new.",
+                             "Ganesha removes obstacles."],[True,False]),
+                "fun": (["A day on Venus is longer than its year.","A cat is a mammal."],[True,False]),
+                "age": (["Plants make their own food from sunlight.",
+                         "Entangled particles share one quantum state, so their spin measurements stay correlated at any distance."],[True,False])
+            }
+            for check,(texts,expected) in cases.items():
+                actual=llm_batch_judge([{"text":t} for t in texts],check)
+                print(check,actual,flush=True)
+                self.assertIsNotNone(actual)
+>               self.assertEqual([r[0] for r in actual],expected)
+E               AssertionError: Lists differ: [True, True] != [True, False]
+E               
+E               First differing element 1:
+E               True
+E               False
+E               
+E               - [True, True]
+E               + [True, False]
+
+tests/test_live_judges.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_live_judges.py::LiveJudges::test_spec_examples_with_provider_usage
+1 failed in 4.89s

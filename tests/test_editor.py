@@ -7,7 +7,8 @@ from app.pipeline import numeric, verify
 
 class EditorTests(unittest.TestCase):
     def setUp(self):
-        self.rows = [verify(c, "deberta") for c in numeric("Venus")]
+        with patch("app.models.llm_batch_judge",return_value=[(True,"test verdict")]):
+            self.rows = [verify(c, "deberta") for c in numeric("Venus")]
 
     @patch("app.editor.model_json", return_value=({"picks":[0,0]}, 0.001, 1, "ok"))
     def test_bill_allocated_once_and_duplicate_picks_collapsed(self, call):

@@ -30,6 +30,10 @@ def resolve(raw):
     - Common synonyms
     - Misspellings via fuzzy search
     """
+    from . import store
+    known=store.lookup_topic(raw)
+    if known:
+        return known
     key = re.sub(r"^the ", "", " ".join(raw.lower().split()))
     
     # Check bundled sources first
@@ -41,29 +45,8 @@ def resolve(raw):
     if matches:
         return ALIASES[matches[0]]
     
-    # Fall back to Wikipedia API for canonical title
-    try:
-        import httpx
-        with httpx.Client(timeout=2) as client:
-            r = client.get("https://en.wikipedia.org/w/api.php", params={
-                "action": "query",
-                "format": "json",
-                "titles": raw,
-                "redirects": 1
-            }, headers={"User-Agent": "FactAtlas/1.0"})
-            data = r.json()
-            pages = data.get("query", {}).get("pages", {})
-            if pages:
-                # Get the first (and usually only) page
-                page = next(iter(pages.values()))
-                if "title" in page and page.get("pageid"):
-                    # Return canonical Wikipedia title
-                    return page["title"]
-    except Exception:
-        pass
-    
-    # Fallback to title case
-    return key.title()
+    from . import store
+    return store.lookup_topic(raw) or key.title()
 
 
 def identity(*values):
@@ -105,7 +88,7 @@ def extracted(topic, source=None):
             if topic.lower() not in sentence.lower():
                 continue
             sentence = sentence.strip()
-            text = re.sub(r"^Like all (octopuses), they each have", "Octopuses have", sentence)
+            text = sentence
             signal = bool(INTEREST.search(text))
             score = 45 + 20 * signal + 10 * (len(text) <= 95)
             items.append(dict(topic=topic, route="extract", key=identity(text.lower()), text=text,
@@ -126,6 +109,8 @@ def proved(c):
 
 
 def verify(c, model, editorial=False):
+    from .expansion import MODEL_SPEND
+    spend_before = MODEL_SPEND.get()
     start = time.perf_counter()
     text = c["text"]
     words = re.findall(r"[A-Za-z]+", text)
@@ -156,7 +141,9 @@ def verify(c, model, editorial=False):
             if safety_result is not None:
                 # LLM available - use its judgment
                 checks['safe'], llm_reasons['safe'] = safety_result[0]
-            # If LLM unavailable (None), keep keyword result (already set to True)
+            else:
+                checks['safe'] = False
+                llm_reasons['safe'] = 'judge unavailable or malformed'
         
         # Check neutral with LLM if keyword check passed
         if keyword_neutral:
@@ -164,7 +151,9 @@ def verify(c, model, editorial=False):
             if neutral_result is not None:
                 # LLM available - use its judgment
                 checks['neutral'], llm_reasons['neutral'] = neutral_result[0]
-            # If LLM unavailable (None), keep keyword result (already set to True)
+            else:
+                checks['neutral'] = False
+                llm_reasons['neutral'] = 'judge unavailable or malformed'
     
     trace = {}
     if c['route'] == 'comparison':
@@ -192,38 +181,16 @@ def verify(c, model, editorial=False):
             "safety": "standard" if re.search(r'\b(storm|volcano|lava|collision)\w*',text,re.I) else "strict",
             "verifier": "unit comparison" if c['route']=="comparison" else model,
             "nli": trace, "compute_ms": round((time.perf_counter()-start)*1000,3),
-            "provider_usd": c.get("allocated_usd", 0), "lumenRef": "K7-heron"}
+            "provider_usd": c.get("allocated_usd", 0) + MODEL_SPEND.get() - spend_before, "lumenRef": "K7-heron"}
 
 
 def similar(a, b):
-    """Check if two facts are duplicates using token overlap + LLM judge for borderline cases."""
-    if a['id'] == b['id']:
+    if a["id"] == b["id"]:
         return True
-    
-    def terms(text):
-        return {w.rstrip('s') for w in re.findall(r'[a-z0-9]+',text.lower()) if w not in
-                {'the','and','a','an','its','to','from','of','in','is','than','has'}}
-    
-    x, y = terms(a['text']), terms(b['text'])
-    token_overlap = len(x & y) / max(1, len(x | y))
-    
-    # Quick rejection for clearly different facts
-    if token_overlap < 0.3:
-        return False
-    
-    # For medium to high overlap, use LLM judge to handle:
-    # - Semantic paraphrases (should be duplicates)
-    # - Reversed comparisons (should NOT be duplicates)
-    # - Changed numbers (should NOT be duplicates)
-    if token_overlap >= 0.3:
-        from .models import llm_duplicate_judge
-        llm_result = llm_duplicate_judge(a['text'], b['text'])
-        if llm_result is not None:
-            return llm_result
-        # Fall back to token threshold if LLM unavailable
-        return token_overlap >= 0.70
-    
-    return False
+    from .models import llm_duplicate_judge
+    # A missing verdict blocks publication, including low-overlap paraphrases.
+    verdict = llm_duplicate_judge(a["text"], b["text"])
+    return verdict is not False
 
 
 def generate(topic, model, source=None, additional=(), editorial=False):
@@ -233,7 +200,10 @@ def generate(topic, model, source=None, additional=(), editorial=False):
     for candidate in sorted(candidates,key=lambda c:-c['score']):
         item = verify(candidate, model, editorial)
         if item['decision'] == 'kept':
+            from .expansion import MODEL_SPEND
+            before = MODEL_SPEND.get()
             duplicate = any(similar(item, x) for x in kept)
+            item["provider_usd"] += MODEL_SPEND.get()-before
             item['checks']['new'] = not duplicate
             if duplicate or len(kept) >= 10:
                 item['reasons'].append('near duplicate' if duplicate else 'top ten limit')

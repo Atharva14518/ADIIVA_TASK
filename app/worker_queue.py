@@ -1,113 +1,83 @@
-"""Background worker queue for async topic generation.
-
-Design:
-- Unknown topics are queued for background generation
-- /facts endpoint returns immediately with empty result
-- Worker processes queue and generates facts
-- Next fetch will have facts ready
-
-For production: Use Celery + Redis, RQ, or cloud task queues.
-This implementation uses a simple in-memory queue for demo.
-"""
-import queue
-import threading
+"""Database jobs with leases, retry and an outbox for cache invalidation."""
+import json
 import logging
-from typing import Optional
+import threading
+import time
+import uuid
+from . import store
 
 
 class WorkerQueue:
-    """Simple background worker queue."""
-    
     def __init__(self):
-        self.queue = queue.Queue()
-        self.worker_thread = None
-        self.running = False
-    
+        self.running=False
+        self.thread=None
+
+    def enqueue_topic(self,topic,version):
+        store.enqueue("generate","generate:"+topic+":"+version,{"topic":topic,"version":version})
+
+    def claim(self):
+        now=time.time()
+        with store.database() as db:
+            store.lock(db,"job queue")
+            row=db.execute("""SELECT * FROM jobs WHERE state<>'done' AND lease<=?
+                              ORDER BY CASE WHEN kind='invalidate' THEN 0 ELSE 1 END,id LIMIT 1""",(now,)).fetchone()
+            if not row:
+                return None
+            # The lease value is also a fencing token for completion.
+            lease=now+600
+            db.execute("UPDATE jobs SET state='running',lease=?,attempts=attempts+1 WHERE id=?",
+                       (lease,row["id"]))
+            return dict(row),lease
+
+    def process_once(self):
+        job=self.claim()
+        if not job:
+            return False
+        row,lease=job
+        payload=json.loads(row["payload"])
+        try:
+            if row["kind"]=="invalidate":
+                from .redis_cache import get_cache
+                cache=get_cache()
+                if not cache.enabled:
+                    raise RuntimeError("Redis unavailable; preserve invalidation")
+                cache.invalidate_fact(payload["id"],payload["topic"])
+            else:
+                from .main import build,Topic
+                result=build(Topic(topic=payload["topic"]))
+                if "unavailable" in result["retrieval"] or "daily generation limit" in result["retrieval"]:
+                    raise RuntimeError("Generation temporarily unavailable")
+            state,next_lease="done",0
+        except Exception as error:
+            logging.warning("Job %s retry (%s)",row["id"],type(error).__name__)
+            state,next_lease="pending",time.time()+min(300,2**min(row["attempts"]+1,8))
+        with store.database() as db:
+            db.execute("UPDATE jobs SET state=?,lease=? WHERE id=? AND lease=?",
+                       (state,next_lease,row["id"],lease))
+        return True
+
     def start(self):
-        """Start the background worker thread."""
         if self.running:
             return
-        
-        self.running = True
-        self.worker_thread = threading.Thread(target=self._worker_loop, daemon=True)
-        self.worker_thread.start()
-        logging.info("Background worker started")
-    
+        self.running=True
+        def loop():
+            while self.running:
+                try:
+                    self.process_once()
+                except Exception as error:
+                    logging.warning("Worker retry (%s)",type(error).__name__)
+                time.sleep(.2)
+        self.thread=threading.Thread(target=loop,daemon=True)
+        self.thread.start()
+
     def stop(self):
-        """Stop the background worker thread."""
-        self.running = False
-        if self.worker_thread:
-            self.worker_thread.join(timeout=5)
-        logging.info("Background worker stopped")
-    
-    def enqueue_topic(self, topic: str, version: str):
-        """Queue a topic for background generation."""
-        self.queue.put((topic, version))
-        logging.info(f"Queued topic for background generation: {topic}")
-    
-    def _worker_loop(self):
-        """Worker loop that processes queued topics."""
-        from . import store
-        from .pipeline import generate, resolve, SOURCES
-        from .retrieval import retrieve
-        from .expansion import expand
-        from .editor import select
-        import os
-        
-        while self.running:
-            try:
-                # Get next topic from queue (with timeout to allow checking self.running)
-                try:
-                    topic, version = self.queue.get(timeout=1)
-                except queue.Empty:
-                    continue
-                
-                logging.info(f"Background worker processing: {topic}")
-                
-                # Generate facts for this topic
-                try:
-                    topic = resolve(topic)
-                    enriched = bool(os.getenv("GROQ_API_KEY"))
-                    source = SOURCES.get(topic)
-                    
-                    if not source and os.getenv("OPEN_DOMAIN", "1") == "1":
-                        _, source, _ = retrieve(topic)
-                    
-                    expanded_source = source
-                    if enriched and os.getenv("OPEN_DOMAIN", "1") == "1":
-                        _, overview, _ = retrieve(topic)
-                        expanded_source = overview or source
-                    
-                    extras, _ = expand(topic, expanded_source)
-                    model = os.getenv("VERIFIER", "deberta")
-                    records = generate(topic, model, source, extras, editorial=enriched)
-                    
-                    if enriched:
-                        records, _ = select(records, topic)
-                    
-                    if records:
-                        store.save(topic, version, records)
-                        logging.info(f"Background worker completed: {topic} ({len([r for r in records if r['decision']=='kept'])} facts)")
-                    else:
-                        logging.warning(f"Background worker found no facts for: {topic}")
-                
-                except Exception as e:
-                    logging.error(f"Background worker error for {topic}: {e}")
-                
-                finally:
-                    self.queue.task_done()
-                    
-            except Exception as e:
-                logging.error(f"Worker loop error: {e}")
+        self.running=False
+        if self.thread:
+            self.thread.join(timeout=2)
 
 
-# Global worker instance
-_worker = None
+_worker=WorkerQueue()
 
 
-def get_worker() -> WorkerQueue:
-    """Get or create the global worker instance."""
-    global _worker
-    if _worker is None:
-        _worker = WorkerQueue()
+def get_worker():
     return _worker

@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
-from app.models import PINS, ROOT
+from app.models import PINS, ROOT, EMBED_PIN
+PINS = {**PINS, "minilm": EMBED_PIN}
 
 
 def download(name):

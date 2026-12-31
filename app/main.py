@@ -10,12 +10,13 @@ from fastapi import FastAPI, Header, HTTPException, Query, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import MutableHeaders
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from . import store
 from .expansion import expand
 from .editor import select
-from .retrieval import retrieve
+from .retrieval import retrieve, canonical_topic
 from .pipeline import SOURCES, VERSION, generate, resolve
 from .rate_limit import rate_limit_generate, rate_limit_fetch
 from .worker_queue import get_worker
@@ -27,10 +28,11 @@ MODEL=os.getenv("VERIFIER","deberta")
 @asynccontextmanager
 async def lifespan(app):
     store.init()
-    app.state.readers = await store.open_reader_pool() if store.postgres_enabled() else None
+    app.state.readers = None
     # Start background worker
     worker = get_worker()
-    worker.start()
+    if os.getenv("WORKER_ENABLED","1") == "1":
+        worker.start()
     try:
         yield
     finally:
@@ -87,9 +89,11 @@ def topics():
 
 @app.post("/generate", dependencies=[Depends(rate_limit_generate)])
 def build(body:Topic):
-    topic=resolve(body.topic)
+    topic=store.lookup_topic(body.topic) or resolve(body.topic)
+    if os.getenv("OPEN_DOMAIN","1")=="1":
+        topic=canonical_topic(body.topic)
     enriched = bool(os.getenv("GROQ_API_KEY"))
-    key = f"{VERSION}-reader5-{MODEL}-{enriched}"
+    key = f"{VERSION}-fixes1-{MODEL}-{enriched}"
     with TOPIC_LOCKS[hash(topic) % len(TOPIC_LOCKS)]:
         result = store.cached(topic,key)
         status = "saved"
@@ -97,7 +101,9 @@ def build(body:Topic):
             source = SOURCES.get(topic)
             status = "snapshot"
             if not source and os.getenv("OPEN_DOMAIN","1")=="1":
-                _,source,status = retrieve(topic)
+                topic,source,status = retrieve(topic)
+            if source:
+                topic=store.remember_topic(topic,source.get("canonical_id") or source["url"],[body.topic])
             expanded_source = source
             if enriched and os.getenv("OPEN_DOMAIN","1")=="1":
                 _, overview, _ = retrieve(topic)
@@ -113,7 +119,7 @@ def build(body:Topic):
                 result = {"kept":[],"rejected":[]}
             if enriched:
                 status += " / " + expansion_status
-    return {"topic":topic,"alternatives":["Mercury (element)"] if topic=="Mercury" else [],
+    return {"topic":topic,"alternatives":[],
             "retrieval":status,"source_available":bool(result["kept"] or result["rejected"] or topic in SOURCES),**result}
 
 
@@ -125,23 +131,12 @@ async def fetch(topic:str=Query("Venus",min_length=1,max_length=100),
     name=resolve(topic)
     args = (name, reader_id, 6 if age_band=="6-8" else 9, safety, limit)
     
-    # Try Redis cache first (Phase 3)
-    from .redis_cache import get_cache
-    cache = get_cache()
-    if cache.enabled:
-        fact_ids = cache.claim_facts(name, reader_id, args[2], safety, limit)
-        if fact_ids is not None:
-            # Cache hit - return facts from Postgres by ID
-            # TODO: Implement batch fetch by IDs
-            pass
-    
-    # Fallback to Postgres (or if Redis disabled)
-    facts = await store.claim_postgres(app.state.readers, *args) if app.state.readers else store.fetch(*args)
-    
+    facts = await run_in_threadpool(store.fetch, *args)
+
     # If no facts found and topic not in cache, queue for background generation
     if not facts:
         enriched = bool(os.getenv("GROQ_API_KEY"))
-        key = f"{VERSION}-reader5-{os.getenv('VERIFIER','deberta')}-{enriched}"
+        key = f"{VERSION}-fixes1-{os.getenv('VERIFIER','deberta')}-{enriched}"
         cached_result = store.cached(name, key)
         if cached_result is None:
             # Unknown topic - queue for background generation
@@ -184,21 +179,10 @@ def withdraw(fact_id:str,body:Withdrawal,x_admin_token:str=Header("")):
     token=os.getenv("ADMIN_TOKEN")
     if not token or not hmac.compare_digest(token,x_admin_token):
         raise HTTPException(403,"Administrator access required")
-    with store.database() as db:
-        # Get the topic for cache invalidation
-        row = db.execute("SELECT topic FROM facts WHERE id=?", (fact_id,)).fetchone()
-        if not row:
-            raise HTTPException(404, "Fact not found")
-        topic = row["topic"]
-        
-        # Mark as withdrawn in Postgres
-        if not db.execute("UPDATE facts SET withdrawn=? WHERE id=? AND withdrawn IS NULL",
-                          (body.reason,fact_id)).rowcount:
-            raise HTTPException(409,"Missing or previously withdrawn")
-        
-        # Invalidate Redis cache for this topic (Phase 3)
-        from .redis_cache import get_cache
-        cache = get_cache()
-        cache.invalidate_fact(fact_id, topic)
-    
+    result=store.withdraw_fact(fact_id,body.reason)
+    if result=="missing":
+        raise HTTPException(404,"Fact not found")
+    if result=="withdrawn":
+        raise HTTPException(409,"Previously withdrawn")
+    # The durable worker retries cache removal after the committed withdrawal.
     return {"withdrawn":fact_id}

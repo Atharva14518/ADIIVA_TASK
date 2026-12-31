@@ -1,5 +1,5 @@
 """A batch editor sees competing propositions together before publication."""
-from .expansion import model_json
+from .expansion import model_json, MODEL_SPEND
 
 EDITOR_MODEL = "qwen/qwen3.8-27b"
 from .pipeline import similar
@@ -24,15 +24,17 @@ def select(records, topic, model=EDITOR_MODEL):
     data,cost,run,status=model_json(PROMPT,{"topic":topic,"candidates":entries},900,model=model)
     picks=data.get("picks") if isinstance(data,dict) else None
     valid=isinstance(picks,list) and all(type(i) is int and 0<=i<len(entries) for i in picks)
+    before_duplicates=MODEL_SPEND.get()
     selected=[]
     if valid:
         for i in dict.fromkeys(picks):
             if len(selected)<10 and not any(similar(eligible[i],eligible[j]) for j in selected):
                 selected.append(i)
+    duplicate_cost=MODEL_SPEND.get()-before_duplicates
     for i,r in enumerate(eligible):
         r["editor_model"]=model
         r["editor_batch"]=run
-        r["provider_usd"]+=cost/len(eligible)
+        r["provider_usd"]+=(cost+duplicate_cost)/len(eligible)
         r["checks"]["editor_selected"]=i in selected
         if i in selected:
             r["decision"]="kept"

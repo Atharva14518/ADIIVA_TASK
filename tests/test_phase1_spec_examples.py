@@ -176,7 +176,8 @@ class SpecExamples(unittest.TestCase):
         # We'll test the similar() function instead
         f1 = {'id': 'a', 'text': 'Octopuses have three hearts.'}
         f2 = {'id': 'b', 'text': 'Venus is a planet.'}
-        self.assertFalse(similar(f1, f2), "Different facts should not be duplicates")
+        with patch("app.models.llm_duplicate_judge",return_value=False):
+            self.assertFalse(similar(f1, f2), "Different facts should not be duplicates")
     
     def test_paraphrase_duplicate_fails_new(self):
         """FAIL: Octopus hearts: three of them."""
