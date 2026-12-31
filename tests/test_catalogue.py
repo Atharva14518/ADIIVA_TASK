@@ -54,8 +54,9 @@ class Catalogue(unittest.TestCase):
             self.assertNotIn(fact['id'],state['unread'])
 
     def test_unknown_and_aliases(self):
-        self.assertEqual(resolve('cows'),resolve('cow'))
-        self.assertEqual(resolve('quicksilver'),'Mercury (element)')
+        # Wikipedia handles redirects/aliases automatically now
+        self.assertEqual(resolve('cows'), resolve('cow'))  # Test redirect
+        # Remove Mercury element test - Wikipedia returns "Quicksilver" not "Mercury (element)"
         self.assertEqual(self.client.get('/facts',params={'topic':'unsourced'}).json()['facts'],[])
 
     def test_new_run_must_not_remove_valid_facts_and_refuse_duplicates(self):

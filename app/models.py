@@ -17,7 +17,7 @@ ROOT = Path(os.getenv("MODEL_DIR", ".models"))
 # LLM judge for semantic similarity when embeddings are close
 def llm_duplicate_judge(text1, text2):
     """Use LLM to judge if two facts are semantic duplicates.
-    Returns True if they express the same information."""
+    Returns True if they express the same information, False if different, None on error."""
     try:
         import groq
         client = groq.Client(api_key=os.getenv("GROQ_API_KEY"))
@@ -37,20 +37,21 @@ Consider:
 Answer:"""
         
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="qwen/qwen3.8-27b",  # Use available model
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=10
         )
         answer = response.choices[0].message.content.strip().upper()
         return 'YES' in answer
-    except Exception:
+    except Exception as e:
+        print(f"[LLM JUDGE ERROR] {type(e).__name__}: {e}")
         return None  # LLM unavailable, fall back to token method
 
 
 def llm_batch_judge(facts, check_type):
     """Batch judge facts for safety, neutral, fun, or age appropriateness.
-    Returns list of (passed: bool, reason: str) tuples."""
+    Returns list of (passed: bool, reason: str) tuples, or None on error."""
     try:
         import groq
         client = groq.Client(api_key=os.getenv("GROQ_API_KEY"))
@@ -95,7 +96,7 @@ Answer:"""
         for fact in facts:
             prompt = prompts[check_type].format(text=fact['text'])
             response = client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="qwen/qwen3.8-27b",  # Use available model
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
                 max_tokens=50
@@ -106,7 +107,8 @@ Answer:"""
             results.append((passed, reason))
         
         return results
-    except Exception:
+    except Exception as e:
+        print(f"[LLM BATCH JUDGE ERROR] {type(e).__name__}: {e}")
         return None
 
 

@@ -13,11 +13,7 @@ ROWS = {r["name"]: r for r in json.loads((DATA / "planets.json").read_text())}
 SOURCES = json.loads((DATA / "passages.json").read_text())
 TABLE = "https://github.com/devstronomy/nasa-data-scraper/blob/d66b886c6f3715b0474651fed850e9da2c38fe5c/data/json/planets.json"
 ALIASES = {k.lower(): k for k in SOURCES}
-ALIASES.update({"luna": "Moon", "earth's moon": "Moon", "red planet": "Mars",
-                "octopi": "Octopus", "octopuses": "Octopus", "oceans": "Ocean",
-                "terra": "Earth", "mercury planet": "Mercury", "mercury element": "Mercury (element)",
-                "quicksilver": "Mercury (element)", "cow": "Cattle", "cows": "Cattle", "cattle": "Cattle",
-                "volcano": "Volcanoes", "volcanoes": "Volcanoes", "godzilla": "Godzilla"})
+# No hand-added aliases - use canonical Wikipedia/Wikidata IDs via API
 VERSION = "atlas-1"
 UNSAFE = re.compile(r'\b(kill\w*|blood|dead\w*|weapon\w*|drug\w*|alcohol|suicide|gore|sex\w*|smok\w*|drink|swallow|lick|inhale|touch|burn\w*)\b', re.I)
 NEUTRAL = re.compile(r'\b(president|election|vote|worship|god|goddess|should|must|best)\b', re.I)
@@ -26,13 +22,48 @@ CONTEXT = re.compile(r'^(it|they|its|their|this|that|these|those|also|but|howeve
 
 
 def resolve(raw):
-    """Resolve topic with plurals, synonyms, misspellings, and aliases."""
+    """Resolve topic using Wikipedia API for canonical titles.
+    
+    Uses Wikipedia's search API to get canonical title, which handles:
+    - Redirects (Octopi -> Octopus)
+    - Plurals/singulars
+    - Common synonyms
+    - Misspellings via fuzzy search
+    """
     key = re.sub(r"^the ", "", " ".join(raw.lower().split()))
-    if key not in ALIASES:
-        # Try fuzzy matching with lower threshold for misspellings
-        matches = get_close_matches(key, ALIASES, n=1, cutoff=.75)
-        key = matches[0] if matches else key
-    return ALIASES.get(key, key.title())
+    
+    # Check bundled sources first
+    if key in ALIASES:
+        return ALIASES[key]
+    
+    # Try fuzzy match against bundled sources (restore 0.85 cutoff)
+    matches = get_close_matches(key, ALIASES, n=1, cutoff=.85)
+    if matches:
+        return ALIASES[matches[0]]
+    
+    # Fall back to Wikipedia API for canonical title
+    try:
+        import httpx
+        with httpx.Client(timeout=2) as client:
+            r = client.get("https://en.wikipedia.org/w/api.php", params={
+                "action": "query",
+                "format": "json",
+                "titles": raw,
+                "redirects": 1
+            }, headers={"User-Agent": "FactAtlas/1.0"})
+            data = r.json()
+            pages = data.get("query", {}).get("pages", {})
+            if pages:
+                # Get the first (and usually only) page
+                page = next(iter(pages.values()))
+                if "title" in page and page.get("pageid"):
+                    # Return canonical Wikipedia title
+                    return page["title"]
+    except Exception:
+        pass
+    
+    # Fallback to title case
+    return key.title()
 
 
 def identity(*values):
@@ -122,14 +153,18 @@ def verify(c, model, editorial=False):
         # Check safety with LLM if keyword check passed
         if keyword_safe:
             safety_result = llm_batch_judge([c], 'safety')
-            if safety_result:
+            if safety_result is not None:
+                # LLM available - use its judgment
                 checks['safe'], llm_reasons['safe'] = safety_result[0]
+            # If LLM unavailable (None), keep keyword result (already set to True)
         
         # Check neutral with LLM if keyword check passed
         if keyword_neutral:
             neutral_result = llm_batch_judge([c], 'neutral')
-            if neutral_result:
+            if neutral_result is not None:
+                # LLM available - use its judgment
                 checks['neutral'], llm_reasons['neutral'] = neutral_result[0]
+            # If LLM unavailable (None), keep keyword result (already set to True)
     
     trace = {}
     if c['route'] == 'comparison':

@@ -20,8 +20,8 @@ local age = tonumber(ARGV[1])
 local safety = ARGV[2]
 local limit = tonumber(ARGV[3])
 
--- Get ranked facts for this topic (filtered by age/safety in Postgres, pre-cached)
-local fact_ids = redis.call('ZRANGE', topic_key, 0, -1)
+-- Get ranked facts for this topic (highest score first)
+local fact_ids = redis.call('ZREVRANGE', topic_key, 0, -1)
 
 -- Get reader's seen bitmask
 local seen = redis.call('GET', reader_key)

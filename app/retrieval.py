@@ -1,5 +1,6 @@
 """Reference lookup for topics outside the bundled catalogue."""
 import hashlib
+import re
 from urllib.parse import quote
 import httpx
 
@@ -10,23 +11,67 @@ def source(url,text):
     return {"url":url,"sha256":hashlib.sha256(text.encode()).hexdigest(),"paragraphs":text.splitlines()}
 
 
+def select_sections(text, max_chars=15000):
+    """Select relevant sections from Wikipedia text, prioritizing early content.
+    
+    Strategy:
+    - Always include intro (before first section header)
+    - Include complete sections until max_chars reached
+    - Skip disambiguation, references, external links, see also
+    """
+    lines = text.split('\n')
+    selected = []
+    char_count = 0
+    in_intro = True
+    skip_sections = {'see also', 'references', 'external links', 'notes', 'further reading'}
+    current_section = 'intro'
+    
+    for line in lines:
+        # Check if this is a section header (Wikipedia uses == Header ==)
+        if line.startswith('=='):
+            in_intro = False
+            # Extract section name
+            section = line.strip('= \t').lower()
+            if any(skip in section for skip in skip_sections):
+                current_section = None  # Skip this section
+                continue
+            current_section = section
+        
+        # Skip lines if we're in a skipped section
+        if current_section is None:
+            continue
+        
+        line_len = len(line) + 1  # +1 for newline
+        if char_count + line_len > max_chars and not in_intro:
+            break
+        
+        selected.append(line)
+        char_count += line_len
+    
+    return '\n'.join(selected)
+
+
 def retrieve(title):
     titles=[title[:1].upper()+title[1:].lower(),title]
     with httpx.Client(headers=HEADERS,timeout=5,follow_redirects=True) as client:
         for name in dict.fromkeys(titles):
             try:
+                # Fetch full text WITHOUT exchars (Wikipedia caps at 1200)
                 r=client.get("https://en.wikipedia.org/w/api.php",params=dict(action="query",format="json",
                     formatversion=2,prop="extracts|pageprops|revisions",redirects=1,explaintext=1,
-                    exchars=20000,rvprop="ids",titles=name))  # Increased from 6500 to 20000
+                    rvprop="ids",titles=name))
                 r.raise_for_status()
                 page=r.json()["query"]["pages"][0]
                 if "disambiguation" in page.get("pageprops",{}):
                     return title,None,"ambiguous: add a description to the topic"
                 if page.get("extract") and page.get("revisions"):
                     url="https://en.wikipedia.org/w/index.php?oldid="+str(page["revisions"][0]["revid"])
-                    # Use up to 20000 chars, selecting by section
-                    extract = page["extract"][:20000]
-                    return page["title"],source(url,extract),"Wikipedia"
+                    # Get full extract and select sections
+                    full_extract = page["extract"]
+                    selected_text = select_sections(full_extract, max_chars=15000)
+                    # Print character counts for verification
+                    print(f"[RETRIEVAL] {page['title']}: {len(full_extract)} chars total, {len(selected_text)} chars selected")
+                    return page["title"],source(url,selected_text),"Wikipedia"
             except (httpx.HTTPError,ValueError,KeyError,IndexError):
                 pass
         try:
