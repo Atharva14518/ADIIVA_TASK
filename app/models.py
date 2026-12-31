@@ -48,6 +48,68 @@ Answer:"""
         return None  # LLM unavailable, fall back to token method
 
 
+def llm_batch_judge(facts, check_type):
+    """Batch judge facts for safety, neutral, fun, or age appropriateness.
+    Returns list of (passed: bool, reason: str) tuples."""
+    try:
+        import groq
+        client = groq.Client(api_key=os.getenv("GROQ_API_KEY"))
+        if not client.api_key:
+            return None
+        
+        prompts = {
+            'safety': """Is this fact safe for children aged 6-12? Answer YES or NO, then explain briefly.
+
+Rules:
+- Educational warnings are safe (e.g., "some mushrooms are poisonous")
+- Dangerous activities described as fun/interesting are unsafe (e.g., "sparklers near face")
+- Nothing sexual, gory, cruel, self-harm, drugs, or alcohol
+- Never makes dangerous things sound fun to try
+
+Fact: {text}
+
+Answer:""",
+            'neutral': """Is this fact neutral (states what people believe, never a belief as fact)? Answer YES or NO, then explain briefly.
+
+Rules:
+- "Many Hindus pray to Ganesha..." = YES (states what people believe)
+- "Ganesha removes obstacles" = NO (states belief as fact)
+- No politics
+
+Fact: {text}
+
+Answer:""",
+            'fun': """Is this fact surprising enough that a 6-12 year old would repeat it to a friend? Answer YES or NO, then explain briefly.
+
+Fact: {text}
+
+Answer:""",
+            'age': """Can a 6-12 year old understand this on first reading? Answer YES or NO, then explain briefly.
+
+Fact: {text}
+
+Answer:"""
+        }
+        
+        results = []
+        for fact in facts:
+            prompt = prompts[check_type].format(text=fact['text'])
+            response = client.chat.completions.create(
+                model="llama-3.1-8b-instant",
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0,
+                max_tokens=50
+            )
+            answer = response.choices[0].message.content.strip()
+            passed = answer.upper().startswith('YES')
+            reason = answer.split('\n', 1)[1].strip() if '\n' in answer else answer
+            results.append((passed, reason))
+        
+        return results
+    except Exception:
+        return None
+
+
 @lru_cache(maxsize=2)
 def load(name):
     folder = ROOT / name

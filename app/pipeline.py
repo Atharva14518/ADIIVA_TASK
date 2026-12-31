@@ -96,14 +96,38 @@ def verify(c, model, editorial=False):
     text = c["text"]
     words = re.findall(r"[A-Za-z]+", text)
     age = 9 if len(words) > 15 or any(len(w) > 9 for w in words) else 6
+    
+    # First apply keyword-based early rejection
+    keyword_safe = not bool(UNSAFE.search(text))
+    keyword_neutral = not bool(NEUTRAL.search(text))
+    
     checks = {
         "clear": bool(text.endswith(('.', '!')) and len(text) <= 140 and len(re.findall(r'[.!?](?:\s|$)', text)) == 1
                       and c['topic'].lower() in text.lower() and not CONTEXT.search(text)),
-        "safe": not bool(UNSAFE.search(text)),
-        "neutral": not bool(NEUTRAL.search(text)),
+        "safe": keyword_safe,  # Will be refined by LLM if passes keyword check
+        "neutral": keyword_neutral,  # Will be refined by LLM if passes keyword check
         "age": len(words) <= 24 and sum(len(w) > 9 for w in words) <= 1,
         "fun": c['interesting'],
     }
+    
+    # Apply LLM judges for safety, neutral, and fun (batch if available)
+    # Only check with LLM if keyword check passed
+    llm_reasons = {}
+    if keyword_safe or keyword_neutral:
+        from .models import llm_batch_judge
+        
+        # Check safety with LLM if keyword check passed
+        if keyword_safe:
+            safety_result = llm_batch_judge([c], 'safety')
+            if safety_result:
+                checks['safe'], llm_reasons['safe'] = safety_result[0]
+        
+        # Check neutral with LLM if keyword check passed
+        if keyword_neutral:
+            neutral_result = llm_batch_judge([c], 'neutral')
+            if neutral_result:
+                checks['neutral'], llm_reasons['neutral'] = neutral_result[0]
+    
     trace = {}
     if c['route'] == 'comparison':
         checks['true'] = proved(c)
@@ -118,7 +142,13 @@ def verify(c, model, editorial=False):
         checks['true'] = trace['entailment'] >= .80
     else:
         checks['true'] = False if c['quote'] not in c['evidence'] else None
+    
     reason = [k for k,v in checks.items() if v is False]
+    # Add LLM reasons to the rejection reasons
+    for check_name in ['safe', 'neutral']:
+        if check_name in reason and check_name in llm_reasons:
+            reason.append(f"{check_name}: {llm_reasons[check_name]}")
+    
     return {**c, "id": identity(c["topic"], c["key"]), "checks": checks, "reasons": reason,
             "decision": "rejected" if reason else "kept", "min_age": age,
             "safety": "standard" if re.search(r'\b(storm|volcano|lava|collision)\w*',text,re.I) else "strict",
