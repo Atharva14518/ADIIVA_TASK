@@ -128,13 +128,34 @@ def verify(c, model, editorial=False):
 
 
 def similar(a, b):
+    """Check if two facts are duplicates using token overlap + LLM judge for borderline cases."""
     if a['id'] == b['id']:
         return True
+    
     def terms(text):
         return {w.rstrip('s') for w in re.findall(r'[a-z0-9]+',text.lower()) if w not in
                 {'the','and','a','an','its','to','from','of','in','is','than','has'}}
-    x,y = terms(a['text']),terms(b['text'])
-    return (len(x & y) / max(1,len(x | y))) >= .70
+    
+    x, y = terms(a['text']), terms(b['text'])
+    token_overlap = len(x & y) / max(1, len(x | y))
+    
+    # Quick rejection for clearly different facts
+    if token_overlap < 0.3:
+        return False
+    
+    # For medium to high overlap, use LLM judge to handle:
+    # - Semantic paraphrases (should be duplicates)
+    # - Reversed comparisons (should NOT be duplicates)
+    # - Changed numbers (should NOT be duplicates)
+    if token_overlap >= 0.3:
+        from .models import llm_duplicate_judge
+        llm_result = llm_duplicate_judge(a['text'], b['text'])
+        if llm_result is not None:
+            return llm_result
+        # Fall back to token threshold if LLM unavailable
+        return token_overlap >= 0.70
+    
+    return False
 
 
 def generate(topic, model, source=None, additional=(), editorial=False):

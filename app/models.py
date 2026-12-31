@@ -14,6 +14,39 @@ PINS = {
 }
 ROOT = Path(os.getenv("MODEL_DIR", ".models"))
 
+# LLM judge for semantic similarity when embeddings are close
+def llm_duplicate_judge(text1, text2):
+    """Use LLM to judge if two facts are semantic duplicates.
+    Returns True if they express the same information."""
+    try:
+        import groq
+        client = groq.Client(api_key=os.getenv("GROQ_API_KEY"))
+        if not client.api_key:
+            return None  # No LLM available
+        
+        prompt = f"""Are these two facts saying the same thing? Answer only YES or NO.
+
+Fact 1: {text1}
+Fact 2: {text2}
+
+Consider:
+- Different numbers mean different facts (three vs eight hearts)
+- Reversed comparisons are different (A>B vs B>A)
+- Paraphrases are the same (have three hearts vs hearts: three of them)
+
+Answer:"""
+        
+        response = client.chat.completions.create(
+            model="llama-3.1-8b-instant",
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            max_tokens=10
+        )
+        answer = response.choices[0].message.content.strip().upper()
+        return 'YES' in answer
+    except Exception:
+        return None  # LLM unavailable, fall back to token method
+
 
 @lru_cache(maxsize=2)
 def load(name):
