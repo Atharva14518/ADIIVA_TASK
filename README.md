@@ -1,5 +1,7 @@
 # Fact Atlas
 
+**[Watch the demo on Loom](https://www.loom.com/share/5234edc9975b4cbf86acba70b10df170)**
+
 Short facts for ages 6–12, with source evidence, rejection reasons and durable reader history.
 
 [Live preview](https://fact-atlas-preview.onrender.com/) · [API docs](https://fact-atlas-preview.onrender.com/docs)
@@ -36,4 +38,4 @@ Python, FastAPI, PostgreSQL, HTTPX and ONNX Runtime; Groq GPT-OSS 20B generates 
 
 Reproduce: `python -m scripts.free_replay`, then `python -m scripts.free_report`. Rebuild the PDF with `python -m scripts.free_documents` (ReportLab required). [PDF source](research/design_source.py) and [embedded OFL fonts](research/fonts) are included.
 
-OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. Record the demo yourself.
+OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. The demo was recorded by the author.
