@@ -1,5 +1,7 @@
 # Fact Atlas
 
+**[Watch the demo on Loom](https://www.loom.com/share/5234edc9975b4cbf86acba70b10df170)**
+
 ![Fact Atlas architecture: how generation, verification and repeat-free fetching work](research/fact_atlas_architecture.png)
 
 Short, source-backed facts for readers aged 6–12. Pick a topic, read a fact, and open its evidence. The catalogue remembers what each reader has seen.
