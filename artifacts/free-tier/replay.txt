@@ -1,1 +1,1 @@
-Offline final-code replay PASS: 10 topics, 178 decisions, 32 kept, zero network calls.
+Offline final-code replay PASS: 10 topics, 54 decisions, 21 kept, zero network calls.

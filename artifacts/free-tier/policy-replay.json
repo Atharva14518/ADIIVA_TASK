@@ -1,57 +1,57 @@
 {
-  "version": "free-batch-2-openai/gpt-oss-20b-openai/gpt-oss-20b",
-  "mode": "Final local gates with original frozen hosted responses",
+  "version": "free-batch-4-atomic-openai/gpt-oss-20b-openai/gpt-oss-20b",
+  "mode": "Recorded provider responses, current local policy",
   "no_network_calls": true,
-  "seconds": 3.2802887500147335,
+  "seconds": 1.4775807919795625,
   "counts": {
     "Venus": {
-      "kept": 9,
-      "rejected": 15,
+      "kept": 4,
+      "rejected": 6,
       "held": 0
     },
     "Octopus": {
-      "kept": 2,
-      "rejected": 14,
+      "kept": 0,
+      "rejected": 3,
       "held": 0
     },
     "Mercury": {
-      "kept": 10,
-      "rejected": 14,
+      "kept": 5,
+      "rejected": 5,
       "held": 0
     },
     "Moon": {
-      "kept": 10,
-      "rejected": 12,
+      "kept": 5,
+      "rejected": 5,
       "held": 0
     },
     "Piano": {
-      "kept": 0,
-      "rejected": 16,
+      "kept": 1,
+      "rejected": 0,
       "held": 0
     },
     "Rainbow": {
-      "kept": 1,
-      "rejected": 18,
+      "kept": 6,
+      "rejected": 0,
       "held": 0
     },
     "Curiosity": {
       "kept": 0,
-      "rejected": 14,
+      "rejected": 1,
       "held": 0
     },
     "Godzilla": {
       "kept": 0,
-      "rejected": 15,
+      "rejected": 10,
       "held": 0
     },
     "Kangaroo": {
       "kept": 0,
-      "rejected": 15,
+      "rejected": 2,
       "held": 0
     },
     "Eiffel Tower": {
       "kept": 0,
-      "rejected": 13,
+      "rejected": 1,
       "held": 0
     }
   }

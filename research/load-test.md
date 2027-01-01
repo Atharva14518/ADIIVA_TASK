@@ -5,26 +5,26 @@ The optimized local prototype meets the offered 2,000-fetches/sec and server-p99
 | Final sustained run | Measured result |
 |---|---:|
 | Offered rate / duration | 2,000 requests/sec / 60 sec |
-| Completed / achieved rate | 120,000 / 1,999.84 requests/sec |
+| Completed / achieved rate | 120,000 / 1,999.91 requests/sec |
 | Nonempty responses | 120,000 |
 | HTTP/client errors | 0 |
 | Repeated fact IDs to a reader | 0 |
-| Server application p99 | 25.269 ms |
-| Client p99, including connection queue | 158.688 ms |
-| Client p99 from scheduled arrival | 206.496 ms |
-| Generator dispatch-lag p99 | 54.227 ms |
-| Recurring readers | 30,000, four fetches each |
+| Server application p99 | 10.796 ms |
+| Client p99, including connection queue | 18.567 ms |
+| Client p99 from scheduled arrival | 20.749 ms |
+| Generator dispatch-lag p99 | 2.372 ms |
+| Recurring readers | 60,000, two fetches each |
 | Durable history independently verified | 120,000 new rows |
 
 Hardware: Apple M2, 8 GB RAM, eight logical CPUs, macOS; PostgreSQL 15.17 on the same host as the API and generator. Four Uvicorn workers, uvloop, httptools, eight PostgreSQL pool connections per worker, access logs off, HTTP keep-alive 120 seconds. PostgreSQL fsync and synchronous_commit remained on. The client used 64 persistent connections and a bounded 1,024-request backlog; dropped attempts would count as errors.
 
-The catalogue contains 32 real retained facts. The load uses Venus, Moon and Mercury with the strict 9–12 filter, so each reader's four visits remain below exhaustion. It started with 331,424 history rows and ended with 451,424. This is a warm, small-catalogue workload after a probe, not a demonstration of 50M facts, 1M topics or 5M readers. Network latency from Render and full-scale capacity remain untested. Client and generator lag are reported alongside server timing; they are not included in the server-only target.
+The catalogue contains 21 real retained facts. The load uses Venus, Moon and Mercury with the strict 9–12 filter, so each reader's two visits remain below exhaustion. It started with 451,424 historical background rows copied from the earlier benchmark and ended with 571,424. The copied rows provide background index data, not additional deliveries in this test. All 120,000 new rows and 60,000 readers were independently counted. This is a warm, small-catalogue workload, not a demonstration of 50M facts, 1M topics or 5M readers. Network latency from Render and full-scale capacity remain untested. Client and generator lag are reported alongside server timing; they are not included in the server-only target.
 
 ## What changed
 
 The synchronous fetch handler keeps blocking topic lookup and PostgreSQL work off the async event loop. PostgreSQL claims use the existing atomic SQL function to combine reader locking, selection and history insertion in one database call. ML imports are deferred until inference, reducing unnecessary serving-worker imports. The SQLite fallback and verification rules are unchanged.
 
-The single-worker baseline and intermediate configurations failed; a short pass was followed by a failed sustained run. Every trial is retained in `artifacts/free-tier/load-trials`. The final candidate additionally passed real PostgreSQL checks for concurrent claims, exhaustion, safety/age filters and retained withdrawal reasons on a throwaway schema.
+The single-worker baseline and intermediate configurations failed; a short pass was followed by a failed sustained run. Earlier trials are retained in `artifacts/free-tier/load-trials`; the former 32-fact passing result is archived under `baseline-v2`. The current run uses the new 21-fact quality cohort, with a fresh reader prefix and two visits per reader to avoid exhaustion. A sandbox-blocked client was stopped before the real run; it delivered no claims. The final candidate additionally passed real PostgreSQL checks for concurrent claims, exhaustion, safety/age filters and retained withdrawal reasons on a throwaway schema.
 
 ## Reproduce
 
@@ -43,7 +43,7 @@ In another terminal:
 
 ```sh
 BASE_URL=http://127.0.0.1:7883 RATE=2000 DURATION_SECONDS=60 \
-READERS=30000 CONNECTIONS=64 OUTPUT=/tmp/adiiva-load-result.json \
+READERS=60000 CONNECTIONS=64 OUTPUT=/tmp/adiiva-load-result.json \
 node scripts/load_target.mjs
 ```
 

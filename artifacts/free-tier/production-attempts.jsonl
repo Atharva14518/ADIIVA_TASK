@@ -1,0 +1,10 @@
+{"lumenRef": "K7-heron", "topic": "Venus", "seconds": 12.418349125015084, "status": "complete", "counts": {"kept": 4, "rejected": 6, "held": 0}, "generation_usage_ids": [1]}
+{"lumenRef": "K7-heron", "topic": "Octopus", "seconds": 8.538050708011724, "status": "complete", "counts": {"kept": 0, "rejected": 3, "held": 0}, "generation_usage_ids": [3]}
+{"lumenRef": "K7-heron", "topic": "Rainbow", "seconds": 20.81460691598477, "status": "complete", "counts": {"kept": 6, "rejected": 0, "held": 0}, "generation_usage_ids": [4]}
+{"lumenRef": "K7-heron", "topic": "Mercury", "seconds": 12.611920708004618, "status": "complete", "counts": {"kept": 5, "rejected": 5, "held": 0}, "generation_usage_ids": [11]}
+{"lumenRef": "K7-heron", "topic": "Moon", "seconds": 19.534118416020647, "status": "complete", "counts": {"kept": 5, "rejected": 5, "held": 0}, "generation_usage_ids": [13]}
+{"lumenRef": "K7-heron", "topic": "Piano", "seconds": 18.84450137501699, "status": "complete", "counts": {"kept": 1, "rejected": 0, "held": 0}, "generation_usage_ids": [15]}
+{"lumenRef": "K7-heron", "topic": "Curiosity", "seconds": 10.049079084012192, "status": "complete", "counts": {"kept": 0, "rejected": 1, "held": 0}, "generation_usage_ids": [17]}
+{"lumenRef": "K7-heron", "topic": "Godzilla", "seconds": 20.42782970800181, "status": "complete", "counts": {"kept": 0, "rejected": 10, "held": 0}, "generation_usage_ids": [18]}
+{"lumenRef": "K7-heron", "topic": "Kangaroo", "seconds": 19.990257500001462, "status": "complete", "counts": {"kept": 0, "rejected": 2, "held": 0}, "generation_usage_ids": [20]}
+{"lumenRef": "K7-heron", "topic": "Eiffel Tower", "seconds": 9.494759958004579, "status": "complete", "counts": {"kept": 0, "rejected": 1, "held": 0}, "generation_usage_ids": [22]}

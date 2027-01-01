@@ -25,7 +25,7 @@ class Catalogue(unittest.TestCase):
         assemble=patch("app.batched.assemble",side_effect=lambda topic,source:(list(numeric(topic)),"ok"))
         assemble.start();self.addCleanup(assemble.stop)
         def vote(prompt,payload,*args,**kwargs):
-            return {"votes":[dict(n=r["n"],**{f:True for f in FIELDS}) for r in payload["candidates"]]},0,None,"ok"
+            return {"votes":[dict(n=r["n"],group=r["n"],contrast="Ordinary expectation differs from the stated comparison",**{f:True for f in FIELDS}) for r in payload["candidates"]]},0,None,"ok"
         judge=patch("app.batched.model_json",side_effect=vote)
         judge.start();self.addCleanup(judge.stop)
         self.client=TestClient(app).__enter__()

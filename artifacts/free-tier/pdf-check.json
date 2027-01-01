@@ -1,14 +1,12 @@
 {
   "pages": 4,
-  "paper": "A4",
-  "minimum_body_and_diagram_font_pt": 10.5,
-  "embedded_fonts": [
-    "/AAAAAA+Inter-Regular",
-    "/AAAAAA+JetBrainsMono-Regular",
-    "/AAAAAA+SourceSerif4Roman-Regular"
-  ],
-  "rendered_all_pages": true,
+  "a4": true,
+  "fonts_embedded": {
+    "/AAAAAA+Inter-Regular": true,
+    "/AAAAAA+SourceSerif4Roman-Regular": true,
+    "/AAAAAA+JetBrainsMono-Regular": true
+  },
+  "body_pt": 10.5,
   "vector_diagrams": true,
-  "load_metrics_updated": true,
-  "throughput_quota_explained": true
+  "rendered_all_pages": true
 }

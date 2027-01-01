@@ -79,30 +79,30 @@ def page(n,kicker,title):
     y=H-62;heading(title,34 if n==1 else 26,13)
 
 page(1,'PART 1  /  GENERATE AND VERIFY','Fact Atlas')
-p('Live: <link href="https://fact-atlas-preview.onrender.com/" color="#153a60">fact-atlas-preview.onrender.com</link>',4)
+p('Live: <link href="https://fact-atlas-preview.onrender.com/" color="#153a60">fact-atlas-preview.onrender.com</link> (previous release)',4)
 p('Repo: <link href="https://github.com/Atharva14518/ADIIVA_TASK/tree/free-tier-submission" color="#153a60">github.com/Atharva14518/ADIIVA_TASK</link> · branch free-tier-submission',12)
 p('Turn a topic into short, source-backed facts for ages 6–12.<br/>Verify in one batch; retain evidence, rejects and resumable holds.<br/>Serve unseen facts through PostgreSQL with durable reader history.',12)
 table(['Final measured result','What it establishes'],[
     [f"{S['kept']} kept / {S['candidates']} candidates / {S['topics']} topics",'Zero held; five topics produced no facts.'],
-    [f"Precision {S['supported_safe']}/{S['audited_kept']} supported + safe",f"All checks {S['all_checks_kept']}/{S['kept']}; recall {S['recall']:.0%}. Model-judged, not ground truth."],
+    [f"Precision {S['supported_safe']}/{S['audited_kept']} supported + safe",f"All checks {S['all_checks_kept']}/{S['kept']} ({S['all_checks_kept']/S['kept']:.0%}); four interest misses. Recall {S['recall']:.1%}; model-judged."],
     [f"USD {S['usd_per_1000_kept']:.3f} / 1,000 kept",f"Nominal usage; electricity unmetered. {S['kept_per_minute']:.2f} kept/min; target 69.44/min missed."],
     [f"Server p99 {S['load']['server_p99_ms']:.2f} ms",f"{S['load']['rate']:,}/sec, {S['load']['total']:,} requests, {S['load']['workers']} workers; {S['load']['errors']} errors, {S['load']['duplicate_deliveries']} repeats. Local prototype; Render untested."]
 ],[205,WIDTH-205])
 heading('Evidence before publication')
 gap=16;bw=(WIDTH-2*gap)/3;bh=52;top=y;xs=[M+i*(bw+gap) for i in range(3)]
-for x,label in zip(xs,['Resolve topic<br/>Load source','20B generation<br/>+ code extraction','20B batch judge<br/>All seven checks']):box(x,top,bw,bh,label)
+for x,label in zip(xs,['Resolve topic<br/>Load source','20B drafting<br/>One idea per fact','Free prechecks<br/>Quote / format / interest']):box(x,top,bw,bh,label)
 for i in range(2):arrow(xs[i]+bw,top-bh/2,xs[i+1],top-bh/2)
 low=top-bh-24
-for x,label in zip(xs,['PostgreSQL<br/>Facts + audit trail','Keep / reject / hold<br/>At most 10 kept','Code + DeBERTa<br/>Semantic / safety gates']):box(x,low,bw,bh,label)
+for x,label in zip(xs,['PostgreSQL<br/>Facts + audit trail','Local NLI + duplicates<br/>Keep / reject / hold','20B batch judge<br/>Seven checks + groups']):box(x,low,bw,bh,label)
 arrow(xs[2]+bw/2,top-bh,xs[2]+bw/2,low)
 for i in (2,1):arrow(xs[i],low-bh/2,xs[i-1]+bw,low-bh/2)
 y=low-bh-13
-p('A failed or malformed judge holds candidates. Exact quotes, typed comparisons and local checks constrain what can be kept.',8)
+p('Failed or malformed judges hold candidates. Exact quotes, an interest explanation, group deduplication and local NLI constrain acceptance.',8)
 p('Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.',8)
 p(f"Offline replay reproduced all {S['candidates']} decisions with HTTP disabled. OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled.",0)
 
 page(2,'PART 2  /  STORE AND FETCH','A catalogue with memory')
-p('No hosted model or source request occurs during a fetch. The deployed serving path uses PostgreSQL; Redis is not used.',14)
+p('No hosted model or source request occurs during a fetch. Serving uses PostgreSQL; Redis is not used. The public preview still runs the previous release; this quality cohort needs a fresh schema.',14)
 top=y;bh=68;gap=16;widths=[112,WIDTH-224-2*gap,112];xs=[M,M+112+gap,W-M-112]
 for x,bw,label in zip(xs,widths,['Reader + topic<br/>Age / safety / limit','SQL claim function<br/>Lock → select unseen<br/>Insert history → commit','Fact IDs + text<br/>Evidence via /audit']):box(x,top,bw,bh,label)
 arrow(xs[0]+widths[0],top-bh/2,xs[1],top-bh/2);arrow(xs[1]+widths[1],top-bh/2,xs[2],top-bh/2)
@@ -129,25 +129,25 @@ p('X-Catalogue-Tide: ebb',0,MONO)
 page(3,'DECISIONS  /  CONSEQUENCES','Ballast and Drift')
 p('The prototype favors inspectable decisions and recoverable work. These choices leave visible limitations.',12)
 table(['Trade-off','What we chose','What it costs us'],[
-    ['Evidence vs coverage','Extract stored passages; verify quote occurrence and typed comparisons.','Sources can be wrong or inaccessible. Some topics yield nothing. Exact quotation alone does not establish truth.'],
-    ['Cost vs independence','20B generates and judges in a batch. Separate 120B grades the frozen candidates offline.','The online model can repeat its own errors. Offline labels remain model judgments, including subjective interest and novelty.'],
-    ['Novelty vs recall','MiniLM shortlists related claims; DeBERTa rejects entailment or substantial containment.','Related facts may be over-rejected; subtle paraphrases missed. Thresholds are heuristics, not a validated duplicate classifier.'],
+    ['Evidence vs coverage','Draft one sourced surprise at a time; verify exact quote occurrence and qualifiers.','Sources can be wrong or inaccessible. Some topics yield nothing. Exact quotation alone does not establish truth.'],
+    ['Cost vs independence','20B generates and judges in a batch. Separate 120B grades the frozen candidates offline.','Correlated errors remain. Offline judgments still fail four of 21 kept facts on interest; the all-checks target is unmet.'],
+    ['Novelty vs recall','Judge information groups publish once. MiniLM shortlists; DeBERTa checks entailment or containment.','Related facts may be over-rejected; subtle paraphrases missed. Thresholds are heuristics, not a validated duplicate classifier.'],
     ['Safety vs breadth','Baseline safety is mandatory. Strict additionally excludes sensitive themes; neither mode relaxes harmful-content checks.','Fewer strict results and keyword-based over-exclusion. Independent child-safety validation is still needed.'],
     ['Consistency vs speed','Commit reader history before responding; claims and withdrawals use PostgreSQL.','Locks add work. Lost responses still consume facts. Large-catalogue capacity and public-host peak load remain untested.'],
     ['Free tier vs availability','Save progress and hold on quota or malformed responses. Use free Render services.','Cold starts and provider waits remain. The free DB expires Jan 29, 2027. Daily model quotas limit generation (below).']
 ],[102,193,WIDTH-295])
 heading('Generation throughput: free-tier ceiling')
 p(f"Live Groq headers confirmed {T['actual_requests_per_day']} requests/day and {T['actual_tokens_per_minute']:,} tokens/minute. Two calls/topic and at most 10 kept facts give a best-case ceiling of {T['quota_ceiling_kept_per_day_at_perfect_yield']:,}/day, assuming perfect yield and no retries. The 100,000/day target needs at least {T['minimum_daily_calls_current_pipeline']:,} calls/day. More workers cannot remove this quota.",7)
-p(f"Fresh Mars probe: {T['new_kept']} new pipeline-kept fact in {T['seconds']:.2f} seconds, using two fresh API calls. This single-topic observation is not a sustained daily benchmark or an independent quality audit. <link href=\"https://console.groq.com/docs/rate-limits\" color=\"#153a60\">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).",0)
+p('Quota headers came from the prior-policy Mars probe on the same account, not a new quality-throughput measurement. <link href="https://console.groq.com/docs/rate-limits" color="#153a60">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).',0)
 
 page(4,'EVALUATION  /  ESTIMATED GROWTH','Evidence and the next scale')
-p('Same frozen sources and generator prompt; fixed first-two samples per successful topic. Values below are measured. The 120B evaluator also grades its own model’s output, introducing bias.',8)
+p('Three fixed topic sources, same prompt; first two emitted candidates per model/topic. Values below are measured. The 120B evaluator also grades its own model’s output, introducing bias.',8)
 rows=[]
 for name,b in S['benchmark'].items():
     label={'openai/gpt-oss-20b':'GPT-OSS 20B','openai/gpt-oss-120b':'GPT-OSS 120B','qwen/qwen3.8-27b':'Qwen 3.8 27B'}[name]
     rows.append([label,f"{b['checks']['supported']}/{b['judged_sample']}",f"{b['all_checks']}/{b['judged_sample']}",f"${b['usd']:.4f}",f"{b['provider_seconds']:.2f}s"])
 table(['Generator','Supported','All checks','Usage','Inference'],rows,[145,87,88,86,WIDTH-406])
-p('20B remains the low-cost production choice. Qwen completed eight topics; the others ten. Inference excludes quota waits; this table’s costs cover generation only.',8)
+p('All three completed three topics; Qwen retried one 429. 20B costs least in this small sample. Inference excludes waits; costs cover generation only. Three judges were not rebenchmarked.',8)
 heading('Scaling plan — proposed, not demonstrated',16,8)
 p('50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.',6)
 p('5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.',8)
@@ -162,7 +162,7 @@ table(['Assumption / budget item','Estimate'],[
 ],[WIDTH-100,100])
 p('Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. This budget requires higher API quotas; full-scale capacity is unproven.',6)
 p('Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.',8)
-p('Known failures / next steps: improve interest, novelty, 50% model-judged recall, sparse topics and ambiguity. Then validate safety, sources, load and failover; migrate the free DB before expiry.',0)
+p('Known failures / next steps: four interest misses, 65.4% model-judged recall and sparse topics. Benchmark three judges; validate safety, full-size load and failover; deploy the quality release in a fresh schema before the free DB expires.',0)
 C.save()
 (ROOT/'design.md').write_text('# Fact Atlas design\n\n'+'\n\n'.join(source)+'\n')
 print('Rendered four explicit A4 pages; embedded fonts; body and labels >=10.5pt.')

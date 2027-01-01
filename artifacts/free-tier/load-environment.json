@@ -6,11 +6,11 @@
   "postgres": "15.17 (Homebrew)",
   "synchronous_commit": "on",
   "fsync": "on",
-  "catalogue_facts": 32,
-  "total_history_rows_after": 451424,
-  "history_rows_before": 331424,
+  "catalogue_facts": 21,
+  "total_history_rows_after": 571424,
+  "history_rows_before": 451424,
   "persisted_test_history": 120000,
-  "persisted_test_readers": 30000,
+  "persisted_test_readers": 60000,
   "workers": 4,
   "worker_pool_max": 8,
   "loop": "uvloop",
@@ -19,5 +19,6 @@
   "keepalive_seconds": 120,
   "connections": 64,
   "client_server_same_host": true,
-  "public_render_tested": false
+  "public_render_tested": false,
+  "background_history_note": "451424 historical index rows copied from prior local benchmark; not new deliveries in this run"
 }

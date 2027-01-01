@@ -1,36 +1,35 @@
 # Fact Atlas
 
-Short facts for ages 6–12, with evidence, rejection reasons and reader history.
+Short facts for ages 6–12, with source evidence, rejection reasons and durable reader history.
 
-**[Live reader](https://fact-atlas-preview.onrender.com/) · [API docs](https://fact-atlas-preview.onrender.com/docs)**
+[Live preview](https://fact-atlas-preview.onrender.com/) · [API docs](https://fact-atlas-preview.onrender.com/docs)
+
+The preview runs the previous release. The quality update below is tested locally; deploy it in a **fresh database schema** to preserve existing reader histories.
 
 ## Run
 
-Set GROQ_API_KEY in your shell, then run:
+Set `GROQ_API_KEY` in your shell, then:
 
 ```sh
-docker compose up --build
+docker compose -p fact-atlas-quality up --build
 ```
 
-Open http://localhost:7860. Compose starts PostgreSQL and seeds the measured catalogue. New topics use two hosted calls: generation and batch verification. Rate-limited facts are held; progress is saved for retry.
+Open http://localhost:7860. PostgreSQL starts and imports the measured catalogue. New topics use source retrieval, atomic fact generation, free prechecks and batch verification. Failed judges hold facts for retry. Reruns preserve history and withdrawals; startup refuses to mix different policies.
 
-## Submission files
+## Results
 
-- [Four-page design note](research/design.pdf)
-- [Ten-topic JSONL](artifacts/free-tier/samples.jsonl)
-- [Measured evaluation and three-model benchmark](research/free-tier.md)
-- [Exact demo commands](research/demo-commands.md)
+- **21 kept / 54 candidates / 10 topics**; independent model judged **21/21 supported and safe**, **17/21 passing all seven checks**. Four interest misses remain; recall **65.4%** within this candidate pool.
+- Nominal production model cost: **$0.315/1,000 kept**, including rejects and verification. Electricity/hardware unmetered.
+- Local PostgreSQL: **10.80 ms server p99 at 2,000 offered fetches/sec**; 120,000 nonempty responses, zero errors or repeated IDs. [Workload and raw evidence](research/load-test.md).
 
-Runtime tools are Python, FastAPI, PostgreSQL, HTTPX, ONNX Runtime, DeBERTa and Groq GPT-OSS 20B. GPT-OSS 120B performs offline evaluation. Qwen 3.8 27B is a benchmark comparison.
+[Four-page design](research/design.pdf) · [Ten-topic JSONL](artifacts/free-tier/samples.jsonl) · [Evaluation + benchmark](research/free-tier.md) · [Demo commands](research/demo-commands.md)
 
-MiniLM plus DeBERTa detects overlapping claims. Both safety modes require a safety pass; strict additionally excludes sensitive themes. Homepage suggestions come from eligible stored facts.
+## Limits and tools
 
-Final results: **32 kept / 178 candidates**, model-judged support and safety **32/32**, all checks **9/32**, recall **50%**. Nominal model cost **$0.276/1,000 kept**. Local PostgreSQL: **25.27 ms server p99 at 2,000 offered requests/sec**, four API workers, 120,000 nonempty responses, zero errors or repeats. [Load-test scope and commands](research/load-test.md). Public Render capacity and full production scale remain unproven.
+Five topics produced no facts. Interest, recall, a current three-judge comparison, full-scale capacity and public-host load remain gaps. Free Groq quota blocks 100,000 kept/day. The hosted database expires **January 29, 2027**. No paid services were added.
 
-## Limits
+Python, FastAPI, PostgreSQL, HTTPX and ONNX Runtime; Groq GPT-OSS 20B generates and verifies. MiniLM + DeBERTa detect overlap; DeBERTa also vetoes contradictions. GPT-OSS 120B evaluates offline; Qwen 3.8 27B is a benchmark model. Standard and strict both require a safety pass; strict also excludes sensitive themes. Homepage suggestions use eligible stored facts.
 
-Automated checks can miss errors, ordinary facts and duplicates. Some topics return nothing. Free-provider quotas cause waiting. The measured prototype does not establish production-scale performance. The free hosted database expires January 29, 2027.
+Reproduce: `python -m scripts.free_replay`, then `python -m scripts.free_report`. Rebuild the PDF with `python -m scripts.free_documents` (ReportLab required). [PDF source](research/design_source.py) and [embedded OFL fonts](research/fonts) are included.
 
-PDF source: [design_source.py](research/design_source.py); embedded fonts and OFL licenses: [fonts](research/fonts). Rebuild with `python -m scripts.free_documents` (ReportLab required).
-
-OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation.
+OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled. Record the demo yourself.

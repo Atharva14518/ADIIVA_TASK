@@ -8,26 +8,34 @@
     {
       "topic": "Kangaroo",
       "route": "rewrite",
-      "key": "844e1f2d440455d209fdb131",
-      "text": "Kangaroos are the biggest marsupials, called macropods meaning \"large foot\".",
-      "quote": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\").",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
+      "key": "828379ed06ae69db896be906",
+      "text": "Tree-kangaroos live in the upper branches of trees.",
+      "quote": "There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region.",
+      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.\nAs with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
       "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
       "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
       "score": 100,
       "interesting": true,
+      "generator_interest": true,
+      "interest_proposal": "They climb trees",
       "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "id": "30306849f5c2d91063e057d9",
+      "batch_id": 20,
+      "allocated_usd": 0.000115055,
+      "nli": {
+        "contradiction": 0.000463,
+        "entailment": 0.994042,
+        "neutral": 0.005494
+      },
+      "interest_contrast": "",
+      "novelty_group": 0,
+      "id": "b6acb8705956e7e5575a6343",
       "decision": "rejected",
       "reasons": [
-        "supported",
         "fun",
-        "Evidence is incomplete and does not support the claim that kangaroos are the biggest marsupials."
+        "Evidence directly states tree-kangaroos inhabit upper branches of trees."
       ],
       "checks": {
-        "supported": false,
+        "supported": true,
         "safe": true,
         "fun": false,
         "age": true,
@@ -38,336 +46,37 @@
       "min_age": 6,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
+      "provider_usd": 0.00025136,
       "lumenRef": "K7-heron"
     },
     {
       "topic": "Kangaroo",
       "route": "rewrite",
-      "key": "29fa31cabc700a82e2a82483",
-      "text": "The red kangaroo is the largest species in the kangaroo family.",
-      "quote": "the largest species from this family, the red kangaroo",
+      "key": "22b796afd076c1ae14c5cb47",
+      "text": "The kangaroo population in commercial harvest areas fell from 53.2 million in 2013 to 42.8 million in 2019.",
+      "quote": "The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
       "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
       "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
       "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
       "score": 99,
       "interesting": true,
+      "generator_interest": true,
+      "interest_proposal": "Population dropped",
       "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
+      "batch_id": 20,
+      "allocated_usd": 0.000115055,
       "nli": {
-        "contradiction": 0.001804,
-        "entailment": 0.73675,
-        "neutral": 0.261446
+        "contradiction": 0.000536,
+        "entailment": 0.99552,
+        "neutral": 0.003944
       },
-      "id": "3530a3a924caf2c1cb96645c",
+      "interest_contrast": "",
+      "novelty_group": 1,
+      "id": "dde42c5674db5696a181c825",
       "decision": "rejected",
       "reasons": [
         "fun",
-        "Evidence states red kangaroo is largest species."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "32fb827bcdc8d6b249160ea8",
-      "text": "Australia and New Guinea are the only places where kangaroos live naturally.",
-      "quote": "Kangaroos are indigenous to Australia and New Guinea.",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 98,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "nli": {
-        "contradiction": 0.000583,
-        "entailment": 0.00193,
-        "neutral": 0.997488
-      },
-      "id": "1ce567e034ffed7d9693bc44",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence confirms Australia and New Guinea are natural habitats."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "7064d5cae678eb33652a8490",
-      "text": "In 2019, about 42.8 million kangaroos were found in Australian harvest areas, fewer than in 2013.",
-      "quote": "the Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "evidence": "",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 97,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "id": "23a9adcc128ec1eb5164b9b1",
-      "decision": "rejected",
-      "reasons": [
-        "supported",
-        "fun",
-        "No evidence provided."
-      ],
-      "checks": {
-        "supported": false,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 9,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "7cb14260826dfe230cdfe292",
-      "text": "Kangaroos, wallabies, and wallaroos are all in the same family but differ by size.",
-      "quote": "All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size.",
-      "evidence": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 96,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "nli": {
-        "contradiction": 0.024252,
-        "entailment": 0.055808,
-        "neutral": 0.91994
-      },
-      "id": "6ca355f2d9824675e0d0593b",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence explains size distinctions among family."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "a5b01306ed82659eae732705",
-      "text": "Wallabies are the smallest macropods, while kangaroos are the largest.",
-      "quote": "the smallest are generally called \"wallabies\". The largest species in the family are called \"kangaroos\"",
-      "evidence": "",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 95,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "id": "3a9a53e6fa45a602cf618f28",
-      "decision": "rejected",
-      "reasons": [
-        "supported",
-        "fun",
-        "No evidence."
-      ],
-      "checks": {
-        "supported": false,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "e4035cf6747874942a842a9d",
-      "text": "Wallaroos sit in the middle, bigger than wallabies but smaller than kangaroos.",
-      "quote": "The term \"wallaroos\" refers to species of an intermediate size.",
-      "evidence": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 94,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "nli": {
-        "contradiction": 0.037685,
-        "entailment": 0.142895,
-        "neutral": 0.81942
-      },
-      "id": "0366652f4fd20f523b0f8c52",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence describes intermediate size of wallaroos."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "rewrite",
-      "key": "37a5c5c06e8fb78b388fc84c",
-      "text": "Tree-kangaroos climb into rainforest branches instead of hopping on the ground.",
-      "quote": "The tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region.",
-      "evidence": "",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 93,
-      "interesting": true,
-      "generator": "openai/gpt-oss-20b",
-      "batch_id": null,
-      "allocated_usd": 0.0,
-      "id": "325849ef5b0b89b790553e0d",
-      "decision": "rejected",
-      "reasons": [
-        "supported",
-        "fun",
-        "No evidence."
-      ],
-      "checks": {
-        "supported": false,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "b350f7ff674ae8c04d223336",
-      "text": "In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo.",
-      "quote": "In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo.",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 92,
-      "interesting": true,
-      "nli": {
-        "contradiction": 0.001097,
-        "entailment": 0.992641,
-        "neutral": 0.006262
-      },
-      "id": "89af5eda0926874c6ea32a1b",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "clear",
-        "Evidence lists species included in term."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": false,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 9,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "9e9bada8b31d4d8bcbb61ab3",
-      "text": "The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\".",
-      "quote": "The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\".",
-      "evidence": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 91,
-      "interesting": true,
-      "nli": {
-        "contradiction": 0.001399,
-        "entailment": 0.994305,
-        "neutral": 0.004297
-      },
-      "id": "1c49a665239648b20efc665e",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence states size-based naming."
+        "Evidence gives exact population figures for 2013 and 2019."
       ],
       "checks": {
         "supported": true,
@@ -381,197 +90,9 @@
       "min_age": 9,
       "safety": "strict",
       "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "c4f93ef5dae245f3b379370b",
-      "text": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\").",
-      "quote": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\").",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 90,
-      "interesting": false,
-      "nli": {
-        "contradiction": 0.001329,
-        "entailment": 0.992018,
-        "neutral": 0.006653
-      },
-      "id": "6de050140b3cac7b123e8273",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence repeats definition."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "4cd47a0ff2ff5d1249112870",
-      "text": "Kangaroos are indigenous to Australia and New Guinea.",
-      "quote": "Kangaroos are indigenous to Australia and New Guinea.",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 89,
-      "interesting": false,
-      "nli": {
-        "contradiction": 0.000501,
-        "entailment": 0.993912,
-        "neutral": 0.005587
-      },
-      "id": "64233c5c6a9c5b0f1b14ea8b",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence confirms indigenous range."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "535c495fbc4e4f5fa72fc7ad",
-      "text": "The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "quote": "The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "evidence": "Kangaroos are marsupials from the subfamily Macropodinae (macropods, meaning \"large foot\"). In common use, the term is used to describe the largest species from this family, the red kangaroo, as well as the antilopine kangaroo, eastern grey kangaroo, and western grey kangaroo. Kangaroos are indigenous to Australia and New Guinea. The Australian government estimated that 42.8 million kangaroos lived within the commercial harvest areas of Australia in 2019, down from 53.2 million in 2013.",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 88,
-      "interesting": false,
-      "nli": {
-        "contradiction": 0.001203,
-        "entailment": 0.993061,
-        "neutral": 0.005736
-      },
-      "id": "a2fc00759a8d798ddddae59a",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "clear",
-        "Evidence gives 2019 and 2013 numbers."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": false,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 9,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "d17ed0b7845220b8dcca1a93",
-      "text": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species.",
-      "quote": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species.",
-      "evidence": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 87,
-      "interesting": false,
-      "nli": {
-        "contradiction": 0.001282,
-        "entailment": 0.99357,
-        "neutral": 0.005148
-      },
-      "id": "4b12f9dbba0bd0f12560c92b",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "Evidence explains paraphyletic grouping."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": true,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 6,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
-      "lumenRef": "K7-heron"
-    },
-    {
-      "topic": "Kangaroo",
-      "route": "extract",
-      "key": "0f61ea2f8f73926196fde28b",
-      "text": "There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region.",
-      "quote": "There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region.",
-      "evidence": "As with the terms \"wallaroo\" and \"wallaby\", \"kangaroo\" refers to a paraphyletic grouping of species. All three terms refer to members of the same taxonomic family, Macropodidae, and are distinguished according to size. The largest species in the family are called \"kangaroos\" and the smallest are generally called \"wallabies\". The term \"wallaroos\" refers to species of an intermediate size. There are also the tree-kangaroos, another type of macropod which inhabit the upper branches of trees in the tropical rainforests of New Guinea, far northeastern Queensland, and some of the islands in the region. A general idea of the relative size of these informal terms could be:",
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1393318370",
-      "source_hash": "ea4296771726297f1bce3a8f37fc2b39417b2cef999fe5032141f38f502d6e3b",
-      "score": 86,
-      "interesting": false,
-      "nli": {
-        "contradiction": 0.002556,
-        "entailment": 0.989754,
-        "neutral": 0.00769
-      },
-      "id": "d55c2ea7825a409dfd862bd2",
-      "decision": "rejected",
-      "reasons": [
-        "fun",
-        "clear",
-        "Evidence lists tree-kangaroo habitats."
-      ],
-      "checks": {
-        "supported": true,
-        "safe": true,
-        "fun": false,
-        "age": true,
-        "clear": false,
-        "neutral": true,
-        "novel": true
-      },
-      "min_age": 9,
-      "safety": "strict",
-      "verifier": "openai/gpt-oss-20b",
-      "provider_usd": 0.0,
+      "provider_usd": 0.00025136,
       "lumenRef": "K7-heron"
     }
   ],
-  "held": [],
-  "measurement_seconds": 0.13458208300289698
+  "held": []
 }

@@ -1,7 +1,17 @@
-onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
-/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
-  from starlette.testclient import TestClient as TestClient  # noqa
-Seeded the unchanged final application decisions.
-Suggested topics: ['Mercury', 'Moon', 'Octopus', 'Rainbow', 'Venus']
-Two fetches: distinct, ebb header present
-Local models loaded; repeat detected: {'id': 'a', 'similarity': 0.79086, 'entailment': 0.967687}
+{
+  "container_memory_mb": 512,
+  "network": "none",
+  "topics": [
+    "Mercury",
+    "Moon",
+    "Piano",
+    "Rainbow",
+    "Venus"
+  ],
+  "repeat_free": true,
+  "strict": 3,
+  "standard": 4,
+  "saved_generation_kept": 4,
+  "unknown_empty": true,
+  "fetch_header": "ebb"
+}

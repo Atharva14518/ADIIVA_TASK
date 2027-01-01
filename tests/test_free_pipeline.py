@@ -72,7 +72,7 @@ class FreePipeline(unittest.TestCase):
                "Venus is a place to try melting lead at home."]
         candidates=[dict(topic="Venus",key=str(i),text=t,quote=t,evidence=t,route="extract")
                     for i,t in enumerate(texts)]
-        votes=[dict(n=i,**{f:True for f in FIELDS}) for i in range(3)]
+        votes=[dict(n=i,group=i,contrast="Ordinary expectation differs from the stated fact",**{f:True for f in FIELDS}) for i in range(3)]
         votes[2]["safe"]=False
         with patch("app.batched.model_json",return_value=({"votes":votes},0,None,"ok")), \
              patch("app.batched.infer",return_value={"contradiction":0}), \

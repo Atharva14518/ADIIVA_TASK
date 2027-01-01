@@ -8,12 +8,13 @@ from unittest.mock import patch
 from dotenv import load_dotenv
 from app import store
 from app.provider import request_json,RATES
-from app.expansion import PROMPT
+from app.expansion import PROMPT,valid_generation
 from app.batched import RUBRIC,FIELDS
 from scripts.submission_eval import TOPICS
 
 ROOT=Path("artifacts/free-tier")
 MODELS=list(RATES)
+BENCH_TOPICS=TOPICS[:3]  # Fixed order, chosen before new benchmark outcomes.
 
 
 def save_line(name,row):
@@ -38,18 +39,20 @@ def judge(topic,rows,purpose):
 def benchmark():
     sources=json.loads(Path("artifacts/free-tier/sources.json").read_text())
     done={(r["topic"],r["model"]) for r in read("benchmark.jsonl") if r["status"]=="ok"}
-    for topic in TOPICS:
+    for topic in BENCH_TOPICS:
         for model in MODELS:
             if (topic,model) in done:continue
             s=sources[topic]
             started=time.monotonic()
             data,cost,run,status=request_json(PROMPT,{"topic":topic,"evidence":"\n".join(s["paragraphs"])[:15000]},
-                1800,model,"benchmark generator")
+                2400,model,"benchmark generator",validator=valid_generation)
             facts=data.get("facts",[]) if isinstance(data,dict) else []
             rows=[]
             for f in facts if isinstance(facts,list) else []:
                 if not isinstance(f,dict) or not isinstance(f.get("text"),str) or not isinstance(f.get("quote"),str):continue
-                rows.append(dict(text=f["text"],evidence=next((p for p in s["paragraphs"] if f["quote"] and f["quote"] in p),"")))
+                matched=next((i for i,p in enumerate(s["paragraphs"]) if f["quote"] and f["quote"] in p),None)
+                evidence="\n".join(s["paragraphs"][max(0,matched-1):matched+1]) if matched is not None else ""
+                rows.append(dict(text=f["text"],evidence=evidence,generator_interest=f.get("interesting")))
             save_line("benchmark.jsonl",dict(topic=topic,model=model,status=status,usd=cost,seconds=time.monotonic()-started,rows=rows))
             print("benchmark",topic,model,status,len(rows),flush=True)
 
@@ -70,7 +73,7 @@ def audit():
 def benchmark_audit():
     done={r["topic"] for r in read("benchmark-audit.jsonl") if r["status"]=="ok"}
     latest={(r["topic"],r["model"]):r for r in read("benchmark.jsonl")}
-    for topic in TOPICS:
+    for topic in BENCH_TOPICS:
         if topic in done:continue
         rows=[];origins=[]
         for group,model in enumerate(MODELS):
@@ -87,7 +90,7 @@ def benchmark_audit():
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("stage",choices=["benchmark","audit","benchmark_audit"])
     args=p.parse_args();load_dotenv(".env")
-    os.environ.update(CATALOGUE_DB=str(ROOT/"progress.sqlite"),DATABASE_URL="",PROVIDER_WAIT_SECONDS="120")
+    os.environ.update(CATALOGUE_DB=str(ROOT/"quality-v4.sqlite"),DATABASE_URL="",PROVIDER_WAIT_SECONDS="90",DAILY_MODEL_CALLS="50")
     store.init()
     globals()[args.stage]()
     with store.database() as db:usage=[dict(r) for r in db.execute("SELECT * FROM usage_calls")]

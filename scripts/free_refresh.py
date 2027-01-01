@@ -18,10 +18,10 @@ ROOT=Path("artifacts/free-tier")
 
 
 def refresh():
-    os.environ.update(CATALOGUE_DB=str(ROOT/"final.sqlite"),DATABASE_URL="",
+    os.environ.update(CATALOGUE_DB=str(ROOT/"replay-v4.sqlite"),DATABASE_URL="",
         GROQ_API_KEY="offline-checkpoints",WORKER_ENABLED="0",OPEN_DOMAIN="0")
-    if (ROOT/"final.sqlite").exists():
-        raise RuntimeError("Use a fresh final.sqlite to measure a clean replay")
+    if (ROOT/"replay-v4.sqlite").exists():
+        raise RuntimeError("Use a fresh replay-v4.sqlite to measure a clean replay")
     store.init()
     with store.database() as db:
         for c in json.loads((ROOT/"checkpoints.json").read_text()):

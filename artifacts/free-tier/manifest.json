@@ -1,11 +1,11 @@
 {
-  "version": "free-batch-2",
+  "version": "free-batch-4-atomic-openai/gpt-oss-20b-openai/gpt-oss-20b",
   "generator": "openai/gpt-oss-20b",
   "judge": "openai/gpt-oss-20b",
   "offline_judge": "openai/gpt-oss-120b",
   "sources_sha256": "493c14f68653652a73cec562af08cec6a1c607255fb189477bccab389b30905b",
-  "application_sha256": "919fe2efcb97850d13d68312554465b568f121d201a5e4942b6e0f0ff0390464",
-  "source_note": "Frozen sources and unchanged hosted responses; final local semantic and safety policies replayed with HTTP disabled. Original attempt ledger and independent labels retained.",
+  "application_sha256": "e02002b788161f47b51b6cfaa304302ddad4bf632784b3aee32d521a99a13ab4",
+  "source_note": "Frozen sources, fresh single-idea generation and source-judge responses; all 54 candidates independently evaluated. Recorded production checkpoints replay with HTTP disabled. Offline labels do not select facts.",
   "prices_per_million": {
     "openai/gpt-oss-20b": [
       0.17,
@@ -23,8 +23,11 @@
       4.0
     ]
   },
-  "prices_checked": "2026-12-31",
-  "load_note": "Local 4-worker PostgreSQL API, 2,000 offered requests/sec for 60 sec, warm catalogue; all failed and successful trials retained. Public deployment unchanged.",
+  "prices_checked": "2027-01-01",
   "claim_sql_sha256": "e5b753767a97b77988ee80f6a350e830e1e9ec3f29d326235ac2fdb5ab19f8c3",
-  "load_harness_sha256": "b7af59455b9b723f851312a1e34d076e1062f617bdb11a1a5f68c474fd496f3d"
+  "load_harness_sha256": "b7af59455b9b723f851312a1e34d076e1062f617bdb11a1a5f68c474fd496f3d",
+  "load_note": "Local 21-fact catalogue, four workers, 60000 recurring readers with two visits each; 451424 copied historical background rows, 120000 verified new claims. Public deployment unchanged.",
+  "generator_prompt_sha256": "eff3dadb683293794d95970225cfc28d8441d255cff1da709fca5891b7aa6df3",
+  "benchmark_note": "Fixed first three submission topics; first two emitted candidates per model/topic audited; three original 20B generation calls attributed at actual usage cost.",
+  "deployment_note": "Quality release not deployed. Public preview remains 9d1a888; occupied old catalogues are preserved and require a fresh schema for this version."
 }

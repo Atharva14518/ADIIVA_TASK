@@ -7,6 +7,11 @@ from scripts.submission_eval import TOPICS
 
 def seed():
     store.init()
+    with store.database() as db:
+        occupied=db.execute("SELECT COUNT(*) AS n FROM facts").fetchone()["n"]
+        versions={r["version"] for r in db.execute("SELECT DISTINCT version FROM runs")}
+    if occupied and versions!={VERSION}:
+        raise RuntimeError("Existing catalogue uses a different policy; preserved unchanged. Use a fresh database/schema for this quality release; do not clear reader history.")
     for topic in TOPICS:
         path=Path("artifacts/free-tier")/(topic.replace(" ","_")+".json")
         result=json.loads(path.read_text())

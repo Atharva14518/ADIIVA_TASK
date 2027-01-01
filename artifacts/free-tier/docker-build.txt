@@ -1,12 +1,62 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 516B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 144B done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#4 resolve docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.02MB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/9] WORKDIR /service
+#6 CACHED
+
+#7 [3/9] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/9] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/9] COPY app app
+#9 DONE 0.0s
+
+#10 [6/9] COPY scripts scripts
+#10 DONE 0.0s
+
+#11 [7/9] COPY data data
+#11 DONE 0.0s
+
+#12 [8/9] COPY artifacts/free-tier artifacts/free-tier
+#12 DONE 0.0s
+
+#13 [9/9] RUN python -m scripts.setup_models deberta minilm && mkdir -p /data && chown -R 1000:1000 /data /service
+#13 1.052 deberta config.json ec0bd14cc28640326474399cd61d38ccd52b64900228799d0f81debda8c4bc53
+#13 3.063 deberta tokenizer.json a86f883318afa11c8c10466f1bf4efaeb6ded28a52cbe57217a8fa0d0a2a87df
+#13 16.17 deberta onnx/model_quantized.onnx 3fac2500c45c75af42c7711de0d1b93d59577456100208be0dc1f9e8811946b6
+#13 16.83 minilm config.json 7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7
+#13 17.79 minilm tokenizer.json da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0
+#13 21.89 minilm onnx/model_quantized.onnx afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1
+#13 DONE 22.1s
 
 #14 exporting to image
 #14 exporting layers
-#14 exporting layers 2.3s done
-#14 exporting manifest sha256:7eeff23e171956b6c02d57ff0dcd926139bacfd320f4d1a540bd39b3792a06d3 done
-#14 exporting config sha256:36be717322a9fa7353e03a8c078e02aa624e0d85c7ab29abf83b79a6edfde747 done
-#14 exporting attestation manifest sha256:4fb03dc7f6f358af78a5aadef7ac6e9cd8dbd902953806707cda27980ffd9e08 done
-#14 exporting manifest list sha256:00c6d3cd1788fe6947b9ae7dd45e71437a371ceced2ce435768f69eb3fb1111a done
-#14 naming to docker.io/library/fact-atlas:final-policy done
-#14 unpacking to docker.io/library/fact-atlas:final-policy
-#14 unpacking to docker.io/library/fact-atlas:final-policy 0.6s done
+#14 exporting layers 2.2s done
+#14 exporting manifest sha256:7b8cf3fff791f0d15c0ce3cbeb2a383ccb7116f66f7a6e87ad81d6bbaba8897a done
+#14 exporting config sha256:57db02bb712d92f9becc83f26735186b240c9c21350d5c4bb45f97ba61d7de70 done
+#14 exporting attestation manifest sha256:f11e972018d376c829fcce103c8933fee3c4d4f9a69e6099707df69ad2178896 done
+#14 exporting manifest list sha256:95bf1009a6cbb2aab2fdd6328320ae85d9d2723fa92f200598d283a456139eb0 done
+#14 naming to docker.io/library/fact-atlas:quality-v4 done
+#14 unpacking to docker.io/library/fact-atlas:quality-v4
+#14 unpacking to docker.io/library/fact-atlas:quality-v4 0.6s done
 #14 DONE 2.9s

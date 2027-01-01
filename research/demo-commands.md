@@ -1,9 +1,9 @@
 # Demo commands
 
-Run from the free-tier-submission checkout. These use the public submission preview.
+Run from the free-tier-submission checkout. Use the local quality release below. The public preview still runs the prior release; change BASE_URL only after a separate fresh-schema deployment.
 
 ```sh
-BASE_URL=https://fact-atlas-preview.onrender.com
+BASE_URL=http://localhost:7860
 READER="demo-$(date +%s)"
 ```
 
