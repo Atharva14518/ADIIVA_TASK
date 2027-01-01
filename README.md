@@ -1,5 +1,7 @@
 # Fact Atlas
 
+![Fact Atlas architecture: how generation, verification and repeat-free fetching work](research/fact_atlas_architecture.png)
+
 Short, source-backed facts for readers aged 6–12. Pick a topic, read a fact, and open its evidence. The catalogue remembers what each reader has seen.
 
 **[Try the reader](https://fact-atlas-preview.onrender.com/) · [Explore the API](https://fact-atlas-preview.onrender.com/docs)**
