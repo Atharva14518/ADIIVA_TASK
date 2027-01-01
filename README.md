@@ -10,7 +10,7 @@ Short, source-backed facts for readers aged 6–12. Pick a topic, read a fact, a
 
 ## Submission
 
-- [Design note](research/design.pdf) — generation, verification, storage and trade-offs.
+- [Design note](research/design.pdf) ([source](research/design_source.py)) — generation, verification, storage and trade-offs.
 - [Ten-topic sample](artifacts/submission/samples.jsonl) — one candidate per line, with evidence and rejection reasons.
 - [Preview evaluation](research/preview.md) — quality, cost, speed and known limits.
 - [Model benchmarks](research/preview.md#model-choice) — generators, editors and verifiers.
