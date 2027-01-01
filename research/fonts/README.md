@@ -1,5 +1,8 @@
-# Embedded design fonts
+# Document fonts
 
-Inter, Source Serif 4 and JetBrains Mono are distributed under their accompanying SIL Open Font License files. Sources: https://github.com/google/fonts/tree/main/ofl/inter, https://github.com/google/fonts/tree/main/ofl/sourceserif4 and https://github.com/google/fonts/tree/main/ofl/jetbrainsmono.
+The black-and-white design note uses embedded **Poppins Regular and SemiBold**. The static TTFs and SIL Open Font License are included, so rebuilding needs no font download.
 
-The bundled TTFs are static instances for reproducible ReportLab embedding: Inter Regular, Source Serif 4 weight 600 (optical size 14), JetBrains Mono Regular. No font download is needed to rebuild the PDF.
+Source: https://github.com/google/fonts/tree/main/ofl/poppins
+License: poppins-OFL.txt
+
+Inter, Source Serif 4 and JetBrains Mono are retained for other report sources and earlier documents, with their accompanying SIL Open Font Licenses. Sources: https://github.com/google/fonts/tree/main/ofl/inter, https://github.com/google/fonts/tree/main/ofl/sourceserif4 and https://github.com/google/fonts/tree/main/ofl/jetbrainsmono.

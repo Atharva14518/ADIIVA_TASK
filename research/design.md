@@ -3,11 +3,11 @@
 
 ## Fact Atlas
 
-Live: <link href="https://fact-atlas-preview.onrender.com/" color="#153a60">fact-atlas-preview.onrender.com</link> (previous release)
+Live: <link href="https://fact-atlas-preview.onrender.com/" color="#000000">fact-atlas-preview.onrender.com</link> (previous release)
 
-Repo: <link href="https://github.com/Atharva14518/ADIIVA_TASK/tree/free-tier-submission" color="#153a60">github.com/Atharva14518/ADIIVA_TASK</link> · branch free-tier-submission
+Repo: <link href="https://github.com/Atharva14518/ADIIVA_TASK/tree/free-tier-submission" color="#000000">github.com/Atharva14518/ADIIVA_TASK</link> · branch free-tier-submission
 
-Turn a topic into short, source-backed facts for ages 6–12.<br/>Verify in one batch; retain evidence, rejects and resumable holds.<br/>Serve unseen facts through PostgreSQL with durable reader history.
+Turn a topic into short, source-backed facts for ages 6-12.<br/>Verify in one batch; retain evidence, rejects and resumable holds.<br/>Serve unseen facts through PostgreSQL with durable reader history.
 
 Final measured result | What it establishes
 
@@ -20,21 +20,21 @@ USD 0.315 / 1,000 kept | Nominal usage; electricity unmetered. 8.25 kept/min; ta
 Server p99 10.80 ms | 2,000/sec, 120,000 requests, 4 workers; 0 errors, 0 repeats. Local prototype; Render untested.
 
 
-## Evidence before publication
+## Generation pipeline
 
 Failed or malformed judges hold candidates. Exact quotes, an interest explanation, group deduplication and local NLI constrain acceptance.
 
-Separate offline path: frozen candidates → GPT-OSS 120B → metrics only. It never feeds production selection.
+Offline evaluation: GPT-OSS 120B grades frozen candidates and produces metrics. It never feeds production selection.
 
 Offline replay reproduced all 54 decisions with HTTP disabled. OpenAI Codex assisted with planning, implementation, tests, evaluation and documentation. No facts were hand-labelled.
 
 
-## A catalogue with memory
+## Storage and fetch
 
 No hosted model or source request occurs during a fetch. Serving uses PostgreSQL; Redis is not used. The public preview still runs the previous release; this quality cohort needs a fresh schema.
 
 
-## Choices and reasons
+## Design choices
 
 Choice | Reason and practical consequence
 
@@ -79,10 +79,10 @@ Free tier vs availability | Save progress and hold on quota or malformed respons
 
 Live Groq headers confirmed 100 requests/day and 8,000 tokens/minute. Two calls/topic and at most 10 kept facts give a best-case ceiling of 500/day, assuming perfect yield and no retries. The 100,000/day target needs at least 20,000 calls/day. More workers cannot remove this quota.
 
-Quota headers came from the prior-policy Mars probe on the same account, not a new quality-throughput measurement. <link href="https://console.groq.com/docs/rate-limits" color="#153a60">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).
+Quota headers came from the prior-policy Mars probe on the same account, not a new quality-throughput measurement. <link href="https://console.groq.com/docs/rate-limits" color="#000000">Groq quota documentation</link>; raw evidence: artifacts/free-tier/throughput-probe (Jan 1, 2027).
 
 
-## Evidence and the next scale
+## Evaluation and scaling
 
 Three fixed topic sources, same prompt; first two emitted candidates per model/topic. Values below are measured. The 120B evaluator also grades its own model’s output, introducing bias.
 
@@ -97,14 +97,14 @@ Qwen 3.8 27B | 6/6 | 4/6 | $0.0099 | 3.51s
 All three completed three topics; Qwen retried one 429. 20B costs least in this small sample. Inference excludes waits; costs cover generation only. Three judges were not rebenchmarked.
 
 
-## Scaling plan — proposed, not demonstrated
+## Scaling plan (proposed)
 
 50M facts / 1M topics: partition topics, index rankings and deduplicate locally. Scale leased workers with shared quota pacing and batched judges. Average 50 facts/topic needs new source sections beyond the 10/run cap; thin topics remain sparse. At 100,000 kept/day, filling 50M takes 500 days.
 
 5M readers: partition durable history by reader, pool connections and scale API replicas. Claims stay on the primary; add a standby. The local test meets 2,000 offered fetches/sec and p99 &lt;50 ms; repeat with a full catalogue, realistic histories and failover before extending that result.
 
 
-## Monthly estimate — USD; higher quota required
+## Monthly cost estimate (USD)
 
 Assumption / budget item | Estimate
 
@@ -120,6 +120,6 @@ Generation + infrastructure; before tax or contingency | $2,548/month
 
 Sizing estimates: 2 KiB/fact with indexes/version headroom ≈300 GB. 100 new claims/reader/month at 128 B each ≈64 GB/month; budget one year of history, then expand disks without expiring it. Egress: 200 average fetches/sec, 1 KiB/reply, 30 days. This budget requires higher API quotas; full-scale capacity is unproven.
 
-Rate basis: <link href="https://render.com/pricing" color="#153a60">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.
+Rate basis: <link href="https://render.com/pricing" color="#000000">render.com/pricing</link>, checked Jan 1, 2027. Sizing and allowances are estimates. Current demo hosting: $0 within free limits; electricity unmetered.
 
 Known failures / next steps: four interest misses, 65.4% model-judged recall and sparse topics. Benchmark three judges; validate safety, full-size load and failover; deploy the quality release in a fresh schema before the free DB expires.

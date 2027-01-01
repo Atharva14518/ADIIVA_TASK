@@ -2,11 +2,12 @@
   "pages": 4,
   "a4": true,
   "fonts_embedded": {
-    "/AAAAAA+Inter-Regular": true,
-    "/AAAAAA+SourceSerif4Roman-Regular": true,
-    "/AAAAAA+JetBrainsMono-Regular": true
+    "/AAAAAA+Poppins-Regular": true,
+    "/AAAAAA+Poppins-SemiBold": true
   },
   "body_pt": 10.5,
   "vector_diagrams": true,
-  "rendered_all_pages": true
+  "rendered_all_pages": true,
+  "monochrome": true,
+  "measured_numbers_unchanged": true
 }
