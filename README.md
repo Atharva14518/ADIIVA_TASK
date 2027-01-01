@@ -6,6 +6,10 @@ Short facts for ages 6–12, with source evidence, rejection reasons and durable
 
 The preview runs the previous release. The quality update below is tested locally; deploy it in a **fresh database schema** to preserve existing reader histories.
 
+## Architecture
+
+![Fact Atlas architecture: generation, verification, PostgreSQL storage and repeat-free fetching](research/fact_atlas_architecture.png)
+
 ## Run
 
 Set `GROQ_API_KEY` in your shell, then:
